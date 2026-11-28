@@ -1,5 +1,24 @@
 {
-  "updates": [],
+  "updates": [
+    {
+      "id": "f1bec995b89584771626fd77",
+      "title": "Partei in Israel stuft Hamas als Terrorgruppe ein",
+      "text": "Partei in Israel stuft Hamas als Terrorgruppe ein.\nDer Vorsitzende der arabischen Ra‘am-Partei in Israel, Mansur Abbas, hat die islamistische Hamas öffentlich als Terrororganisation eingestuft. Mansur Abbas, Vorsitzender der Raam-Partei, kam damit einer Bedingung nach, die Eisenkot für die Beteiligung an einer Koalition gesetzt hatte.\nQuellen: krone.at, derstandard.at.",
+      "url": "https://www.krone.at/4394637",
+      "source": "krone.at",
+      "sources": [
+        "derstandard.at",
+        "krone.at"
+      ],
+      "published_at": 1795896143.0,
+      "created_at": 1795902264.703463,
+      "expires_at": 1795988664.703463,
+      "reason": "Schwere",
+      "publishers": 2,
+      "audio": "short-update-audio/f1bec995b89584771626fd77.wav",
+      "video": "short-update-video/f1bec995b89584771626fd77.mp4"
+    }
+  ],
   "events": [
     {
       "created_at": 1795703116.062487,
@@ -9,6 +28,15 @@
       ],
       "reason": "Österreich",
       "title": "Leichtfried warnt vor nihilistischem Extremismus"
+    },
+    {
+      "created_at": 1795902264.703463,
+      "article_ids": [
+        "f1bec995b89584771626fd77",
+        "f5322559531dcfd05f5f9ae6"
+      ],
+      "reason": "Schwere",
+      "title": "Partei in Israel stuft Hamas als Terrorgruppe ein"
     }
   ]
 }
