@@ -1,10 +1,6 @@
 {
  "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
  "pairs": {
-  "07e43f956ae0434352fdf4e2|c9226d11609099988b4d2a2a": {
-   "decided_at": 1795874817,
-   "same": true
-  },
   "1219f48995e40d1c834987fe|b925442659c2f9f9bdf4ead7": {
    "decided_at": 1795902218,
    "same": true
@@ -17,21 +13,9 @@
    "decided_at": 1795902218,
    "same": true
   },
-  "2366fbdbb7bd798892eb4407|b06e5b7d83282718701c1b43": {
-   "decided_at": 1795874817,
-   "same": false
-  },
   "2da6a0c74616bdc251f0db5a|fe53b52fa20de69f97b077c0": {
    "decided_at": 1795902218,
    "same": false
-  },
-  "3c5c590f77a804b8129a05bc|9759b00e66f2c117efaea9dc": {
-   "decided_at": 1795874817,
-   "same": false
-  },
-  "4df59565d010fb47f0075e4b|f26ca6188be02fdd68a7cbbc": {
-   "decided_at": 1795874817,
-   "same": true
   },
   "5115f5630f0284907cf6c5dc|7b26c6a97000f96f5c565b6c": {
    "decided_at": 1795902218,
@@ -44,10 +28,6 @@
   "88ea8c37b93fd7e5affafd28|af0096327627ec5065b5a968": {
    "decided_at": 1795902218,
    "same": true
-  },
-  "8c0a93b84418fe3b9d1e582a|a7113ae6a96e7b9398edfdf2": {
-   "decided_at": 1795874817,
-   "same": false
   }
  },
  "version": 1
