@@ -4,6 +4,41 @@
     "matches": [],
     "scope": "stored_source_support",
     "claim_verified": false,
+    "pipeline_group_id": "b6d20470b29b0029debde19a",
+    "verification": {
+      "status": "approved",
+      "scope": "stored_source_support",
+      "issues": [],
+      "claims": [
+        {
+          "claim_index": 0,
+          "source_id": "bc05fde3ecde1ffe24b2e761",
+          "supported": true,
+          "quote": "Bildungsminister Christoph Wiederkehr kündigte eine diesbezügliche Verordnung an."
+        },
+        {
+          "claim_index": 1,
+          "source_id": "1219f48995e40d1c834987fe",
+          "supported": true,
+          "quote": "Bildungsminister Wiederkehr kündigt eine entsprechende Verordnung an."
+        },
+        {
+          "claim_index": 2,
+          "source_id": "fd0553808655ca1d42e9f503",
+          "supported": true,
+          "quote": "Das Tragen von Smart Glasses wird ab dem Sommersemester in Schulen untersagt."
+        }
+      ],
+      "conflicts": [],
+      "independent_fact_check": false,
+      "source_independence": "not_assessed"
+    }
+  },
+  {
+    "status": "source_support_approved",
+    "matches": [],
+    "scope": "stored_source_support",
+    "claim_verified": false,
     "pipeline_group_id": "7dd8b3cc394f766214d1f03d",
     "verification": {
       "status": "approved",
@@ -27,41 +62,6 @@
           "source_id": "2da6a0c74616bdc251f0db5a",
           "supported": true,
           "quote": "Israels Premier schlägt vor, Oppositionsführer Eisenkot zuerst als Regierungschef einer Einheitsregierung dienen zu lassen."
-        }
-      ],
-      "conflicts": [],
-      "independent_fact_check": false,
-      "source_independence": "not_assessed"
-    }
-  },
-  {
-    "status": "source_support_approved",
-    "matches": [],
-    "scope": "stored_source_support",
-    "claim_verified": false,
-    "pipeline_group_id": "5047670b9dd33029d90d1d7d",
-    "verification": {
-      "status": "approved",
-      "scope": "stored_source_support",
-      "issues": [],
-      "claims": [
-        {
-          "claim_index": 0,
-          "source_id": "af0096327627ec5065b5a968",
-          "supported": true,
-          "quote": "Skispringerin Lisa Fettner hat am Samstag einen nordischen Doppelschlag Salzburger Sportler komplettiert."
-        },
-        {
-          "claim_index": 1,
-          "source_id": "1bd4f452724445d9609a4e3c",
-          "supported": true,
-          "quote": "Neuer Name, altes Glück."
-        },
-        {
-          "claim_index": 2,
-          "source_id": "88ea8c37b93fd7e5affafd28",
-          "supported": true,
-          "quote": "Die 25-Jährige steht am zweiten Weltcup-Wochenende nach ihrem Rücktritt vom Rücktritt ganz oben auf dem Stockerl."
         }
       ],
       "conflicts": [],
@@ -138,7 +138,7 @@
     "matches": [],
     "scope": "stored_source_support",
     "claim_verified": false,
-    "pipeline_group_id": "49cb623963e58866206eeaed",
+    "pipeline_group_id": "c5e9b1b870fcbf569700803a",
     "verification": {
       "status": "approved",
       "scope": "stored_source_support",
@@ -146,15 +146,15 @@
       "claims": [
         {
           "claim_index": 0,
-          "source_id": "3903a5ce979175524228b336",
+          "source_id": "88db2f8f46ae65d01fc259c3",
           "supported": true,
-          "quote": "In Spanien wird heute bei einem vorgezogenen Urnengang ein neues Parlament gewählt."
+          "quote": "Der Autor, Produzent und Regisseur Peter Hajek ist am Freitagabend im Alter von 85 Jahren nach langem schwerem Leiden verstorben."
         },
         {
           "claim_index": 1,
-          "source_id": "b54ff682c792b4e39f17d67b",
+          "source_id": "fddcbcddb7f6c2584676fc7e",
           "supported": true,
-          "quote": "In Spanien findet am Sonntag eine vorgezogene Parlamentswahl statt."
+          "quote": "Der Mitbegründer und -besitzer der Mungo Film war unter anderem Co-Autor und Produzent der TV-Erfolgsserie \"Kommissar Rex\"."
         }
       ],
       "conflicts": [],
