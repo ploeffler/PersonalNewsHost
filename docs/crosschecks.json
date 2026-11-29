@@ -4,7 +4,42 @@
     "matches": [],
     "scope": "stored_source_support",
     "claim_verified": false,
-    "pipeline_group_id": "75efa8db54108e2c6286b20a",
+    "pipeline_group_id": "7dd8b3cc394f766214d1f03d",
+    "verification": {
+      "status": "approved",
+      "scope": "stored_source_support",
+      "issues": [],
+      "claims": [
+        {
+          "claim_index": 0,
+          "source_id": "fe4bdbc0b9255c8ac16e4bbd",
+          "supported": true,
+          "quote": "Israels Ministerpräsident Benjamin Netanyahu hat sich am Samstag bereit erklärt, Oppositionsführer Gadi Eisenkot den ersten Turnus als Ministerpräsident zu überlassen."
+        },
+        {
+          "claim_index": 1,
+          "source_id": "07ed9fa13c9cd4515d41002d",
+          "supported": true,
+          "quote": "Israels Ministerpräsident Benjamin Netanjahu hat sich heute bereiterklärt, Oppositionsführer Gadi Eisenkot im Rahmen einer vorgeschlagenen Regierung der nationalen Einheit den ersten Turnus als Ministerpräsident zu überlassen."
+        },
+        {
+          "claim_index": 2,
+          "source_id": "2da6a0c74616bdc251f0db5a",
+          "supported": true,
+          "quote": "Israels Premier schlägt vor, Oppositionsführer Eisenkot zuerst als Regierungschef einer Einheitsregierung dienen zu lassen."
+        }
+      ],
+      "conflicts": [],
+      "independent_fact_check": false,
+      "source_independence": "not_assessed"
+    }
+  },
+  {
+    "status": "source_support_approved",
+    "matches": [],
+    "scope": "stored_source_support",
+    "claim_verified": false,
+    "pipeline_group_id": "5047670b9dd33029d90d1d7d",
     "verification": {
       "status": "approved",
       "scope": "stored_source_support",
@@ -21,6 +56,12 @@
           "source_id": "1bd4f452724445d9609a4e3c",
           "supported": true,
           "quote": "Neuer Name, altes Glück."
+        },
+        {
+          "claim_index": 2,
+          "source_id": "88ea8c37b93fd7e5affafd28",
+          "supported": true,
+          "quote": "Die 25-Jährige steht am zweiten Weltcup-Wochenende nach ihrem Rücktritt vom Rücktritt ganz oben auf dem Stockerl."
         }
       ],
       "conflicts": [],
@@ -33,7 +74,7 @@
     "matches": [],
     "scope": "stored_source_support",
     "claim_verified": false,
-    "pipeline_group_id": "683b1640234d4c7421787fed",
+    "pipeline_group_id": "edeab13e409b558593c88e58",
     "verification": {
       "status": "approved",
       "scope": "stored_source_support",
@@ -41,15 +82,15 @@
       "claims": [
         {
           "claim_index": 0,
-          "source_id": "ad3c8bfb9cdc3f19f814fa3a",
+          "source_id": "fa5aabf2fa398ed5ed6a81c8",
           "supported": true,
-          "quote": "Viele haben gespannt auf diesen Auftritt gewartet, aber der burgenländische Landeshauptmann Hans Peter Doskozil musste kurzfristig die ORF-„Pressestunde“ am Sonntag absagen."
+          "quote": "Hartberg-Fürstenfeld | Buch-St. Magdalena – Samstagnachmittag, 28. November 2026, stoppte eine Zivilstreife der Landesverkehrsabteilung (LVA) einen Pkw-Lenker, der mit deutlich überhöhter Geschwindigkeit auf der A2 unterwegs war."
         },
         {
           "claim_index": 1,
-          "source_id": "ec7185aabab840d2adc30fab",
+          "source_id": "fa5aabf2fa398ed5ed6a81c8",
           "supported": true,
-          "quote": "Burgenlands Landeshauptmann hat sich einen grippalen Infekt eingefangen."
+          "quote": "Dem 58-Jährigen wurde der Führerschein vorläufig abgenommen."
         }
       ],
       "conflicts": [],
@@ -62,7 +103,7 @@
     "matches": [],
     "scope": "stored_source_support",
     "claim_verified": false,
-    "pipeline_group_id": "7c4ce75e41896e3cdd9068b0",
+    "pipeline_group_id": "6682290d64df774812c610af",
     "verification": {
       "status": "approved",
       "scope": "stored_source_support",
@@ -70,15 +111,21 @@
       "claims": [
         {
           "claim_index": 0,
-          "source_id": "4df59565d010fb47f0075e4b",
+          "source_id": "dd5e47ea7a10d8a87ee08efc",
           "supported": true,
-          "quote": "Die Regierung schickte eine Gesetzesänderung in Begutachtung."
+          "quote": "Ein Erdbeben der Stärke 5,0 hat den Großraum der US-Metropole Los Angeles erschüttert."
         },
         {
           "claim_index": 1,
-          "source_id": "f26ca6188be02fdd68a7cbbc",
+          "source_id": "937deebe88b7473f834e8d76",
           "supported": true,
-          "quote": "Das Bildungsministerium hat eine Gesetzesänderung zum Hitzeschutz an Schulen in Begutachtung geschickt."
+          "quote": "Das Zentrum des Bebens lag unweit des Flughafens der Metropole."
+        },
+        {
+          "claim_index": 2,
+          "source_id": "76bfe21b98fd8b63538c3beb",
+          "supported": true,
+          "quote": "Nach Angaben der US-Erdbebenwarte USGS lag das Epizentrum rund sechs Kilometer vor der Küste von Manhattan Beach, unweit des internationalen Flughafens von Los Angeles."
         }
       ],
       "conflicts": [],
@@ -91,7 +138,7 @@
     "matches": [],
     "scope": "stored_source_support",
     "claim_verified": false,
-    "pipeline_group_id": "9aacef911ca9d64f105e2c93",
+    "pipeline_group_id": "49cb623963e58866206eeaed",
     "verification": {
       "status": "approved",
       "scope": "stored_source_support",
@@ -99,44 +146,15 @@
       "claims": [
         {
           "claim_index": 0,
-          "source_id": "73d50c499a23cdb7662d4a85",
+          "source_id": "3903a5ce979175524228b336",
           "supported": true,
-          "quote": "Die Nummer 28 der Tennis-Weltrangliste spielt seit heuer für Österreich."
+          "quote": "In Spanien wird heute bei einem vorgezogenen Urnengang ein neues Parlament gewählt."
         },
         {
           "claim_index": 1,
-          "source_id": "df007b605c16c576b89d8e57",
+          "source_id": "b54ff682c792b4e39f17d67b",
           "supported": true,
-          "quote": "„Jeder vernünftige Mensch versteht, warum ich die Staatsbürgerschaft wechseln musste – um leichter reisen und zu Turnieren kommen zu können\", sagt die 25-Jährige unverblümt."
-        }
-      ],
-      "conflicts": [],
-      "independent_fact_check": false,
-      "source_independence": "not_assessed"
-    }
-  },
-  {
-    "status": "source_support_approved",
-    "matches": [],
-    "scope": "stored_source_support",
-    "claim_verified": false,
-    "pipeline_group_id": "c0768efcf42f6c37e340469b",
-    "verification": {
-      "status": "approved",
-      "scope": "stored_source_support",
-      "issues": [],
-      "claims": [
-        {
-          "claim_index": 0,
-          "source_id": "b6b7a871c9d2a92e63f06213",
-          "supported": true,
-          "quote": "Bei einem Konzert von RAF Camora und Bonez MC in der Wiener Stadthalle soll eine 32-Jährige mit K.O.-Tropfen betäubt und vergewaltigt worden sein."
-        },
-        {
-          "claim_index": 1,
-          "source_id": "747851f4458ffe42727875be",
-          "supported": true,
-          "quote": "Die Frau wurde von einem Securitymitarbeiter in beeinträchtigtem Zustand im Toilettenbereich gefunden."
+          "quote": "In Spanien findet am Sonntag eine vorgezogene Parlamentswahl statt."
         }
       ],
       "conflicts": [],
