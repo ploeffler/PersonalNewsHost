@@ -1,5 +1,78 @@
 {
  "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
- "pairs": {},
+ "pairs": {
+  "00b37bc2e0a601fb0379faa4|272a0d61c19802a91e8ec965": {
+   "decided_at": 1796002158,
+   "same": true
+  },
+  "0249375512df02da5b64d4ad|b9d692ab63724ef9a5fb323a": {
+   "decided_at": 1796002158,
+   "same": false
+  },
+  "03d65a3faf491fde1534697c|69c6917c7a6adf4d825235e1": {
+   "decided_at": 1796002158,
+   "same": true
+  },
+  "06de214683929f2365e9e581|67a7863cfc9e77ebd528678d": {
+   "decided_at": 1796002158,
+   "same": true
+  },
+  "272a0d61c19802a91e8ec965|cb8212d8812a501f54784491": {
+   "decided_at": 1796002158,
+   "same": true
+  },
+  "3a4f47471a07d6afbfcb36a0|7a4e6b23ab49482fc7aeaafa": {
+   "decided_at": 1796002158,
+   "same": false
+  },
+  "3de465ec6f68f7733951fe88|ae8ecd131d4815b97197935f": {
+   "decided_at": 1796002158,
+   "same": true
+  },
+  "3e2a1de6f4b5add57334ad6c|9f5477494b3d0414a3417c1e": {
+   "decided_at": 1796002158,
+   "same": true
+  },
+  "4d6c9b94096f43524640bb2a|6178775d1f2bbcd734d3b4e5": {
+   "decided_at": 1796002158,
+   "same": true
+  },
+  "63d8e977d290834f2466eef8|943b100736d33a8d9f74fdba": {
+   "decided_at": 1796002158,
+   "same": true
+  },
+  "6d718179e3f0acd7ff01712e|8abbebf4a43ea946aaccf9af": {
+   "decided_at": 1796002158,
+   "same": true
+  },
+  "7a0795852731a66a939d238f|c9ce2733dd12c0131f1ed09b": {
+   "decided_at": 1796002158,
+   "same": true
+  },
+  "8873a572b7ed3d9c71da8a2c|8d28d324c3986a344167db25": {
+   "decided_at": 1796002158,
+   "same": true
+  },
+  "916272a626b4692473b1a734|c2119a012a450c4a31ef1763": {
+   "decided_at": 1796002158,
+   "same": true
+  },
+  "a5660ec84240e8cd48aa9768|db59150dbf8131e6cbed1077": {
+   "decided_at": 1796002158,
+   "same": false
+  },
+  "aed735d6eec38a9e55936da2|b1b00bf65052e32be6e714f8": {
+   "decided_at": 1796002158,
+   "same": false
+  },
+  "d266b5fc17b2a362ce1d657a|ec4edfca8bcdc5cd9507e1a9": {
+   "decided_at": 1796002158,
+   "same": false
+  },
+  "d7ca5f20f1704f0160105ebf|dc6677cbf322e265553e2b03": {
+   "decided_at": 1796002158,
+   "same": true
+  }
+ },
  "version": 1
 }
