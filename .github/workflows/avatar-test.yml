@@ -1,12 +1,14 @@
-name: Avatar CPU feasibility test
-run-name: ${{ inputs.mode == 'reel' && format('Reel {0} · {1}', fromJSON(inputs.request).output_name, inputs.request_id) || 'Avatar CPU feasibility test' }}
+# Nur noch Brücke für scripts/chat_reel.py (Reel-Modus); der Avatar-Versuch wurde
+# am 01.12.2026 entfernt (#208).
+name: Chat reel bridge
+run-name: ${{ inputs.mode == 'reel' && format('Reel {0} · {1}', fromJSON(inputs.request).output_name, inputs.request_id) || 'Chat reel bridge' }}
 on:
   workflow_dispatch:
     inputs:
       mode:
         type: choice
-        options: [avatar, reel]
-        default: avatar
+        options: [reel]
+        default: reel
       request:
         description: Reel JSON request (only in reel mode)
         type: string
@@ -25,38 +27,3 @@ jobs:
     uses: ./.github/workflows/chat-reel.yml
     with:
       request: ${{ inputs.request }}
-  probe:
-    if: inputs.mode != 'reel'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - name: Install local video tools
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
-      - name: Install Piper
-        run: python3 -m pip install -c requirements-constraints.txt --disable-pip-version-check piper-tts pillow numpy
-      - name: Download same high-quality voice as news
-        run: |
-          mkdir -p models
-          base="https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high"
-          curl -fL --retry 3 "$base/de_DE-thorsten-high.onnx" -o models/de_DE-thorsten-high.onnx
-          curl -fL --retry 3 "$base/de_DE-thorsten-high.onnx.json" -o models/de_DE-thorsten-high.onnx.json
-      - name: Run isolated avatar render benchmark
-        run: python3 scripts/avatar_probe.py
-      - name: Generate experimental audio-reactive mouth preview
-        run: python3 scripts/mouth_motion_probe.py
-      - name: Check artifact publication boundary
-        id: pnh_publication_1
-        env:
-          PNH_OUTPUT_PATHS: |
-            avatar-test/
-        run: python3 scripts/security_checks.py --outputs-env PNH_OUTPUT_PATHS
-      - name: Upload diagnostic report and preview
-        if: ${{ steps.pnh_publication_1.outcome == 'success' }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: avatar-feasibility
-          path: avatar-test/
-          retention-days: 1
