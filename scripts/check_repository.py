@@ -87,15 +87,35 @@ def site_links(root):
     return errors
 
 
+LOOPBACK={'127.0.0.1','::1','localhost'}
+
+
+def _loopback(address):
+    return isinstance(address,tuple) and bool(address) and address[0] in LOOPBACK
+
+
 @contextmanager
 def offline_network():
     # Reversible Python guard for local runs. CI additionally uses a network
     # namespace so subprocesses (including FFmpeg) cannot access the network.
-    with patch.object(socket.socket, 'connect', no_network), \
-         patch.object(socket.socket, 'connect_ex', no_network), \
-         patch.object(socket.socket, 'sendto', no_network), \
-         patch.object(socket, 'create_connection', no_network), \
-         patch.object(socket, 'getaddrinfo', no_network):
+    # Only the loopback interface stays usable, for local test servers (test_service).
+    connect,connect_ex,sendto=socket.socket.connect,socket.socket.connect_ex,socket.socket.sendto
+    create_connection,getaddrinfo=socket.create_connection,socket.getaddrinfo
+    def guarded_connect(sock,address):
+        return connect(sock,address) if _loopback(address) else no_network()
+    def guarded_connect_ex(sock,address):
+        return connect_ex(sock,address) if _loopback(address) else no_network()
+    def guarded_sendto(sock,data,*args):
+        return sendto(sock,data,*args) if args and _loopback(args[-1]) else no_network()
+    def guarded_create_connection(address,*args,**kwargs):
+        return create_connection(address,*args,**kwargs) if _loopback(address) else no_network()
+    def guarded_getaddrinfo(host,*args,**kwargs):
+        return getaddrinfo(host,*args,**kwargs) if host in LOOPBACK else no_network()
+    with patch.object(socket.socket, 'connect', guarded_connect), \
+         patch.object(socket.socket, 'connect_ex', guarded_connect_ex), \
+         patch.object(socket.socket, 'sendto', guarded_sendto), \
+         patch.object(socket, 'create_connection', guarded_create_connection), \
+         patch.object(socket, 'getaddrinfo', guarded_getaddrinfo):
         yield
 
 

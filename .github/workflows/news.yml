@@ -1,8 +1,18 @@
 name: Generate news video
 on:
   workflow_dispatch:
+    inputs:
+      trigger:
+        description: 'manual = always produce; schedule = external timer, produce only when a slot is due'
+        type: choice
+        options: [manual, schedule]
+        default: manual
   schedule:
-    - cron: '17 * * * *'
+    # GitHub startet die Sendungsprüfung um 7, 12 und 20 Uhr (Wiener Zeit).
+    # Ein optionaler externer Taktgeber kann zusätzlich stündlich auslösen
+    # (docs/guide/betrieb-und-sicherheit.md).
+    - cron: '5 7,12,20 * * *'
+      timezone: 'Europe/Vienna'
 permissions:
   contents: write
   issues: write
@@ -52,6 +62,8 @@ jobs:
       # Decide first: most hourly runs have no due edition and stop here (T070).
       - name: Check configured production schedule
         id: schedule
+        env:
+          PNH_TRIGGER: ${{ inputs.trigger }}
         run: python3 scripts/check_schedule.py
       - name: Validate production configuration
         if: steps.schedule.outputs.due == 'true'
@@ -179,6 +191,10 @@ jobs:
       - name: Mark the approved broadcast groups in the news store
         if: steps.schedule.outputs.due == 'true'
         run: python3 scripts/collect_news.py --annotations-only
+      - name: Update editorial overview
+        if: steps.schedule.outputs.due == 'true'
+        continue-on-error: true
+        run: python3 scripts/editorial_overview.py
       - name: Sync public configuration for settings page
         if: steps.schedule.outputs.due == 'true'
         env:

@@ -37,19 +37,95 @@ def places(title):
     return {w.casefold() for w in matches if w.casefold() not in GENERIC|STOP|{'krankenhaus','untersuchungshaft'}}
 
 
-def same_event(first,second):
-    a,b=words(first['title']),words(second['title'])
-    pa,pb=places(first['title']+'. '+first.get('text','')),places(second['title']+'. '+second.get('text',''))
-    if pa and pb and not pa&pb:return False
+SUFFIXES=('ern','en','er','es','em','e','n','s')
+
+
+def stem(word):
+    """Light German suffix folding: Niederlande/Niederlanden, Packerl/Packerln."""
+    for suffix in SUFFIXES:
+        if word.endswith(suffix) and len(word)-len(suffix)>=4:return word[:-len(suffix)]
+    return word
+
+
+def stems(value):
+    return {stem(w) for w in words(value)}
+
+
+def lead(article):
+    units=sentence_units(article.get('text',''))
+    return units[0] if units else ''
+
+
+# Optional decisions of a local language model for borderline pairs
+# ("ja"/"nein", see scripts/llm_pair_judge.py), keyed by pair_key().
+PAIR_DECISIONS={}
+
+
+def pair_key(first,second):
+    return '|'.join(sorted((first['id'],second['id'])))
+
+
+def use_pair_decisions(decisions):
+    """Install model decisions for borderline pairs: {pair_key: True/False}."""
+    global PAIR_DECISIONS
+    PAIR_DECISIONS={k:v for k,v in (decisions or {}).items() if isinstance(v,bool)}
+
+
+def load_pair_decisions(path):
+    try:
+        data=json.loads(Path(path).read_text(encoding='utf-8'))
+        return {k:v.get('same') for k,v in data.get('pairs',{}).items() if isinstance(v,dict)}
+    except (OSError,ValueError,AttributeError):
+        return {}
+
+
+def title_match(first,second):
+    """Rule-based headline match: at least three shared word stems with high
+    overlap, or half of the shorter headline plus clearly shared opening sentences."""
     # Identical short headlines still need two meaningful words; generic alerts
     # or a shared person's name alone are never sufficient event evidence.
+    plain=words(first['title'])
     short_event={'gesperrt','beschlossen','eröffnet','geschlossen','evakuiert','verletzt','abgesagt','ausgefallen'}
     if prose(first['title']).casefold()==prose(second['title']).casefold():
-        if len(a-GENERIC)>=3 or (len(a-GENERIC)>=2 and a&short_event):return True
+        if len(plain-GENERIC)>=3 or (len(plain-GENERIC)>=2 and plain&short_event):return True
+    a,b=stems(first['title']),stems(second['title'])
     overlap=len(a&b)
-    if overlap<3:return False
+    if overlap<2:return False
     containment=overlap/max(1,min(len(a),len(b)));jaccard=overlap/max(1,len(a|b))
-    return containment>=.78 and jaccard>=.55 and SequenceMatcher(None,first['title'].casefold(),second['title'].casefold()).ratio()>=.58
+    matched=overlap>=3 and containment>=.75 and jaccard>=.5
+    if not matched and containment>=.5:
+        la,lb=stems(first['title']+' '+lead(first)),stems(second['title']+' '+lead(second))
+        shared=len(la&lb)
+        matched=shared>=5 and shared/max(1,min(len(la),len(lb)))>=.4
+    return matched
+
+
+PAIR_MAX_HOURS_APART=6
+
+
+def borderline(first,second):
+    """Pairs the rules keep apart although the headlines share two or more word
+    stems and were first reported within PAIR_MAX_HOURS_APART hours of each other.
+    Reports further apart are usually follow-ups of a running story."""
+    return (len(stems(first['title'])&stems(second['title']))>=2 and not title_match(first,second)
+            and abs(age(first)-age(second))<=PAIR_MAX_HOURS_APART*3600)
+
+
+def places_compatible(first,second):
+    pa,pb=places(first['title']+'. '+first.get('text','')),places(second['title']+'. '+second.get('text',''))
+    return not (pa and pb and not pa&pb)
+
+
+def same_event(first,second):
+    """Conservative event match across publishers with differently worded headlines.
+
+    Rules first (title_match). For borderline pairs a stored "ja" of the local
+    language model counts as a match. Distinct places always keep stories apart.
+    """
+    decided=bool(PAIR_DECISIONS) and 'id' in first and 'id' in second and PAIR_DECISIONS.get(pair_key(first,second)) is True
+    if not (title_match(first,second) or (decided and borderline(first,second))):
+        return False
+    return places_compatible(first,second)
 
 
 def age(article):
@@ -62,9 +138,11 @@ def sentence_units(text):
     # Protect dates, decimals and common abbreviations before sentence splitting.
     text=re.sub(r'(?<=\d)\.(?=\d|\s+(?:Jänner|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember))','\u2024',text)
     text=re.sub(r'\b(?:z\.\s*B|u\.\s*a|d\.\s*h)\.',lambda m:m[0].replace('.','\u2024'),text)
-    text=re.sub(r'\b(?:Dr|Prof|bzw|ca|Nr)\.',lambda m:m[0].replace('.','\u2024'),text)
+    text=re.sub(r'\b(?:Dr|Prof|bzw|ca|Nr|Mio|Mrd|Tsd|St|Hl|Abs|Str|Bd|inkl|ggf|evtl|vgl|Mag|Ing)\.',lambda m:m[0].replace('.','\u2024'),text)
     units=[]
-    for part in re.split(r'(?<=[.!?])\s+',text):
+    # A German sentence never starts with a lowercase word: "Papst Leo XIV. hat",
+    # "von 93,7 Mio. auf", "Von 11. bis 13. Dezember", "Taufpaten etc. zur".
+    for part in re.split(r'(?<=[.!?])\s+(?![a-zäöüß])',text):
         part=part.replace('\u2024','.').strip()
         if not part:continue
         if part[-1] not in '.!?':part+='.'
@@ -105,7 +183,22 @@ def render_draft(draft,sources):
     return headline+'\n'+' '.join(c['text'] for c in draft['claims'])+'\n'+credit
 
 
+def repeats(sentence,old):
+    """True if a sentence only restates an already used one (also across publishers
+    with different quotation marks, pronouns or attribution wording)."""
+    plain=lambda v:re.sub(r'["„“”‚‘’»«\']','',v.casefold())
+    if SequenceMatcher(None,plain(sentence),plain(old)).ratio()>=.86:return True
+    a,b=stems(sentence),stems(old)
+    if not a or not b:return False
+    shared=len(a&b)
+    return shared/len(a|b)>=.82 or (shared>=5 and shared/min(len(a),len(b))>=.75)
+
+
 def formulate(members,sources,max_sentences=2):
+    # Every publisher of the event should contribute where it adds a new sentence,
+    # so the budget grows with the number of publishers (bounded by the 4-sentence cap).
+    publishers=len({sources[a['id']]['publisher'] for a in members if a['id'] in sources}) or 1
+    max_sentences=min(4,max(max_sentences,publishers))
     claims=[];used=[]
     candidates={a['id']:list(evidence_units(a)) for a in members}
     while len(claims)<max_sentences:
@@ -113,9 +206,8 @@ def formulate(members,sources,max_sentences=2):
         for article in members:
             units=candidates[article['id']]
             while units:
-                sentence=units.pop(0);terms=words(sentence)
-                if any(SequenceMatcher(None,sentence.casefold(),old.casefold()).ratio()>=.86 or
-                       (terms and len(terms&words(old))/max(1,len(terms|words(old)))>=.82) for old in used):continue
+                sentence=units.pop(0)
+                if any(repeats(sentence,old) for old in used):continue
                 claims.append({'text':sentence,'source_id':article['id'],'field':'text','quote':sentence})
                 used.append(sentence);progressed=True;break
             if len(claims)>=max_sentences:break
@@ -188,7 +280,8 @@ def verify(draft,members,sources):
             'conflicts':conflicts,'independent_fact_check':False,'source_independence':'not_assessed'}
 
 
-def prepare(store,now,max_sentences=2,writer=None):
+def prepare(store,now,max_sentences=2,writer=None,pair_decisions=None):
+    if pair_decisions is not None:use_pair_decisions(pair_decisions)
     eligible=[dict(a) for a in store.get('articles',[]) if a.get('id') and a.get('title')
             and (a.get('published_at') or 0)<=now and now-86400<age(a)<=now]
     excluded=[{'id':a['id'],'title':a['title'],'url':a.get('url',''),'reason':a.get('exclusion_reason','non_news')} for a in eligible if a.get('content_kind')=='non_news']
@@ -210,7 +303,14 @@ def prepare(store,now,max_sentences=2,writer=None):
             'max_sentences':max_sentences,'sources':sources,'groups':results,'excluded_articles':excluded}
 
 
-def select(report,limit,selection_config=None):
+def publisher_count(report,group):
+    return len({report['sources'][sid]['publisher'] for sid in group['member_ids']})
+
+
+def select(report,limit,selection_config=None,prefer_multi_source=True):
+    """Pick approved groups allowed by the source rules: widely reported events
+    first (capped at three publishers so freshness still decides among them),
+    then source weight, then newest first."""
     try:
         from .news_policy import allowed, source_weight
     except ImportError:
@@ -222,8 +322,10 @@ def select(report,limit,selection_config=None):
             yield (member['title'], member.get('text',''), member.get('url',''), []), next(iter(member.get('feed_urls',[])), '')
     for group in report['groups']:
         group['selection_excluded']=not all(allowed(entry,feed,config) for entry,feed in entries(group))
-    ready=sorted((g for g in report['groups'] if g['verification']['status']=='approved' and not g['selection_excluded']),
-                 key=lambda g:(-max(source_weight(entry,config) for entry,feed in entries(g)), -g['newest_at'],g['id']))
+    def rank(g):
+        coverage=min(3,publisher_count(report,g)) if prefer_multi_source else 1
+        return (-coverage,-max(source_weight(entry,config) for entry,feed in entries(g)),-g['newest_at'],g['id'])
+    ready=sorted((g for g in report['groups'] if g['verification']['status']=='approved' and not g['selection_excluded']),key=rank)
     selected=[];represented=set()
     for group in ready:
         publishers={report['sources'][sid]['publisher'] for sid in group['member_ids']}
@@ -238,15 +340,16 @@ def select(report,limit,selection_config=None):
     return selected
 
 
-def production_plan(path,now,max_sentences=2,limit=5,max_store_age_minutes=30,selection_config=None):
+def production_plan(path,now,max_sentences=2,limit=5,max_store_age_minutes=30,selection_config=None,prefer_multi_source=True):
     path=Path(path)
     if not path.is_file():raise RuntimeError('News store missing; run collect_news.py before production')
     store=json.loads(path.read_text(encoding='utf-8'))
     updated=store.get('updated_at',0)
     if not isinstance(updated,(int,float)) or not 0<=now-updated<=max_store_age_minutes*60:
         raise RuntimeError('News store stale; refresh stored messages before production')
-    report=prepare(store,now,max_sentences=max(1,min(4,max_sentences)))
-    selected=select(report,max(1,min(10,limit)),selection_config)
+    report=prepare(store,now,max_sentences=max(1,min(4,max_sentences)),
+                   pair_decisions=load_pair_decisions(path.parent/'event-pairs.json'))
+    selected=select(report,max(1,min(10,limit)),selection_config,prefer_multi_source)
     report['mode']='production'
     report['selected_ids']=[g['id'] for g in selected]
     output=path.parent/'editorial-report.json'

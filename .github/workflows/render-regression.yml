@@ -11,6 +11,8 @@ on:
       - 'config.schema.json'
       - 'requirements.txt'
       - '.github/workflows/render-regression.yml'
+      - '.github/workflows/news.yml'
+      - '.github/workflows/analyze-rss-topics.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,4 +35,4 @@ jobs:
         env:
           PNH_RENDER_SECONDS: '155'
           PYTHONDONTWRITEBYTECODE: '1'
-        run: sudo unshare --net -- env PNH_RENDER_SECONDS="$PNH_RENDER_SECONDS" PYTHONDONTWRITEBYTECODE=1 "$PWD/.ci-venv/bin/python" scripts/check_repository.py
+        run: sudo unshare --net -- sh -c 'ip link set lo up && exec env PNH_RENDER_SECONDS="$1" PYTHONDONTWRITEBYTECODE=1 "$2" scripts/check_repository.py' sh "$PNH_RENDER_SECONDS" "$PWD/.ci-venv/bin/python"
