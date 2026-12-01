@@ -36,7 +36,7 @@ Das Clustering verwendet eine konservative Ähnlichkeitsheuristik. Ähnliche Art
 
 Der Moderator erscheint im experimentellen Konzept nur in Intro und Outro. Die fünf Nachrichtenbeiträge benötigen daher keine rechenintensive Lippenanimation. Für die MuseTalk-Segmente werden **10 KI-Bilder pro Sekunde** berechnet; FFmpeg interpoliert auf **25 FPS**. Die Stimme bleibt Piper `de_DE-thorsten-high`. Der vollständige Zusammenschnitt war in Testlauf #39800872982 erfolgreich. Die neuesten Änderungen sind noch nicht getestet.
 
-Testworkflow: [Parallel broadcast with MuseTalk](https://github.com/ploeffler/PersonalNewsHost/actions/workflows/parallel-musetalk-broadcast.yml)
+Die MuseTalk-Versuchsworkflows und -Skripte wurden am 01.12.2026 entfernt (#208); sie liegen im Verlauf von PersonalNewsHost.
 
 
 ## Workflows und wichtige Dateien
@@ -46,14 +46,11 @@ Testworkflow: [Parallel broadcast with MuseTalk](https://github.com/ploeffler/Pe
 | `.github/workflows/news.yml` | Produktivveröffentlichung (GitHub um 7, 12, 20 Uhr; optional externer Taktgeber) |
 | `.github/workflows/analyze-rss-topics.yml` | Themenanalyse testen |
 | `.github/workflows/parallel-broadcast.yml` | Parallele Sendung ohne MuseTalk testen |
-| `.github/workflows/musetalk-piper-10fps.yml` | Lippenanimation einzeln testen |
-| `.github/workflows/parallel-musetalk-broadcast.yml` | Vollständige experimentelle Sendung |
 | `scripts/generate.py` | Produktive Generierung |
 | `scripts/analyze_topics.py` | RSS-Themenkandidaten |
 | `scripts/build_broadcast_plan.py` | Szenen- und Sprechplan |
 | `scripts/render_segment.py` | Nachrichtenbeiträge und Standbildszenen |
 | `scripts/story_card.py` | Automatisch erzeugte Nachrichtentafeln |
-| `scripts/render_musetalk_segment.py` | MuseTalk-Intro/-Outro mit Piper |
 | `scripts/assemble_segments.py` | Zusammenfügen der Testsegmente |
 | `assets/` | Moderatorenbild und optionale Kulisse |
 | `docs/` | Veröffentlichte Dateien |
