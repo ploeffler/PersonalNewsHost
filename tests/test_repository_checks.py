@@ -19,18 +19,24 @@ class RepositoryCheckTests(unittest.TestCase):
             root=Path(tmp);p=root/'doc.md';p.write_text('[missing](not-here.md) [web](https://example.org)')
             with patch.object(check,'ROOT',root):self.assertEqual(len(check.links([p])),1)
 
-    def test_network_guard_denies_tcp_udp_and_dns_and_restores(self):
+    def test_network_guard_denies_external_tcp_udp_and_dns_and_restores(self):
         import socket
         original = socket.socket.connect
         with check.offline_network():
             with socket.socket() as client:
                 with self.assertRaisesRegex(OSError, 'Network disabled'):
-                    client.connect(('127.0.0.1', 9))
+                    client.connect(('192.0.2.1', 9))
             with socket.socket(type=socket.SOCK_DGRAM) as client:
                 with self.assertRaisesRegex(OSError, 'Network disabled'):
-                    client.sendto(b'test', ('127.0.0.1', 9))
+                    client.sendto(b'test', ('192.0.2.1', 9))
+            with self.assertRaisesRegex(OSError, 'Network disabled'):
+                socket.create_connection(('example.invalid', 443))
             with self.assertRaisesRegex(OSError, 'Network disabled'):
                 socket.getaddrinfo('example.invalid', 443)
+            # Loopback stays usable for local test servers (test_service); it never leaves the machine.
+            with socket.socket() as server, socket.socket() as client:
+                server.bind(('127.0.0.1', 0)); server.listen(1)
+                client.connect(server.getsockname())
         self.assertIs(socket.socket.connect, original)
 
     def test_site_links_assets_fragments_queries_and_root_paths(self):

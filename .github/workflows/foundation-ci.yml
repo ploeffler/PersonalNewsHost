@@ -50,7 +50,7 @@ jobs:
               else:
                   raise SystemExit('Network isolation failed')
           PY
-          sudo unshare --net -- env PNH_RENDER_SECONDS="$PNH_RENDER_SECONDS" PYTHONDONTWRITEBYTECODE=1 "$PWD/.ci-venv/bin/python" scripts/check_repository.py
+          sudo unshare --net -- sh -c 'ip link set lo up && exec env PNH_RENDER_SECONDS="$1" PYTHONDONTWRITEBYTECODE=1 "$2" scripts/check_repository.py' sh "$PNH_RENDER_SECONDS" "$PWD/.ci-venv/bin/python"
       - name: Offline JavaScript contracts and syntax
         run: |
           sudo unshare --net -- env PATH="$PATH" bash -e -c '
