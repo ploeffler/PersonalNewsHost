@@ -1,12 +1,8 @@
 name: Mirror Newsoutlet tasks to GitHub
+# Archiv (PNH-Issue #208, P5): GitHub-Issues sind die Aufträge, das JSON-Board
+# wird nicht mehr gespiegelt. Kein automatischer Start mehr; nicht von Hand starten,
+# der Lauf würde Issue-Texte aus dem eingefrorenen Board überschreiben.
 on:
-  push:
-    branches: [Full-featured-Newsoutlet]
-    paths:
-      - 'planning/task-board.json'
-      - 'planning/project.json'
-      - 'scripts/sync_github_tasks.py'
-      - '.github/workflows/task-sync.yml'
   workflow_dispatch:
 permissions:
   contents: write
