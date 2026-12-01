@@ -113,7 +113,13 @@
     "pipeline": {
       "enabled": true,
       "method": "local_extractive_multi_source",
-      "max_store_age_minutes": 30
+      "max_store_age_minutes": 30,
+      "prefer_multi_source": true,
+      "llm_pairs": {
+        "enabled": true,
+        "max_pairs_per_run": 40,
+        "time_budget_seconds": 150
+      }
     }
   },
   "media": {
@@ -149,16 +155,16 @@
   "short_updates": {
     "enabled": true,
     "freshness_minutes": 60,
+    "window_minutes": 180,
+    "min_publishers": 2,
+    "max_per_day": 6,
     "interval_minutes": 15,
+    "austria_rule": true,
+    "breaking_feeds": [],
+    "timezone": "Europe/Vienna",
     "breaking": {
-      "keywords": ["eilmeldung", "breaking", "+++", "soeben", "beschlossen", "entscheidet", "zurückgetreten", "rücktritt", "tritt zurück", "gewinnt", "bestätigt", "abgesagt", "gesperrt", "evakuiert", "angriff", "earthquake", "resigns", "announces", "confirms", "cancelled", "evacuated"],
-      "exclude_keywords": [],
-      "sources": [],
-      "min_sources": 1,
-      "max_per_day": 6,
       "max_clip_seconds": 60,
-      "banner_hours": 3,
-      "timezone": "Europe/Vienna"
+      "banner_hours": 3
     }
   },
   "feed_resilience": {

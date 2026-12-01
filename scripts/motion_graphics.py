@@ -55,7 +55,8 @@ def add_news_card(args, filters, current, root, tmp, index, title, source,
     lines = fit_lines(draw, title, title_font, available, 3)
     draw.multiline_text((padding, 43), '\n'.join(lines), font=title_font,
                         fill=style['text'], spacing=8)
-    credit = fit_lines(draw, 'Quelle: ' + source, label_font, available, 1)
+    prefix = 'Quellen: ' if (',' in source or ' +' in source) else 'Quelle: '
+    credit = fit_lines(draw, prefix + source, label_font, available, 1)
     draw.text((padding, height - 30), '\n'.join(credit), font=label_font, fill=style['accent'])
     path = Path(tmp) / f'motion_card_{index}.png'
     image.save(path)

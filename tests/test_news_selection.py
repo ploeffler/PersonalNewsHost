@@ -168,5 +168,35 @@ class NewsSelectionTests(unittest.TestCase):
         self.assertEqual(len(groups), 2)
 
 
+
+
+class CardCreditTests(unittest.TestCase):
+    def test_on_screen_credit_lists_every_publisher_of_the_group(self):
+        group = [story("A", "www.orf.at", 1), story("B", "derstandard.at", 2), story("C", "orf.at", 3)]
+        self.assertEqual(news.card_credit(group), "orf.at, derstandard.at")
+
+    def test_single_source_and_overflow(self):
+        self.assertEqual(news.card_credit([story("A", "krone.at", 1)]), "krone.at")
+        hosts = ["derstandard.at", "kleinezeitung.at", "krone.at", "orf.at", "salzburg24.at", "heute.at"]
+        credit = news.card_credit([story("A", host, i) for i, host in enumerate(hosts)])
+        self.assertTrue(credit.startswith("derstandard.at, kleinezeitung.at"))
+        self.assertRegex(credit, r" \+\d$")
+        self.assertLessEqual(len(credit), 60)
+
+
+
+class SentenceSplitTests(unittest.TestCase):
+    def test_short_update_text_keeps_regnal_numbers_and_abbreviations(self):
+        text = news.edit_news("Papst in Peru", "Papst Leo XIV. hat in Lima gesprochen. Dafür wurden 2 Mio. Euro ausgegeben. Dritter Satz.", "classic", 2, 900)
+        self.assertEqual(text, "Papst in Peru.\nPapst Leo XIV. hat in Lima gesprochen. Dafür wurden 2 Mio. Euro ausgegeben.")
+
+
+class SpokenTextTests(unittest.TestCase):
+    def test_source_credits_are_not_read_aloud(self):
+        self.assertEqual(news.spoken_text("Titel.\nSatz eins.\nQuellen: orf.at, krone.at."), "Titel.\nSatz eins.")
+        self.assertEqual(news.spoken_text("Titel.\nSatz.\nQuelle: orf.at."), "Titel.\nSatz.")
+        self.assertEqual(news.spoken_text("Titel.\nSatz.\\nÜber dieses Ereignis berichten auch: krone.at."), "Titel.\nSatz.")
+        self.assertEqual(news.spoken_text("Die Quellenlage ist unklar."), "Die Quellenlage ist unklar.")
+
 if __name__ == "__main__":
     unittest.main()
