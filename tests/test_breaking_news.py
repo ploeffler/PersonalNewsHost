@@ -67,27 +67,6 @@ class BreakingRulesTests(unittest.TestCase):
         self.assertEqual(b.assess(first, [first, other], s, NOW, 3600), 'Stichwort')
 
 
-class SelectionTests(unittest.TestCase):
-    def test_daily_limit_survives_five_item_cap(self):
-        m = load_short_updates()
-        s = settings(keywords=['eilmeldung'], max_per_day=2)
-        state = {}
-        titles = ['Eilmeldung: Brücke in Linz gesperrt', 'Eilmeldung: Minister tritt zurück',
-                  'Eilmeldung: Erdbeben in Kärnten', 'Eilmeldung: Flughafen Wien geschlossen']
-        for i, title in enumerate(titles):
-            now = NOW + i * 1000
-            c = candidate(title, url=f'https://site{i}.at/a')
-            c['published_at'] = now - 60
-            state = m.select_updates([c], state, now, 60, 15, s)
-        self.assertEqual(len(state['updates']), 2)
-        self.assertEqual(list(state['daily'].values()), [2])
-
-    def test_reason_is_recorded(self):
-        m = load_short_updates()
-        result = m.select_updates([candidate('Eilmeldung: Brücke gesperrt')], {}, NOW, 60, 15, settings())
-        self.assertEqual(result['updates'][0]['reason'], 'Stichwort')
-
-
 class PublicationTests(unittest.TestCase):
     update = {'id': 'a' * 24, 'title': 'Brücke <gesperrt>', 'text': 'Die Brücke ist gesperrt.',
               'created_at': NOW, 'video': 'short-update-video/' + 'a' * 24 + '.mp4', 'video_bytes': 1234}
@@ -129,7 +108,12 @@ def silence(_text, destination, seconds=3):
 
 @unittest.skipUnless(shutil.which('ffmpeg') and shutil.which('ffprobe'), 'FFmpeg needed')
 class AcceptanceTests(unittest.TestCase):
-    def run_feed(self, title, plan=False, speech=silence):
+    """End to end with the event-based detection (short_updates.py, from main #198):
+    the RSS run has stored the articles, detection marks the event, media and
+    publication (feed.xml, banner) follow."""
+
+    def run_store(self, title, argv=(), speech=silence):
+        import time
         m = load_short_updates()
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -138,45 +122,47 @@ class AcceptanceTests(unittest.TestCase):
         docs.mkdir()
         (docs / 'feed.xml').write_text(PublicationTests.feed)
         (docs / 'index.html').write_text('<html><h1>PNH</h1></html>')
-        url = 'https://example.org/eil/1'
-        news = types.SimpleNamespace(
-            CONFIG={'feeds': ['https://example.org/test.rss'], 'short_updates': {'breaking': {'keywords': ['eilmeldung']}}},
-            ATOM='{atom}', feed_timestamp=lambda node: 0, BASE='https://example.org/',
-            FEED_DATES={url: __import__('time').time() - 60},
-            items_from_feed=lambda feed: [(title, 'Ein Zug ist entgleist. Die Strecke ist gesperrt.', url, '')],
-            edit_news=lambda t, d, *a: t + '.\n' + d, synthesize=speech)
+        config = {'site': {'base_url': 'https://example.org/'}, 'short_updates': {'breaking': {'banner_hours': 3}}}
+        (root / 'config.json').write_text(json.dumps(config))
+        published = time.time() - 60
+        article = {'id': 'a1', 'title': title, 'url': 'https://example.org/eil/1', 'published_at': published,
+                   'first_seen_at': published, 'feed_urls': ['https://example.org/test.rss'], 'content_kind': 'news',
+                   'text': 'Bei Wels ist am Vormittag ein Personenzug entgleist. Die Strecke ist bis auf Weiteres gesperrt.'}
+        (docs / 'news-store.json').write_text(json.dumps({'articles': [article], 'feeds': []}))
+        news = types.SimpleNamespace(CONFIG=config, synthesize=speech, spoken_text=lambda text: text)
         with patch.object(m, 'ROOT', root), patch.dict(sys.modules, {'generate': news}):
-            if plan:
-                m.main(['--plan', str(root / 'plan.json')])
-            else:
-                m.main([])
+            m.main(list(argv))
         return docs
 
-    def test_testfeed_with_keyword_creates_short_clip(self):
-        docs = self.run_feed('Eilmeldung: Zug bei Wels entgleist')
+    def test_marked_event_creates_short_clip_feed_entry_and_banner(self):
+        docs = self.run_store('Eilmeldung: Zug bei Wels entgleist')
         update = json.loads((docs / 'short-updates.json').read_text())['updates'][0]
+        self.assertEqual(update['reason'], 'Kennzeichnung')
         clip = docs / update['video']
         self.assertTrue(clip.is_file())
+        self.assertGreater(update['video_bytes'], 0)
         duration = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
                                                   '-of', 'csv=p=0', str(clip)], text=True))
         self.assertLessEqual(duration, 60.5)
-        self.assertIn('Eilmeldung: Eilmeldung: Zug bei Wels entgleist', (docs / 'feed.xml').read_text())
+        feed = (docs / 'feed.xml').read_text()
+        self.assertIn('<category>Eilmeldung</category>', feed)
+        self.assertIn('https://example.org/' + update['video'], feed)
         self.assertIn('id="breaking-banner"', (docs / 'index.html').read_text())
 
     def test_without_hit_no_media_is_produced(self):
         calls = []
-        docs = self.run_feed('Neue Ausstellung im Museum', speech=lambda *a: calls.append(a))
+        docs = self.run_store('Neue Ausstellung im Museum in Wels', speech=lambda *a: calls.append(a))
         self.assertEqual(calls, [])
         self.assertFalse(list((docs / 'short-update-video').glob('*')))
         self.assertFalse(list((docs / 'short-update-audio').glob('*')))
         self.assertNotIn('Eilmeldung', (docs / 'feed.xml').read_text())
 
-    def test_plan_reports_media_need(self):
-        for title, expected in [('Neue Ausstellung im Museum', 'false'), ('Eilmeldung: Zug entgleist', 'true')]:
+    def test_detect_reports_media_need(self):
+        for title, expected in [('Neue Ausstellung im Museum in Wels', 'false'), ('Eilmeldung: Zug bei Wels entgleist', 'true')]:
             with tempfile.NamedTemporaryFile('r+') as output, patch.dict('os.environ', {'GITHUB_OUTPUT': output.name}):
-                docs = self.run_feed(title, plan=True)
-                self.assertEqual(Path(output.name).read_text().strip(), 'media=' + expected)
-                self.assertFalse((docs / 'short-updates.json').exists())
+                docs = self.run_store(title, argv=['--detect'])
+                self.assertEqual(Path(output.name).read_text().strip(), 'media_needed=' + expected)
+                self.assertFalse(list((docs / 'short-update-video').glob('*')))
 
     def test_long_speech_is_capped_at_sixty_seconds(self):
         sys.path.insert(0, str(ROOT / 'scripts'))

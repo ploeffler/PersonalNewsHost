@@ -407,8 +407,7 @@ function fill(c){
  refreshResidency();
  for(const key of fields)$(key).value=c[key]??(key==="voice_pitch_semitones"?0:"");
  $("station_logo").value=c.station_logo??"assets/logo-video.png";
- $("feeds").value=(c.feeds||[]).join("\n");
-<script src="feed-picker.js"></script>
+ feedPicker.setSelected(c.feeds||[]);
   $("editorial_style").value=c.editorial?.style||"classic";
   $("editorial_sentences").value=c.editorial?.max_sentences??2;
   $("media_mode").value=c.media?.mode||"images_and_videos";

@@ -687,8 +687,11 @@ def edit_news(title, description, style, max_sentences, limit):
     months = "|".join((*GERMAN_MONTHS, "Januar", "Februar"))
     protected = re.sub(r"\b(\d{1,2})\.\s+(?=(?:" + months + r")\b)",
                        lambda match: match[1] + "\u2024 ", description)
+    protected = re.sub(r"\b(Dr|Prof|bzw|ca|Nr|Mio|Mrd|Tsd|St|Hl|Abs|Str|inkl|ggf|evtl|vgl)\.",
+                       lambda match: match[1] + "\u2024", protected)
+    # A German sentence never starts with a lowercase word ("Leo XIV. hat").
     sentences = [part.replace("\u2024", ".")
-                 for part in re.split(r"(?<=[.!?])\s+", protected)]
+                 for part in re.split(r"(?<=[.!?])\s+(?![a-zäöüß])", protected)]
     sentences = [x.strip() for x in sentences if x.strip() and x.strip()[-1] in ".!?"]
     sentences = [x for x in sentences if x.casefold().rstrip(".!?") != title.casefold().rstrip(".!?")]
     count = 1 if style == "brief" else max_sentences
@@ -730,6 +733,21 @@ def group_news_items(items, enabled=True):
     return [group[0] for group in groups], groups
 
 
+def card_credit(group, limit=48):
+    """All publishers of an event group for the on-screen credit, shortened to fit the card."""
+    from urllib.parse import urlparse
+    hosts = list(dict.fromkeys((urlparse(entry[2]).hostname or "").removeprefix("www.")
+                               for entry in group if entry[2]))
+    hosts = [host for host in hosts if host] or ["Quelle im Web"]
+    shown = []
+    for host in hosts:
+        if shown and len(", ".join(shown + [host])) > limit:
+            break
+        shown.append(host)
+    rest = len(hosts) - len(shown)
+    return ", ".join(shown)[:75] + (f" +{rest}" if rest else "")
+
+
 def news_section(entry, feed_url, settings):
     """Prefer explicit feed assignments, then bounded headline keywords."""
     sections = settings.get("sections", [])
@@ -753,6 +771,18 @@ def prepare_sections(groups, feeds, settings):
         order = {section["id"]: index for index, section in enumerate(settings.get("sections", []))}
         planned.sort(key=lambda item: order.get(item[1], len(order)))
     return planned
+
+
+SPOKEN_SOURCE_LINE = re.compile(
+    r"^(Quellen?:|Über dieses Ereignis berichten auch:|Im RSS-Beitrag werden als weitere Quellen genannt:"
+    r"|Auch .+ berichten über das Thema\.)")
+
+
+def spoken_text(text):
+    """Text for speech and subtitles: source credits are shown on screen, not read aloud."""
+    lines = [line for line in str(text).replace("\\n", "\n").split("\n")
+             if not SPOKEN_SOURCE_LINE.match(line.strip())]
+    return "\n".join(lines).strip()
 
 
 def subtitle_timestamp(milliseconds, separator="."):
@@ -873,7 +903,8 @@ def _generate():
             max_sentences=int(CONFIG.get("editorial", {}).get("max_sentences", 2)),
             limit=int(CONFIG.get("max_items", 5)),
             max_store_age_minutes=max(1, min(120, int(pipeline.get("max_store_age_minutes", 30)))),
-            selection_config=CONFIG)
+            selection_config=CONFIG,
+            prefer_multi_source=bool(pipeline.get("prefer_multi_source", True)))
         story_groups = []
         entry_feeds = {}
         for prepared in ready:
@@ -1025,6 +1056,8 @@ def _generate():
     parts.append(outro_text)
     script = "\n\n".join(parts)
     (DOCS / "transcript.txt").write_text(script + "\n", encoding="utf-8")
+    # Sources stay in the transcript and on screen; speech and subtitles omit them.
+    spoken_parts = [spoken_text(part) for part in parts]
     with tempfile.TemporaryDirectory() as tmp:
         # Render each spoken segment independently, then concatenate losslessly.
         # The measured WAV sample counts become authoritative scene boundaries.
@@ -1043,7 +1076,7 @@ def _generate():
                 synthesize(part, segment)
             return segment
 
-        segment_paths = parallel_map(synthesize_segment, enumerate(parts), "Speech")
+        segment_paths = parallel_map(synthesize_segment, enumerate(spoken_parts), "Speech")
         with wave.open(str(wav), "wb") as combined:
             for idx, segment in enumerate(segment_paths):
                 with wave.open(str(segment), "rb") as source:
@@ -1070,7 +1103,7 @@ def _generate():
         boundaries = [0.0]
         for seconds in segment_durations:
             boundaries.append(boundaries[-1] + seconds)
-        write_subtitles(parts, boundaries, DOCS, speech_durations, segment_paths)
+        write_subtitles(spoken_parts, boundaries, DOCS, speech_durations, segment_paths)
         timeline = {
             "version": 1,
             "segments": [
@@ -1372,12 +1405,12 @@ def _generate():
             for idx, (title, _, _, _) in enumerate(selected):
                 start_time = boundaries[idx + 2]
                 end_time = boundaries[idx + 3]
-                from urllib.parse import urlparse
                 try:
                     from scripts.motion_graphics import add_news_card, add_section_transition, section_transition_end, load_style
                 except ModuleNotFoundError:
                     from motion_graphics import add_news_card, add_section_transition, section_transition_end, load_style
-                source = urlparse(selected[idx][2]).hostname or "Quelle im Web"
+                print(f"Headline {idx+1}/{story_count}: {start_time:.1f}-{end_time:.1f}s: {title[:65]}")
+                source = card_credit(story_groups[idx])
                 section = section_labels.get(section_ids[idx], "Allgemein")
                 current = add_news_card(
                     args, filters, current, ROOT, tmp, idx, title, source,
@@ -1463,7 +1496,7 @@ def _generate():
     lines = ["<!doctype html><html lang='de'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>",
              "<title>PersonalNewsHost</title><style>body{font:1.1rem system-ui;background:#13243a;color:white;max-width:900px;margin:3rem auto;padding:1rem}a{color:#8ed6ff}video{width:100%}.site-logo{display:block;width:min(320px,75vw);height:auto;margin:0 auto 1.2rem}.logo-link{display:block;text-align:center}</style>",
              "<a class='logo-link' href='" + BASE + "' aria-label='Zur Nachrichtenseite'><img class='site-logo' src='https://raw.githubusercontent.com/ploeffler/PersonalNewsHost/main/assets/logo.png' alt='PersonalNewsHost Logo'></a><h1>PersonalNewsHost</h1><p>Stand: " + html.escape(timestamp) + "</p>",
-             "<video controls src='latest.mp4?v=" + now.strftime("%Y%m%d%H%M%S") + "'><track kind='subtitles' src='subtitles.de.vtt?v=" + now.strftime("%Y%m%d%H%M%S") + "' srclang='de' label='Deutsch' default></video><p><a href='subtitles.de.srt' download>Untertitel (SRT)</a> · <a href='short-updates.html'>Kurzupdates</a> · <a href='feed.xml'>Video-RSS abonnieren</a> · <a href='transcript.txt'>Transkript</a> · <a href='archive.html'>Archiv</a> · <a href='settings.html'>Konfiguration (Beta)</a> · <a href='browser-studio.html'>Browser-Studio (Beta)</a></p><h2>Quellen</h2><ul>"]
+             "<video controls src='latest.mp4?v=" + now.strftime("%Y%m%d%H%M%S") + "'><track kind='subtitles' src='subtitles.de.vtt?v=" + now.strftime("%Y%m%d%H%M%S") + "' srclang='de' label='Deutsch' default></video><p><a href='subtitles.de.srt' download>Untertitel (SRT)</a> · <a href='short-updates.html'>Kurzupdates</a> · <a href='redaktion.html'>Redaktionsübersicht</a> · <a href='feed.xml'>Video-RSS abonnieren</a> · <a href='transcript.txt'>Transkript</a> · <a href='archive.html'>Archiv</a> · <a href='settings.html'>Konfiguration (Beta)</a> · <a href='browser-studio.html'>Browser-Studio (Beta)</a></p><h2>Quellen</h2><ul>"]
     for story_idx, (title, _, link, _) in enumerate(selected):
         safe = link if link.startswith(("https://", "http://")) else "#"
         lines.append("<li><a rel='noopener noreferrer' href='" + html.escape(safe, quote=True) + "'>" + html.escape(title) + "</a>")

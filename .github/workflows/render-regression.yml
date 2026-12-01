@@ -11,6 +11,8 @@ on:
       - 'config.schema.json'
       - 'requirements.txt'
       - '.github/workflows/render-regression.yml'
+      - '.github/workflows/news.yml'
+      - '.github/workflows/analyze-rss-topics.yml'
   workflow_dispatch:
 permissions:
   contents: read
