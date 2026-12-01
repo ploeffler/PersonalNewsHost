@@ -103,17 +103,20 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
-      - name: Install Playwright (uses system Chrome)
-        run: npm install --no-save --no-audit --no-fund playwright@1.56.1
+      - name: Install Playwright and axe-core (uses system Chrome)
+        run: npm install --no-save --no-audit --no-fund playwright@1.56.1 playwright-core@1.56.1 axe-core@4.10.3
       - name: Browser tests
         env:
           CHROME_PATH: /usr/bin/google-chrome
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 --directory docs >/tmp/http.log 2>&1 &
           sleep 1
+          # The start-page accessibility test needs a site copy refreshed by homepage.py (as in foundation-ci).
+          cp -r docs "$RUNNER_TEMP/site"
+          python3 scripts/homepage.py --refresh "$RUNNER_TEMP/site" > /dev/null
           for f in tests/*.cjs; do
             echo "::group::$f"
-            node "$f"
+            SITE_DIR="$RUNNER_TEMP/site" node "$f"
             echo "::endgroup::"
           done
 
