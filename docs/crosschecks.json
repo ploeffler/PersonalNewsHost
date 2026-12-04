@@ -4,6 +4,41 @@
     "matches": [],
     "scope": "stored_source_support",
     "claim_verified": false,
+    "pipeline_group_id": "b3b873354e224bc081b76e48",
+    "verification": {
+      "status": "approved",
+      "scope": "stored_source_support",
+      "issues": [],
+      "claims": [
+        {
+          "claim_index": 0,
+          "source_id": "b58ea1cf9b493765e911939b",
+          "supported": true,
+          "quote": "US-Präsident Donald Trump rückt in der Spionageaffäre um Nvidia-Chef Jensen Huang angesichts des wachsenden Drucks aus dem Kongress zunehmend von dem Manager ab."
+        },
+        {
+          "claim_index": 1,
+          "source_id": "623d73842a7ad8113be53946",
+          "supported": true,
+          "quote": "Lange galt Nvidia-Chef Jensen Huang als enger Verbündeter von Donald Trump."
+        },
+        {
+          "claim_index": 2,
+          "source_id": "46eaa93bdf48b93cbe623f94",
+          "supported": true,
+          "quote": "Am Donnerstag verteidigte der US-Präsident Jensen Huang noch auf Truth Social."
+        }
+      ],
+      "conflicts": [],
+      "independent_fact_check": false,
+      "source_independence": "not_assessed"
+    }
+  },
+  {
+    "status": "source_support_approved",
+    "matches": [],
+    "scope": "stored_source_support",
+    "claim_verified": false,
     "pipeline_group_id": "203d935ba53228b5f7212efb",
     "verification": {
       "status": "approved",
@@ -39,7 +74,7 @@
     "matches": [],
     "scope": "stored_source_support",
     "claim_verified": false,
-    "pipeline_group_id": "10a3b0f334ae86e3ff65db3f",
+    "pipeline_group_id": "826e3cb88c5436e697d63f87",
     "verification": {
       "status": "approved",
       "scope": "stored_source_support",
@@ -47,15 +82,15 @@
       "claims": [
         {
           "claim_index": 0,
-          "source_id": "cd4dc94fa851074e051a7d55",
+          "source_id": "d2de7f114d38b2e467a861b3",
           "supported": true,
-          "quote": "Die \"Gruppe der Umsetzer\" besprach nächste Schritte für Abschiebezentren in Drittstaaten."
+          "quote": "Heimschuh, Bezirk Leibnitz im Bezirk Leibnitz: Bei einem Verkehrsunfall Donnerstagnachmittag, 3. Dezember 2026, wurde ein 43-jähriger Pkw-Lenker aus dem Bezirk Leibnitz schwer verletzt."
         },
         {
           "claim_index": 1,
-          "source_id": "e316a3bcc8df8fff1f39f81b",
+          "source_id": "d2de7f114d38b2e467a861b3",
           "supported": true,
-          "quote": "Am Rande des EU-Innenministertreffens hat sich heute die „Gruppe der Umsetzer“ für Abschiebezentren in Drittstaaten getroffen."
+          "quote": "Der 43-Jährige war gegen 17:00 Uhr mit seinem Pkw auf der Gemeindestraße Weißenbachweg von Unterfahrenbach kommend in Richtung Oberlupitscheni unterwegs."
         }
       ],
       "conflicts": [],
@@ -68,7 +103,7 @@
     "matches": [],
     "scope": "stored_source_support",
     "claim_verified": false,
-    "pipeline_group_id": "6fa14dfc7f4c82dc07d4057a",
+    "pipeline_group_id": "02cc23aff7fb1c681bc46463",
     "verification": {
       "status": "approved",
       "scope": "stored_source_support",
@@ -76,15 +111,15 @@
       "claims": [
         {
           "claim_index": 0,
-          "source_id": "3840b3107a3254cf0fdaca82",
+          "source_id": "1d70ef19dbf16d94165d0e47",
           "supported": true,
-          "quote": "Kalsdorf bei Graz im Bezirk Graz-Umgebung: Ein seit Anfang November 2026 vermisster 39-jähriger irischer Staatsbürger wurde nach einer Suchaktion Mittwochmorgen, 2. Dezember 2026, im Gemeindegebiet von Kalsdorf bei Graz im Mühlgang tot aufgefunden."
+          "quote": "Serbiens Ex-Staatspräsident Aleksandar Vučić ruft zum Boykott der vorgezogenen Präsidentenwahl auf."
         },
         {
           "claim_index": 1,
-          "source_id": "3840b3107a3254cf0fdaca82",
+          "source_id": "5db73d6a0bb1641f3c39c57f",
           "supported": true,
-          "quote": "Weitere Erhebungen laufen."
+          "quote": "Seine Partei SNS (Serbische Fortschrittspartei) stellt für die Wahl am 27. Dezember keinen Kandidaten."
         }
       ],
       "conflicts": [],
@@ -97,7 +132,7 @@
     "matches": [],
     "scope": "stored_source_support",
     "claim_verified": false,
-    "pipeline_group_id": "148dec465f04775233742989",
+    "pipeline_group_id": "3954f388434ee72eb7048ab6",
     "verification": {
       "status": "approved",
       "scope": "stored_source_support",
@@ -105,44 +140,15 @@
       "claims": [
         {
           "claim_index": 0,
-          "source_id": "d9625b60097f6786b4ce2034",
+          "source_id": "f7b20ffcd9f0a859b1ca2665",
           "supported": true,
-          "quote": "Mehrere Mitglieder von Beyachad distanzieren sich von Bennett."
+          "quote": "Ein Generalstreik in Italien führt zu massiven Einschränkungen im Bahn-, Flug- und Nahverkehr."
         },
         {
           "claim_index": 1,
-          "source_id": "46e02babe7a874419f4ed86b",
+          "source_id": "88a5400cd2dcbf52f364d258",
           "supported": true,
-          "quote": "Bewegung bei den Bemühungen zur Bildung einer neuen Regierung in Israel: Sechs Mitglieder des Bündnisses Bejachad wollen die Koalitionsverhandlungen mit Gadi Eisenkot auch ohne ihren Vorsitzenden Naftali Bennett fortsetzen."
-        }
-      ],
-      "conflicts": [],
-      "independent_fact_check": false,
-      "source_independence": "not_assessed"
-    }
-  },
-  {
-    "status": "source_support_approved",
-    "matches": [],
-    "scope": "stored_source_support",
-    "claim_verified": false,
-    "pipeline_group_id": "ea7970b45181569f6708fcfb",
-    "verification": {
-      "status": "approved",
-      "scope": "stored_source_support",
-      "issues": [],
-      "claims": [
-        {
-          "claim_index": 0,
-          "source_id": "a276dcf20c8575d0e54b49d5",
-          "supported": true,
-          "quote": "Die Innenministerinnen und Innenminister der EU haben am Donnerstag in Brüssel eine politische Einigung auf das sogenannte Solidaritätspool 2027 und damit auf die Verteilung von Geflüchteten innerhalb der EU erzielt."
-        },
-        {
-          "claim_index": 1,
-          "source_id": "5d6ea78a65779443abc12179",
-          "supported": true,
-          "quote": "Wie bereits im Vorjahr erhält Österreich eine Ausnahme von den Verpflichtungen."
+          "quote": "Reisende in Italien müssen sich heute auf erhebliche Einschränkungen im öffentlichen Verkehr einstellen."
         }
       ],
       "conflicts": [],
