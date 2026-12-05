@@ -1,8 +1,40 @@
 {
- "generated_at": 1796484764.523328,
+ "generated_at": 1796490490.3384252,
  "broadcast_at": 1796484655.403764,
  "broadcast_title": "Nachrichten 05.12.2026 um 16:30 Uhr",
  "events": [
+  {
+   "id": "31cb45f473e39bccb6b72796",
+   "headline": "Kreml hält Gespräche mit Europäern für sinnlos",
+   "summary": "Der Kreml hält Gespräche mit den Europäern über die Ukraine derzeit für sinnlos. Wenn die Führer Europas so dächten wie Frankreichs Präsident Emmanuel Macron und der britische Premierminister Andrew Burnham, „dürfte eine Fortsetzung der Gespräche in einem multilateralen Format absolut sinnlos sein“, sagte Kreml-Sprecher Dmitri Peskow laut der staatlichen russischen Nachrichtenagentur TASS in Moskau.",
+   "publishers": [
+    "derstandard.at",
+    "orf.at",
+    "krone.at"
+   ],
+   "reports": 3,
+   "newest_at": 1796487837.0,
+   "status": "sendung",
+   "status_label": "In der Sendung (05.12. 16:30)",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "derstandard.at",
+     "title": "Kreml bezeichnet Gespräche mit Europäern sinnlos",
+     "url": "https://www.derstandard.at/jetzt/livebericht/3000000352705/tote-und-verletzte-bei-russischen-angriffen-auf-kyjiw?ref=rss"
+    },
+    {
+     "publisher": "orf.at",
+     "title": "Kreml nennt Gespräche mit Europäern sinnlos",
+     "url": "https://orf.at/stories/3450190/"
+    },
+    {
+     "publisher": "krone.at",
+     "title": "Kreml hält Gespräche mit Europäern für sinnlos",
+     "url": "https://www.krone.at/4403158"
+    }
+   ]
+  },
   {
    "id": "7b512cb2ce17be209aa737a1",
    "headline": "Trump macht UN-Botschafter Waltz zu Pressesprecher",
@@ -68,32 +100,6 @@
    ]
   },
   {
-   "id": "b45ab4b6b4ddd3bcb852a7d8",
-   "headline": "Kreml nennt Gespräche mit Europäern sinnlos",
-   "summary": "Der Kreml hält Gespräche mit den Europäern über die Ukraine derzeit für sinnlos. In der Nacht auf Samstag kam es bei russischen Angriffen auf die ukrainische Hauptstadt Kyjiw zu mehreren Toten und Verletzten.",
-   "publishers": [
-    "derstandard.at",
-    "orf.at"
-   ],
-   "reports": 2,
-   "newest_at": 1796477565.0,
-   "status": "sendung",
-   "status_label": "In der Sendung (05.12. 16:30)",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "derstandard.at",
-     "title": "Kreml bezeichnet Gespräche mit Europäern sinnlos",
-     "url": "https://www.derstandard.at/jetzt/livebericht/3000000352705/tote-und-verletzte-bei-russischen-angriffen-auf-kyjiw?ref=rss"
-    },
-    {
-     "publisher": "orf.at",
-     "title": "Kreml nennt Gespräche mit Europäern sinnlos",
-     "url": "https://orf.at/stories/3450190/"
-    }
-   ]
-  },
-  {
    "id": "013be4f86cde62496e00315f",
    "headline": "Auslandsösterreicher können Urkunden nun online beantragen",
    "summary": "\"Digitales Konsulat\" soll Amtswege erleichtern. Auch für Österreicherinnen und Österreicher, die im Ausland leben, werden Behördenwege vereinfacht.",
@@ -116,6 +122,58 @@
      "publisher": "derstandard.at",
      "title": "Auslandsösterreicher können Urkunden nun online beantragen",
      "url": "https://www.derstandard.at/story/3000000352739/auslandsoesterreicher-koennen-urkunden-nun-online-beantragen?ref=rss"
+    }
+   ]
+  },
+  {
+   "id": "15b507b865536d0e10ef37e3",
+   "headline": "Katrin Beierl feiert in Innsbruck ersten Weltcupsieg",
+   "summary": "Ausgerechnet im eigenen Land hat Katrin Beierl ihren ersten Weltcupsieg gefeiert. Die Niederösterreicherin rast körperlich angeschlagen zum Erfolg auf der Heimbahn.",
+   "publishers": [
+    "derstandard.at",
+    "kleinezeitung.at"
+   ],
+   "reports": 2,
+   "newest_at": 1796485034.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "derstandard.at",
+     "title": "Katrin Beierl holt in Innsbruck im Monobob ihren ersten Weltcupsieg",
+     "url": "https://www.derstandard.at/story/3000000352773/katrin-beierl-holt-in-innsbruck-im-monobob-ihren-ersten-weltcupsieg?ref=rss"
+    },
+    {
+     "publisher": "kleinezeitung.at",
+     "title": "Katrin Beierl feiert in Innsbruck ersten Weltcupsieg",
+     "url": "https://www.kleinezeitung.at/artikel/41525120/katrin-beierl-feiert-in-innsbruck-ersten-weltcupsieg"
+    }
+   ]
+  },
+  {
+   "id": "f50e674bb4178595300bfba9",
+   "headline": "China-Hacker drangen mit KI in US-Behörden-IT ein",
+   "summary": "Hacker mit Verbindungen zu China stehen einem Zeitungsbericht zufolge im Verdacht, mit Hilfe von Künstlicher Intelligenz (KI) in Computersysteme mehrerer US-Behörden eingedrungen zu sein. Betroffen seien unter anderem sensible Netzwerke des Geheimdienstes CIA und der Bundespolizei FBI, berichtete die „NYT“ gestern.",
+   "publishers": [
+    "orf.at",
+    "krone.at"
+   ],
+   "reports": 2,
+   "newest_at": 1796484937.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "orf.at",
+     "title": "Bericht: Chinanahe Hacker drangen in IT von US-Behörden ein",
+     "url": "https://orf.at/stories/3450157/"
+    },
+    {
+     "publisher": "krone.at",
+     "title": "China-Hacker drangen mit KI in US-Behörden-IT ein",
+     "url": "https://www.krone.at/4403082"
     }
    ]
   },
@@ -458,32 +516,6 @@
    ]
   },
   {
-   "id": "3979beb622f61ab2493ff07e",
-   "headline": "Eisenkot kündigt Koalition für kommende Woche an",
-   "summary": "Israels Oppositionsführer Gadi Eisenkot hat angekündigt, seine neue Koalition nach dem Wochenende zu präsentieren. Der mit der Regierungsbildung in Israel beauftragte Ex-Militärchef Gadi Eisenkot will in der kommenden Woche eine möglichst breite Koalition schmieden.",
-   "publishers": [
-    "orf.at",
-    "krone.at"
-   ],
-   "reports": 2,
-   "newest_at": 1796406257.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "orf.at",
-     "title": "Eisenkot plant neue Regierung in Israel erst kommende Woche",
-     "url": "https://orf.at/stories/3450129/"
-    },
-    {
-     "publisher": "krone.at",
-     "title": "Eisenkot kündigt Koalition für kommende Woche an",
-     "url": "https://www.krone.at/4401949"
-    }
-   ]
-  },
-  {
    "id": "59e9ca03f09e261470f060d1",
    "headline": "Kreml: Putin nimmt nicht an G-20-Gipfel in den USA teil",
    "summary": "Der russische Präsident Wladimir Putin nimmt nicht persönlich am Gipfel der G-20 in Miami im US-Bundesstaat Florida teil. Wladimir Putin reist nicht in die USA zum G20-Gipfel, wie der Kreml mitteilte.",
@@ -510,28 +542,822 @@
    ]
   },
   {
-   "id": "a7794308a505c54cf767300d",
-   "headline": "Stadt Paris suspendierte 108 Hort-Betreuer wegen Missbrauchsverdacht",
-   "summary": "Insgesamt wurden seit Beginn des Jahres 281 Hort-Betreuer suspendiert. Die Stadt Paris hat seit Beginn des Jahres 281 Hortbetreuer vom Dienst suspendiert, unter ihnen 108 wegen des Verdachts sexueller Gewalt gegen Kinder.",
+   "id": "57d3313af9577898e3c300b8",
+   "headline": "Single Mine: „Es gehört viel mehr g’schmust auf dieser Welt“",
+   "summary": "Ein Single zum Verlieben. Ein Mann, der ihren Lippenstift statt ihrer Mascara ruiniert, keine Angst vor Saunaaufgüssen hat und mit ihr das Leben feiert: Das wünscht sich Mine (55) aus Villach.",
    "publishers": [
-    "orf.at",
+    "kleinezeitung.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796490210.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "kleinezeitung.at",
+     "title": "Single Mine: „Es gehört viel mehr g’schmust auf dieser Welt“",
+     "url": "https://www.kleinezeitung.at/artikel/41520974/single-mine-es-gehoert-viel-mehr-gschmust-auf-dieser-welt"
+    }
+   ]
+  },
+  {
+   "id": "01821dfa3073fc160317a7f6",
+   "headline": "Wie ein Assacher und seine Liebe zu Nepal gleich mehrfach helfen",
+   "summary": "Max Hölzl bringt Nepalesen, die in Österreich arbeiten wollen, und Gastbetriebe, die Mitarbeiter suchen, zusammen. Seinen Anfang hat alles vor mehreren Jahren genommen.",
+   "publishers": [
+    "kleinezeitung.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796490180.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "kleinezeitung.at",
+     "title": "Wie ein Assacher und seine Liebe zu Nepal gleich mehrfach helfen",
+     "url": "https://www.kleinezeitung.at/artikel/41518918/wie-ein-assacher-und-seine-liebe-zu-nepal-gleich-mehrfach-helfen"
+    }
+   ]
+  },
+  {
+   "id": "6ee38eec9801d7745b816381",
+   "headline": "300 Euro für Kinder aus benachteiligten Familien",
+   "summary": "Sport, Musikunterricht, Nachhilfe oder Schulbedarf: Die geplante „Teilhabekarte“ greift betroffenen Mädchen und Buben mit 300 Euro pro Jahr unter die Arme. Familien können selbst entscheiden, welche der vorgesehenen Angebote ihren Kindern am meisten helfen.",
+   "publishers": [
+    "krone.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796490043.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "krone.at",
+     "title": "300 Euro für Kinder aus benachteiligten Familien",
+     "url": "https://www.krone.at/4402746"
+    }
+   ]
+  },
+  {
+   "id": "fa97b978e2ab8e2bb0db4019",
+   "headline": "Ein Dank an stille Helden am Tag des Ehrenamts",
+   "summary": "Florianis und Mitglieder verschiedener Rettungsorganisationen aus dem Bezirk Neusiedl am See wurden im Landhaus in Eisenstadt geehrt.",
+   "publishers": [
+    "krone.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796490043.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "krone.at",
+     "title": "Ein Dank an stille Helden am Tag des Ehrenamts",
+     "url": "https://www.krone.at/4402753"
+    }
+   ]
+  },
+  {
+   "id": "edb11c4e3ff8a8f153d53522",
+   "headline": "Mann in Linienbus mit einem Olivenglas beschossen",
+   "summary": "In einem Linzer Linienbus schoss am Donnerstag ein Fahrgast mit einem vollen Olivenglas nach einem anderen Mann. Der 48-Jährige kam bei der Attacke mit kleinen Verletzungen davon, macht sich jetzt aber Sorgen um die Sicherheit anderer Fahrgäste.",
+   "publishers": [
+    "krone.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796490035.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "krone.at",
+     "title": "Mann in Linienbus mit einem Olivenglas beschossen",
+     "url": "https://www.krone.at/4403019"
+    }
+   ]
+  },
+  {
+   "id": "ad5b51e26a25ba5a62f853ed",
+   "headline": "Luster aus NÖ strahlt in weltweit größter Moschee",
+   "summary": "Zehn Jahre dauerte es vom ersten Prototypen bis hin zur Lieferung und Montage des einzigartigen Kronleuchters, der in Guntramsdorf, Bezirk Mödling, gebaut und nun in der größten Moschee der Welt erstrahlt.",
+   "publishers": [
+    "krone.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796490034.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "krone.at",
+     "title": "Luster aus NÖ strahlt in weltweit größter Moschee",
+     "url": "https://www.krone.at/4402756"
+    }
+   ]
+  },
+  {
+   "id": "6f1e663b648e8e1988dc8a57",
+   "headline": "Mission Nikolo in Hartberg: „Wollen Herzen zum Leuchten bringen“",
+   "summary": "Auf Einladung des Lions Clubs Thermenland kam der Heilige Nikolaus ins Seniorenhaus Menda, als musikalische Verstärkung hatte er Schüler der MS Gerlitz dabei.",
+   "publishers": [
+    "kleinezeitung.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796490000.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "kleinezeitung.at",
+     "title": "Mission Nikolo in Hartberg: „Wollen Herzen zum Leuchten bringen“",
+     "url": "https://www.kleinezeitung.at/artikel/41521176/mission-nikolo-in-hartberg-wollen-herzen-zum-leuchten-bringen"
+    }
+   ]
+  },
+  {
+   "id": "19e5c460d2a8c4d87ead8da3",
+   "headline": "16 Jahre junges Talent aus Kärnten tanzt in Paris um den WM-Titel",
+   "summary": "Tristan Prawda (16) aus Krumpendorf tanzt am Wochenende bei der Hip-Hop-Freestyle-Weltmeisterschaft in Paris. Der Kärntner lebt seinen Traum.",
+   "publishers": [
+    "kleinezeitung.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796490000.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "kleinezeitung.at",
+     "title": "16 Jahre junges Talent aus Kärnten tanzt in Paris um den WM-Titel",
+     "url": "https://www.kleinezeitung.at/artikel/41522699/16-jahre-junges-talent-aus-kaernten-tanzt-in-paris-um-den-wm-titel"
+    }
+   ]
+  },
+  {
+   "id": "b9da34ebb934412244628924",
+   "headline": "Erstmals an der Spitze: FPÖ hängt ÖVP klar ab",
+   "summary": "Die Chancen dafür stehen gut. Eine von der „Krone“ in Auftrag gegebene Unique-Umfrage zeigt: Die Freiheitlichen haben sogar die 30-Prozent-Marke geknackt und die ÖVP von Landeshauptfrau Karoline Edtstadler deutlich abgehängt.",
+   "publishers": [
+    "krone.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796490000.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "krone.at",
+     "title": "Erstmals an der Spitze: FPÖ hängt ÖVP klar ab",
+     "url": "https://www.krone.at/4402618"
+    }
+   ]
+  },
+  {
+   "id": "26d6eb07f8361b5259d1d022",
+   "headline": "Wegen dieser „Zweitampel“ stoppte Grazerin mitten auf der Kreuzung",
+   "summary": "Kurioser und gar nicht ungefährlicher Vorfall bei Grazer Brücke: Weil die zweite Ampel „im Hintergrund“ Rot zeigte, blieb eine Lenkerin auf der Kreuzung stehen – und erntete ein Hupkonzert. Was dahintersteckt.",
+   "publishers": [
+    "kleinezeitung.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796490000.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "kleinezeitung.at",
+     "title": "Wegen dieser „Zweitampel“ stoppte Grazerin mitten auf der Kreuzung",
+     "url": "https://www.kleinezeitung.at/artikel/41507409/wegen-dieser-zweitampel-stoppte-grazerin-mitten-auf-der-kreuzung"
+    }
+   ]
+  },
+  {
+   "id": "f639faf590efdb640c512602",
+   "headline": "Neue Skischule mit Skiservice-Roboter auf der Weinebene",
+   "summary": "Kurt Jöbstl hat einen Neubau für seine Skischule errichten lassen. Zum Saisonstart am 5. Dezember wurde der Betrieb aufgenommen.",
+   "publishers": [
+    "kleinezeitung.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796490000.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "kleinezeitung.at",
+     "title": "Neue Skischule mit Skiservice-Roboter auf der Weinebene",
+     "url": "https://www.kleinezeitung.at/artikel/41525070/neue-skischule-mit-skiservice-roboter-auf-der-weinebene"
+    }
+   ]
+  },
+  {
+   "id": "f0f8781e85e1ce34a971114b",
+   "headline": "Erstmals erscheint eine Werkausgabe der \"Weltbürgerin\" Hilde Spiel",
+   "summary": "Einst aus Österreich geflüchtet und spät heimgekehrt, wurde Hilde Spiel eine der wichtigsten Repräsentantinnen der deutschsprachigen Literaturlandschaft.",
+   "publishers": [
     "derstandard.at"
    ],
-   "reports": 2,
-   "newest_at": 1796401585.0,
+   "reports": 1,
+   "newest_at": 1796490000.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "derstandard.at",
+     "title": "Erstmals erscheint eine Werkausgabe der \"Weltbürgerin\" Hilde Spiel",
+     "url": "https://www.derstandard.at/story/3000000351944/erstmals-erscheint-eine-werkausgabe-der-weltbuergerin-hilde-spiel?ref=rss"
+    }
+   ]
+  },
+  {
+   "id": "0e6c9d1efdb82b4b51a9be35",
+   "headline": "Arbeiten nach der Pension: \"Ich bin noch nicht fertig mit dem Berufsleben\"",
+   "summary": "Die einen zählen die Tage bis zum Ruhestand. Die anderen hören gar nicht erst auf und arbeiten über das Pensionsalter hinaus.",
+   "publishers": [
+    "derstandard.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796490000.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "derstandard.at",
+     "title": "Arbeiten nach der Pension: \"Ich bin noch nicht fertig mit dem Berufsleben\"",
+     "url": "https://www.derstandard.at/story/3000000341377/arbeiten-nach-der-pension-ich-bin-noch-nicht-fertig-mit-dem-berufsleben?ref=rss"
+    }
+   ]
+  },
+  {
+   "id": "830a3e50ed2968778e582bea",
+   "headline": "Zwei Südkärntner Faschingsvereine pausieren, einer feiert Comeback",
+   "summary": "Die Faschingsgilde Völkermarkt lädt nach einer Pause ab 29. Jänner 2027 wieder zu Sitzungen. In Mittertrixen und Griffen wird es aber keine Sitzungen geben.",
+   "publishers": [
+    "kleinezeitung.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796490000.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "kleinezeitung.at",
+     "title": "Zwei Südkärntner Faschingsvereine pausieren, einer feiert Comeback",
+     "url": "https://www.kleinezeitung.at/artikel/41522527/zwei-suedkaerntner-faschingsvereine-pausieren-einer-feiert-comeback"
+    }
+   ]
+  },
+  {
+   "id": "8fbbbbf254fbbcd5bf546c8f",
+   "headline": "So viel kosten die Christbäume heuer in Mittelkärnten",
+   "summary": "Weihnachten steht vor der Tür und das bedeutet: Der Christbaum muss gekauft werden.",
+   "publishers": [
+    "kleinezeitung.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796490000.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "kleinezeitung.at",
+     "title": "So viel kosten die Christbäume heuer in Mittelkärnten",
+     "url": "https://www.kleinezeitung.at/artikel/41515348/so-viel-kosten-die-christbaeume-heuer-in-mittelkaernten"
+    }
+   ]
+  },
+  {
+   "id": "b74e4517d69478b8f2db8f40",
+   "headline": "Die Macht Amerikas über die Daten Europas",
+   "summary": "Europa steckt Milliarden in den Bau von Rechenzentren und in die digitale Infrastruktur. Doch Server alleine machen noch keine digitale Souveränität.",
+   "publishers": [
+    "krone.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796489953.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "krone.at",
+     "title": "Die Macht Amerikas über die Daten Europas",
+     "url": "https://www.krone.at/4397722"
+    }
+   ]
+  },
+  {
+   "id": "0072e0881898239cafe556fe",
+   "headline": "Meister des flüchtigen Moments",
+   "summary": "Am 5. Dezember 1926 ist Claude Monet, der Gründervater des Impressionismus, in Giverny in Frankreich gestorben. Vom mittellosen, unverstandenen Erneuerer der Kunst wurde er noch zu Lebzeiten zum Nationalhelden Frankreichs – bis zuletzt schuf er, bereits halb erblindet, seine Seerosenbilder in seinem üppigen Gartenidyll.",
+   "publishers": [
+    "orf.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796489799.0,
    "status": "nicht",
    "status_label": "Nicht in der Sendung",
    "breaking_at": null,
    "links": [
     {
      "publisher": "orf.at",
-     "title": "Missbrauchsverdacht: Paris suspendiert über 100 Hortbetreuer",
-     "url": "https://orf.at/stories/3450132/"
-    },
+     "title": "Meister des flüchtigen Moments",
+     "url": "https://orf.at/stories/3449663/"
+    }
+   ]
+  },
+  {
+   "id": "a50eef2d397f46de21c10bf9",
+   "headline": "Wohnhaus in Flammen: Feuerwehr im Großeinsatz",
+   "summary": "Am Samstagnachmittag musste die Feuerwehr in Wien-Hernals zu einem Großeinsatz ausrücken. Eine Wohnung stand in Flammen.",
+   "publishers": [
+    "krone.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796489493.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "krone.at",
+     "title": "Wohnhaus in Flammen: Feuerwehr im Großeinsatz",
+     "url": "https://www.krone.at/4403141"
+    }
+   ]
+  },
+  {
+   "id": "42211da559a2833f2afc1a91",
+   "headline": "„Bitcoin-Apokalypse“ setzte sich weiter fort",
+   "summary": "Der Bitcoin hat am Samstag seine rasante Talfahrt der vergangenen Tage mit hohem Tempo fortgesetzt. Der Kurs der ältesten und bekanntesten Kryptowährung sackte am Samstagnachmittag auf der Handelsplattform Bitstamp zeitweise bis auf rund 40.800 Dollar und damit den tiefsten Stand seit Jänner 2024 ab.",
+   "publishers": [
+    "krone.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796488664.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "krone.at",
+     "title": "„Bitcoin-Apokalypse“ setzte sich weiter fort",
+     "url": "https://www.krone.at/4403226"
+    }
+   ]
+  },
+  {
+   "id": "ecf89eee78972e0c8a885c36",
+   "headline": "Schwarzes Kreuz: Nach 16 Jahren gab Dieter Allesch die Leitung ab",
+   "summary": "Zum Abschied gab es den höchsten Orden des Schwarzen Kreuzes. Der frühere Presseoffizier Gerhard Schweiger ist der neue Geschäftsführer in der Steiermark.",
+   "publishers": [
+    "kleinezeitung.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796488200.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "kleinezeitung.at",
+     "title": "Schwarzes Kreuz: Nach 16 Jahren gab Dieter Allesch die Leitung ab",
+     "url": "https://www.kleinezeitung.at/artikel/41524935/schwarzes-kreuz-nach-16-jahren-gab-dieter-allesch-die-leitung-ab"
+    }
+   ]
+  },
+  {
+   "id": "68db53d8c9d739f14cb7b7bc",
+   "headline": "Auch „Rot“ für Konate hätte wohl nichts geändert",
+   "summary": "Das 1:6 der Altacher gegen Red Bull Salzburg am Freitagabend war die zweithöchste Heimniederlage in der Bundesligahistorie der Rheindörfler. Dabei tat sich ein Klassenunterschied auf, der die Enttäuschung in Grenzen halten ließ.",
+   "publishers": [
+    "krone.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796488197.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "krone.at",
+     "title": "Auch „Rot“ für Konate hätte wohl nichts geändert",
+     "url": "https://www.krone.at/4403185"
+    }
+   ]
+  },
+  {
+   "id": "d49fe2999fffa809a483c791",
+   "headline": "Separatisten überfallen Bergbauprojekt in Pakistan – Geiseln genommen",
+   "summary": "Bewaffnete der Befreiungsarmee Belutschistans (BLA) griffen das Schlaflager von Barrick Mining an. Rund 30 Geiseln werden noch festgehalten, darunter Ausländer.",
+   "publishers": [
+    "derstandard.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796488057.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
     {
      "publisher": "derstandard.at",
-     "title": "Stadt Paris suspendierte 108 Hort-Betreuer wegen Missbrauchsverdacht",
-     "url": "https://www.derstandard.at/story/3000000352703/stadt-paris-suspendierte-108-hort-betreuer-wegen-missbrauchsverdacht?ref=rss"
+     "title": "Separatisten überfallen Bergbauprojekt in Pakistan – Geiseln genommen",
+     "url": "https://www.derstandard.at/story/3000000352779/separatisten-252berfallen-bergbauprojekt-in-pakistan-geiseln-genommen?ref=rss"
+    }
+   ]
+  },
+  {
+   "id": "8ae47133d00c4a8649da1320",
+   "headline": "Gruselige Gesellen beim dritten Kraubather Krampuskränzchen",
+   "summary": "Rund 15 Krampusgruppen trieben beim Krampuskränzchen der Kraubather Ruaßteifl ihr Unwesen. Impressionen von der Veranstaltung.",
+   "publishers": [
+    "kleinezeitung.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796488011.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "kleinezeitung.at",
+     "title": "Gruselige Gesellen beim dritten Kraubather Krampuskränzchen",
+     "url": "https://www.kleinezeitung.at/artikel/41520957/gruselige-gesellen-beim-dritten-kraubather-krampuskraenzchen"
+    }
+   ]
+  },
+  {
+   "id": "a90e6554e151d5842d8782df",
+   "headline": "Grüne stimmen intern für Vermögenssteuer ab 100 Millionen Euro",
+   "summary": "Die Parteispitze setzte sich am Parteitag für eine höhere Schwelle ein – eine Besteuerung erst ab 500 Millionen Euro –, waren damit aber nicht erfolgreich.",
+   "publishers": [
+    "derstandard.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796487681.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "derstandard.at",
+     "title": "Grüne stimmen intern für Vermögenssteuer ab 100 Millionen Euro",
+     "url": "https://www.derstandard.at/story/3000000352778/gr252nen-spitze-unterliegt-auf-parteitag-bei-verm246gensteuer?ref=rss"
+    }
+   ]
+  },
+  {
+   "id": "1435fa125a1850141f6ab225",
+   "headline": "18-jähriger Drogenlenker rast durch drei Gemeinden",
+   "summary": "Unter Drogeneinfluss, ohne Führerschein und mit einem geliehenen Auto liefert sich ein 18-jähriger Österreicher in der Nacht auf Samstag eine gefährliche Verfolgungsjagd mit der Polizei. Seine Flucht führt ihn durch drei Gemeinden.",
+   "publishers": [
+    "krone.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796487631.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "krone.at",
+     "title": "18-jähriger Drogenlenker rast durch drei Gemeinden",
+     "url": "https://www.krone.at/4402754"
+    }
+   ]
+  },
+  {
+   "id": "8ad72615448c23806d18f19c",
+   "headline": "Thomas vor Stefan! Doppelsieg durch Retteneggers",
+   "summary": "Großer Erfolg für Österreichs Nordische Kombinierer: Beim heutigen Bewerb in Trondheim hat Rot-Weiß-Rot einen Doppelsieg gefeiert, dank der Geschwister Rettenegger – der 26 Jahre alte Thomas ist knapp vor seinem 24 Jahre alten Bruder Stefan auf dem obersten Treppchen des Podests gelandet! Dritter wurde der Este Kristjan Ilves ….",
+   "publishers": [
+    "krone.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796486902.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "krone.at",
+     "title": "Thomas vor Stefan! Doppelsieg durch Retteneggers",
+     "url": "https://www.krone.at/4403102"
+    }
+   ]
+  },
+  {
+   "id": "6543644e60417ffe6a9228ad",
+   "headline": "Sorge über Mehrkosten von Reform",
+   "summary": "Nach der Einigung auf eine Verlängerung des Zivildienstes samt besserer Bezahlung voraussichtlich ab 2029 sorgen sich die Organisationen, die Zivildiener beschäftigen, über mögliche Mehrkosten. Kritisch gegenüber den Kosten zeigte sich auch der Vorsitzende der Wehrdienstkommission Erwin Hameseder.",
+   "publishers": [
+    "orf.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796486719.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "orf.at",
+     "title": "Sorge über Mehrkosten von Reform",
+     "url": "https://orf.at/stories/3450171/"
+    }
+   ]
+  },
+  {
+   "id": "b5cad603dfc4f991bc2aa709",
+   "headline": "Rauchfangkehrer als Millionenbetrüger enttarnt",
+   "summary": "Schwarzer Ruß, schmutziges Geld! Als Glücksbringer sind Rauchfangkehrer rund um Silvester nicht wegzudenken – ein Unternehmer aus Oberösterreich arbeitet allerdings mit einer Schwarzen Kasse in die eigene Tasche.",
+   "publishers": [
+    "krone.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796486438.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "krone.at",
+     "title": "Rauchfangkehrer als Millionenbetrüger enttarnt",
+     "url": "https://www.krone.at/4402468"
+    }
+   ]
+  },
+  {
+   "id": "6aa2dfa747f6810c5a0de6ab",
+   "headline": "Van der Bellen dankt den Feuerwehr-Helden",
+   "summary": "Nach den verheerenden Waldbränden im Föhrenwald bei St. Egyden am Steinfeld (NÖ) hat Bundespräsident Alexander Van der Bellen die Einsatzkräfte persönlich getroffen. Dabei würdigte er das Engagement der Freiwilligen und sprach mit ihnen über die zunehmenden Herausforderungen durch Extremwetter.",
+   "publishers": [
+    "krone.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796486415.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "krone.at",
+     "title": "Van der Bellen dankt den Feuerwehr-Helden",
+     "url": "https://www.krone.at/4401797"
+    }
+   ]
+  },
+  {
+   "id": "e5aa3db3ac9e70af358812fd",
+   "headline": "Die Stimme für das Unausgesprochene",
+   "summary": "Krammer erhält den Preis des Landes Kärnten für Prosa. Für ihr Romanprojekt über die Kärntner Slowenen hat die in Wien lebende Niederösterreicherin Interviews geführt und in Kärnten recherchiert.",
+   "publishers": [
+    "kleinezeitung.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796486400.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "kleinezeitung.at",
+     "title": "Die Stimme für das Unausgesprochene",
+     "url": "https://www.kleinezeitung.at/artikel/41515203/die-stimme-fuer-das-unausgesprochene"
+    }
+   ]
+  },
+  {
+   "id": "a5e3fe64d5ce2ac10c776455",
+   "headline": "Babys aus der Region Villach",
+   "summary": "Sie sind die Zukunft Villachs, das ganze Glück ihrer Eltern und die beste Nachricht, die wir überbringen können. Klicken Sie sich hier durch Villachs Babywelt.",
+   "publishers": [
+    "kleinezeitung.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796486400.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "kleinezeitung.at",
+     "title": "Babys aus der Region Villach",
+     "url": "https://www.kleinezeitung.at/artikel/39568090/babys-aus-der-region-villach"
+    }
+   ]
+  },
+  {
+   "id": "754a29fa1d7566cf3cb82279",
+   "headline": "Nach Aus in Seeboden heißt es nun in Spittal „Habe d‘Ehre“",
+   "summary": "Das beliebte Restaurant ist vom See in die Stadt gezogen. Neben Pizza und Burgern will man künftig noch mehr Grillspezialitäten und Calamari bieten.",
+   "publishers": [
+    "kleinezeitung.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796486400.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "kleinezeitung.at",
+     "title": "Nach Aus in Seeboden heißt es nun in Spittal „Habe d‘Ehre“",
+     "url": "https://www.kleinezeitung.at/artikel/41523007/nach-aus-in-seeboden-heisst-es-nun-in-spittal-habe-dehre"
+    }
+   ]
+  },
+  {
+   "id": "c4728dbed1bdfb23fa07b06b",
+   "headline": "Was Sie heute streamen können: So schlecht steht es um Gleichbehandlung in den USA",
+   "summary": "Ava DuVernay untersucht in der Netflix-Doku \"Der 14.\" den 14. Artikel der US-Verfassung.",
+   "publishers": [
+    "derstandard.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796486400.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "derstandard.at",
+     "title": "Was Sie heute streamen können: So schlecht steht es um Gleichbehandlung in den USA",
+     "url": "https://www.derstandard.at/story/3000000352472/was-sie-heute-streamen-koennen-so-schlecht-steht-es-um-gleichbehandlung-in-den-usa?ref=rss"
+    }
+   ]
+  },
+  {
+   "id": "7dad12bf204cb65711b7ca38",
+   "headline": "Junge Stimmen wollen die Südweststeiermark mitgestalten",
+   "summary": "65 Jugendliche diskutierten im Greith Haus mit Politikern über die Zukunft der Südweststeiermark. Ihre Themen: Mobilität, Freizeit, Bildung und Mitbestimmung.",
+   "publishers": [
+    "kleinezeitung.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796486400.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "kleinezeitung.at",
+     "title": "Junge Stimmen wollen die Südweststeiermark mitgestalten",
+     "url": "https://www.kleinezeitung.at/artikel/41519633/junge-stimmen-wollen-die-suedweststeiermark-mitgestalten"
+    }
+   ]
+  },
+  {
+   "id": "379ef45fcefa690542d26a74",
+   "headline": "Psychotherapeut Ottomeyer über Kickl: \"Viele in Österreich leben in Erwartung eines Volkstribuns\"",
+   "summary": "Klaus Ottomeyer kritisiert die fatale Neigung österreichischer Wähler und Wählerinnen zu \"Angebertypen\". Die Verrohung sei weit gediehen.",
+   "publishers": [
+    "derstandard.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796486400.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "derstandard.at",
+     "title": "Psychotherapeut Ottomeyer über Kickl: \"Viele in Österreich leben in Erwartung eines Volkstribuns\"",
+     "url": "https://www.derstandard.at/story/3000000352234/psychotherapeut-ottomeyer-ueber-kickl-viele-in-oesterreich-leben-in-erwartung-eines-volkstribuns?ref=rss"
+    }
+   ]
+  },
+  {
+   "id": "8851297592fcfee41af7b399",
+   "headline": "Was macht \"Georg aus Wien\" 30 Jahre nach seinem ikonischen Auftritt bei \"Herzblatt\"?",
+   "summary": "1996 machte die Dating-Show \"Herzblatt\" Georg Dinhobl bekannt. Sein Auftritt ging später auf Youtube viral.",
+   "publishers": [
+    "derstandard.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796486400.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "derstandard.at",
+     "title": "Was macht \"Georg aus Wien\" 30 Jahre nach seinem ikonischen Auftritt bei \"Herzblatt\"?",
+     "url": "https://www.derstandard.at/story/3000000350815/was-macht-georg-aus-wien-30-jahre-nach-seinem-ikonischen-auftritt-bei-herzblatt?ref=rss"
+    }
+   ]
+  },
+  {
+   "id": "496bf664c8090e2f793ca615",
+   "headline": "Europas Technologiebranche ist besser als ihr Ruf",
+   "summary": "Europas Techbranche steht aus Sicht des Chefs der EZB-Forschungsabteilung im globalen Wettbewerb besser da als oft behauptet. Die vorherrschende Darstellung zeichne Europa oft als „Museum alter Industrien“, dem zudem ein Ökosystem für Risikokapital fehle, schreibt Luc Laeven im Blog der Notenbank.",
+   "publishers": [
+    "krone.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796486081.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "krone.at",
+     "title": "Europas Technologiebranche ist besser als ihr Ruf",
+     "url": "https://www.krone.at/4403129"
+    }
+   ]
+  },
+  {
+   "id": "53f5a5b5182bd4642e5e5b05",
+   "headline": "Rettenegger-Brüder sorgen für ÖSV-Doppelsieg bei Kombi-Weltcup in Trondheim",
+   "summary": "Thomas landet vor Stefan Rettenegger und wiederholt seinen Vorjahreserfolg. Katharina Gruber katapultiert sich mit einem weiten Satz aufs Podest.",
+   "publishers": [
+    "derstandard.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796485424.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "derstandard.at",
+     "title": "Rettenegger-Brüder sorgen für ÖSV-Doppelsieg bei Kombi-Weltcup in Trondheim",
+     "url": "https://www.derstandard.at/story/3000000352777/nord-kombination-retteneggers-besorgten-214sv-doppelsieg-in-trondheim?ref=rss"
+    }
+   ]
+  },
+  {
+   "id": "039f3a33b25073bb0599e826",
+   "headline": "Verdächtiger war der Polizei schon bekannt",
+   "summary": "Am Freitag wurde die Leiche einer 65-Jährigen in Klagenfurt vorgefunden – ihr Ehemann steht seither unter Mordverdacht! Am Samstag wurde bereits der Leichnam obduziert, der Verdächtige streitet bislang jedenfalls alles ab – er war der Polizei aber bereits länger bekannt.",
+   "publishers": [
+    "krone.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796485369.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "krone.at",
+     "title": "Verdächtiger war der Polizei schon bekannt",
+     "url": "https://www.krone.at/4402747"
+    }
+   ]
+  },
+  {
+   "id": "4644fe12440a4e0fb7ad6d0c",
+   "headline": "Elon Musks Vater in Rom auf der Intensivstation",
+   "summary": "Errol Musk, Vater von Tech-Milliardär Elon Musk, ist nach einem medizinischen Notfall in Rom auf eine Intensivstation eingeliefert worden. Bei ihm wurde eine transitorische ischämische Attacke (TIA) festgestellt, wie aus Ärzteangaben hervorgeht.",
+   "publishers": [
+    "krone.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796484985.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "krone.at",
+     "title": "Elon Musks Vater in Rom auf der Intensivstation",
+     "url": "https://www.krone.at/4403085"
+    }
+   ]
+  },
+  {
+   "id": "c629cd53175b2cfa22ee9b56",
+   "headline": "6-Millionen-Euro-Panne: SP tadelt „Respektlosigkeit gegen Gemeinden“",
+   "summary": "SPÖ-Chef Max Lercher und Neos-Landesprecher Niko Swatek kritisieren die Landesregierung für das Excel-Gate in der Verwaltung hart.",
+   "publishers": [
+    "kleinezeitung.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796484600.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "kleinezeitung.at",
+     "title": "6-Millionen-Euro-Panne: SP tadelt „Respektlosigkeit gegen Gemeinden“",
+     "url": "https://www.kleinezeitung.at/artikel/41524692/6-millionen-euro-panne-sp-tadelt-respektlosigkeit-gegen-gemeinden"
     }
    ]
   },
@@ -698,7 +1524,7 @@
   {
    "id": "83365e24d9ee84e7f67890ac",
    "headline": "Hier begrüßt nun Roboter mit Wiener Schmäh Gäste",
-   "summary": "Ein Wiener Lokal wagt einen Versuchs samti Wiener Dialekt...",
+   "summary": "Ein Wiener Lokal wagt einen Versuchs samt Wiener Dialekt ...",
    "publishers": [
     "krone.at"
    ],
@@ -2882,7 +3708,7 @@
   },
   {
    "id": "0bfd2e87a8c890872ed3a18a",
-   "headline": "Showdown im WM-Playoff jetzt live: Österreich vs. Schweiz 0:0",
+   "headline": "Showdown im WM-Playoff jetzt live: Österreich gleicht gegen die Schweiz zum 1:1 aus",
    "summary": "Wer es nicht ins Stadion schafft, kann beim wichtigsten Frauen-Länderspiel des Jahres im Ticker mitfiebern.",
    "publishers": [
     "derstandard.at"
@@ -2895,7 +3721,7 @@
    "links": [
     {
      "publisher": "derstandard.at",
-     "title": "Showdown im WM-Playoff jetzt live: Österreich vs. Schweiz 0:0",
+     "title": "Showdown im WM-Playoff jetzt live: Österreich gleicht gegen die Schweiz zum 1:1 aus",
      "url": "https://www.derstandard.at/jetzt/livebericht/3000000352744/liveticker-zum-showdown-im-wm-playoff-oefb-frauen-empfangen-die-schweiz-ab-1610-uhr?ref=rss"
     }
    ]
@@ -5121,26 +5947,6 @@
    ]
   },
   {
-   "id": "935fa6fe170928f2d071ed9e",
-   "headline": "Bericht: Chinanahe Hacker drangen in IT von US-Behörden ein",
-   "summary": "Hacker mit Verbindungen zu China stehen einem Bericht der „New York Times“ („NYT“) zufolge im Verdacht, mit Hilfe von künstlicher Intelligenz (KI) in die Computersysteme mehrerer US-Behörden eingedrungen zu sein. Betroffen seien unter anderem sensible Netzwerke des Geheimdienstes CIA und der Bundespolizei FBI, berichtete die „NYT“ gestern.",
-   "publishers": [
-    "orf.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796423633.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "orf.at",
-     "title": "Bericht: Chinanahe Hacker drangen in IT von US-Behörden ein",
-     "url": "https://orf.at/stories/3450157/"
-    }
-   ]
-  },
-  {
    "id": "a1bf7753d8189b7da0ab7e2f",
    "headline": "TSMC investiert weitere 100 Milliarden Dollar in den USA",
    "summary": "Damit steigt die Gesamtinvestition des weltgrößten Chip-Auftragsfertiger TSMC in dem Land auf 365 Milliarden Dollar.",
@@ -6201,6 +7007,26 @@
    ]
   },
   {
+   "id": "c2eb2f5c953423f0e58060a8",
+   "headline": "Eisenkot kündigt Koalition für kommende Woche an",
+   "summary": "Israels Oppositionsführer Gadi Eisenkot hat angekündigt, seine neue Koalition nach dem Wochenende zu präsentieren. „Ich arbeite daran, in der kommenden Woche die am breitesten aufgestellte mögliche Regierung zu bilden“, sagte er am Freitag.",
+   "publishers": [
+    "krone.at"
+   ],
+   "reports": 1,
+   "newest_at": 1796406257.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "krone.at",
+     "title": "Eisenkot kündigt Koalition für kommende Woche an",
+     "url": "https://www.krone.at/4401949"
+    }
+   ]
+  },
+  {
    "id": "a5bac6c938bd881a43ef7a0e",
    "headline": "Rapids X-Faktor spricht nur von der „Okay-Saison“",
    "summary": "Im Sommer kam er ablösefrei nach Wien-Hütteldorf, mittlerweile kristallierte sich Tonni Adamsen als das Puzzlestück heraus, das Rapid noch gefehlt hat. Der bescheidene Däne bleibt trotz Topzahlen aber selbst kiritisch, sein kurioser Weg vom Fensterputzer zum Profi funktionierte auch ganze „ohne einen Plan“.",
@@ -6361,926 +7187,6 @@
    ]
   },
   {
-   "id": "bd957c055939b154d3c5f879",
-   "headline": "Taser-Einsatz: Mit 50.000 Volt gegen Angreifer",
-   "summary": "Jedes Jahr wird in Österreich im Schnitt 22-mal der Taser von Polizisten bei Amtshandlungen eingesetzt. Nach einem erfolgreichen Pilotprojekt in Wien wird der Einsatz der Blitzpistole nun auch in Oberösterreich ausgewertet.",
-   "publishers": [
-    "krone.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796403653.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "krone.at",
-     "title": "Taser-Einsatz: Mit 50.000 Volt gegen Angreifer",
-     "url": "https://www.krone.at/4401688"
-    }
-   ]
-  },
-  {
-   "id": "b1fb8aa91f6ca4154e6b4c29",
-   "headline": "Guttenberg überzeugt: „KI bietet große Chancen“",
-   "summary": "Der ehemalige deutsche Wirtschaftsminister Karl Theodor zu Guttenberg sprach im Tiroler Seefeld beim europäischen Mediengipfel über Autokraten und die Künstliche Intelligenz.",
-   "publishers": [
-    "krone.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796403648.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "krone.at",
-     "title": "Guttenberg überzeugt: „KI bietet große Chancen“",
-     "url": "https://www.krone.at/4401425"
-    }
-   ]
-  },
-  {
-   "id": "3dea0d94d84acf9f707654b7",
-   "headline": "Hochmair und Sinemus „so glücklich wie noch nie“",
-   "summary": "Die „Krone“ hat es bereits seit Sommer immer wieder angedeutet. Dem deutschen Magazin „Bunte“ gegenüber hat sich Modedesignerin Carolin Sinemus nun zum ersten Mal klar und deutlich zu ihrem Beziehungsstatus mit Philipp Hochmair geäußert.",
-   "publishers": [
-    "krone.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796403643.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "krone.at",
-     "title": "Hochmair und Sinemus „so glücklich wie noch nie“",
-     "url": "https://www.krone.at/4401801"
-    }
-   ]
-  },
-  {
-   "id": "22abc1d5034d39a6aa1d6318",
-   "headline": "Warum man sich den Umzug gut überlegen soll",
-   "summary": "Wer eine neue Wohnung sucht, erlebt oft eine böse Überraschung. Während die Mieten steigen, kommt der Wohnungsbau kaum vom Fleck.",
-   "publishers": [
-    "krone.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796403640.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "krone.at",
-     "title": "Warum man sich den Umzug gut überlegen soll",
-     "url": "https://www.krone.at/4395950"
-    }
-   ]
-  },
-  {
-   "id": "874cb899a768dfb30f548956",
-   "headline": "IT-Wirrwarr: Schüler halfen Senioren weiter",
-   "summary": "Zu einer besonders schönen Begegnung mit viel Mehrwert ist es am Mittwoch in der HTL Wolfsberg gekommen. Die Schüler halfen Besucher mit ihren IT-Problemen.",
-   "publishers": [
-    "krone.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796403637.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "krone.at",
-     "title": "IT-Wirrwarr: Schüler halfen Senioren weiter",
-     "url": "https://www.krone.at/4400501"
-    }
-   ]
-  },
-  {
-   "id": "4a013316fd961beca244739c",
-   "headline": "Rotkreuz-Affäre: Was auf Betroffene jetzt zukommt",
-   "summary": "Seit den ersten „Krone“-Enthüllungen hat sich die steirische Rotkreuz-Causa deutlich ausgeweitet. Interne Prüfungen, personelle Konsequenzen und Einschränkungen im „Sani“-Betrieb werfen zahlreiche Fragen auf.",
-   "publishers": [
-    "krone.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796403608.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "krone.at",
-     "title": "Rotkreuz-Affäre: Was auf Betroffene jetzt zukommt",
-     "url": "https://www.krone.at/4401611"
-    }
-   ]
-  },
-  {
-   "id": "2c717787a3c22a92519e7b8e",
-   "headline": "Haben Touristiker selbst hohe Nächtigungsabgabe vorgeschlagen?",
-   "summary": "Ein der Redaktion anonym zugespieltes Perspektivenpapier der elf steirischen Erlebnisregionen gibt den Anschein. Was Touristiker Andreas Keinprecht dazu sagt.",
-   "publishers": [
-    "kleinezeitung.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796403600.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "kleinezeitung.at",
-     "title": "Haben Touristiker selbst hohe Nächtigungsabgabe vorgeschlagen?",
-     "url": "https://www.kleinezeitung.at/artikel/41467494/haben-touristiker-selbst-hohe-naechtigungsabgabe-vorgeschlagen"
-    }
-   ]
-  },
-  {
-   "id": "897169700888beea75d450f9",
-   "headline": "„Neue“ Villacher Straße: Verkehrschaos bewahrheitet sich nicht",
-   "summary": "Die Reduktion der Fahrspuren in der Villacher Straße in Klagenfurt führt zu einem „Verkehrschaos“, glaubte die FSP. Polizei und Land können das nach den ersten „Praxistagen“ verneinen.",
-   "publishers": [
-    "kleinezeitung.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796403600.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "kleinezeitung.at",
-     "title": "„Neue“ Villacher Straße: Verkehrschaos bewahrheitet sich nicht",
-     "url": "https://www.kleinezeitung.at/artikel/41521552/neue-villacher-strasse-verkehrschaos-bewahrheitet-sich-nicht"
-    }
-   ]
-  },
-  {
-   "id": "4944e0ed48abd7e1b5d87f5c",
-   "headline": "Zukunft der Mitarbeiter ungewiss: Betreiber für JuZe St. Veit fix",
-   "summary": "Das Jugendzentrum St. Veit hatte bisher die Kinderfreunde als Träger. Mit 1. Jänner soll sich das ändern.",
-   "publishers": [
-    "kleinezeitung.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796403600.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "kleinezeitung.at",
-     "title": "Zukunft der Mitarbeiter ungewiss: Betreiber für JuZe St. Veit fix",
-     "url": "https://www.kleinezeitung.at/artikel/41521463/zukunft-der-mitarbeiter-ungewiss-betreiber-fuer-juze-st-veit-fix"
-    }
-   ]
-  },
-  {
-   "id": "80853b701eb2791de7ca9438",
-   "headline": "Wehrdienstreform-Einigung: Kleine Schritte in die richtige Richtung",
-   "summary": "Die Dreierkoalition legt zum Ende des Herbstes einige Ergebnisse auf den Tisch und einigt sich auch mit den Grünen. Das ist mehr, als die FPÖ zu tun bereit ist.",
-   "publishers": [
-    "derstandard.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796403600.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "derstandard.at",
-     "title": "Wehrdienstreform-Einigung: Kleine Schritte in die richtige Richtung",
-     "url": "https://www.derstandard.at/story/3000000352687/wehrdienstreform-einigung-kleine-schritte-in-die-richtige-richtung?ref=rss"
-    }
-   ]
-  },
-  {
-   "id": "9b56845e54b242619ae4b094",
-   "headline": "Party in Seiersberg erinnert an ein legendäres Grazer Lokal",
-   "summary": "Am Samstag steigt bei „Santa’s Secret“ in Seiersberg „The Legendary Bang Revival“ – in Erinnerung an das Lokal in der Dreihackengasse.",
-   "publishers": [
-    "kleinezeitung.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796403600.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "kleinezeitung.at",
-     "title": "Party in Seiersberg erinnert an ein legendäres Grazer Lokal",
-     "url": "https://www.kleinezeitung.at/artikel/41518213/party-in-seiersberg-erinnert-an-ein-legendaeres-grazer-lokal"
-    }
-   ]
-  },
-  {
-   "id": "0f729d025bb798dd84d15ab2",
-   "headline": "Zwei Jahre schwelender Streit um Zubau der Feuerwehr Altenmarkt",
-   "summary": "Seit 2024 plant die Freiwillige Feuerwehr Altenmarkt den Ausbau ihres Rüsthauses. Anrainer fordern laufend Anpassungen der Pläne – zurecht, wie auch das Landesverwaltungsgericht befand.",
-   "publishers": [
-    "kleinezeitung.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796403600.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "kleinezeitung.at",
-     "title": "Zwei Jahre schwelender Streit um Zubau der Feuerwehr Altenmarkt",
-     "url": "https://www.kleinezeitung.at/artikel/41516009/zwei-jahre-schwelender-streit-um-zubau-der-feuerwehr-altenmarkt"
-    }
-   ]
-  },
-  {
-   "id": "37f5826b872e27abb028198f",
-   "headline": "24 Türchen, 24 Gelegenheiten für einen Familienstreit",
-   "summary": "Seit Jahren sorgt der Adventkalender in der Familie unserer Autorin für Tränen, Wutanfälle und schlaflose Nächte. Heuer hat ihr fünfjähriger Sohn das Problem bereits am 2. Dezember gelöst.",
-   "publishers": [
-    "derstandard.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796403600.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "derstandard.at",
-     "title": "24 Türchen, 24 Gelegenheiten für einen Familienstreit",
-     "url": "https://www.derstandard.at/story/3000000352204/24-tuerchen-24-gelegenheiten-fuer-einen-familienstreit?ref=rss"
-    }
-   ]
-  },
-  {
-   "id": "ccc7879b34aa4d1ce99ccca6",
-   "headline": "Ein Duell „Mann gegen Mann“ mitten in Feldkirch",
-   "summary": "Eine verabredete Schlägerei mitten im Vorarlberger Feldkirch und eine handfeste Auseinandersetzung mit der Polizei bringen einen jungen Türken vor Gericht. Während sein einstiger Kontrahent derzeit unauffindbar ist, muss der bereits vorbestrafte Arbeitslose nun die Konsequenzen für sein Verhalten tragen.",
-   "publishers": [
-    "krone.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796403594.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "krone.at",
-     "title": "Ein Duell „Mann gegen Mann“ mitten in Feldkirch",
-     "url": "https://www.krone.at/4401509"
-    }
-   ]
-  },
-  {
-   "id": "85bf62117ccff0a616d1e5fd",
-   "headline": "„Europa ist im Umgang mit Russland gespalten“",
-   "summary": "Ex-Bundeskanzler Alexander Schallenberg (ÖVP) sieht Europa im Umgang mit Russland gespalten. Polen und die baltischen Staaten würden die russische Bedrohung unmittelbarer wahrnehmen als die Länder weiter westlich, sagte er am Donnerstagabend in Seefeld in Tirol.",
-   "publishers": [
-    "krone.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796403554.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "krone.at",
-     "title": "„Europa ist im Umgang mit Russland gespalten“",
-     "url": "https://www.krone.at/4401882"
-    }
-   ]
-  },
-  {
-   "id": "9d1ca7ac508675ff16c0ecac",
-   "headline": "Über diesen Gemeinden kreist der Pleitegeier",
-   "summary": "Der Schuldenstand aller österreichischen Gemeinden ist enorm und wächst ständig. Dabei gibt es Gemeinden, die gänzlich ohne Fremdfinanzierung auskommen, andere wiederum versinken im Schuldensumpf.",
-   "publishers": [
-    "krone.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796403290.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "krone.at",
-     "title": "Über diesen Gemeinden kreist der Pleitegeier",
-     "url": "https://www.krone.at/4399883"
-    }
-   ]
-  },
-  {
-   "id": "6164a9fefea3f57c04147c99",
-   "headline": "Mordalarm in Kärnten: 66-Jährige erschlagen",
-   "summary": "Zu einer schrecklichen Bluttat ist es am Freitag in Klagenfurt gekommen. Ein 65-Jähriger soll seine Lebensgefährtin (66) in der gemeinsamen Wohnung erschlagen haben.",
-   "publishers": [
-    "krone.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796403007.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "krone.at",
-     "title": "Mordalarm in Kärnten: 66-Jährige erschlagen",
-     "url": "https://www.krone.at/4401845"
-    }
-   ]
-  },
-  {
-   "id": "9a1c97e1f6826fd1eb704976",
-   "headline": "LASK will Leader Rapid stoppen – Uniteds Megakrise",
-   "summary": "Runde 15 in der heimischen Bundesliga könnte eine bereits eine vorentscheidende werden. Rapid kann mit einem Heimsieg über den LASK die Oberösterreicher frühzeitig aus dem Titelrennen nehmen.",
-   "publishers": [
-    "krone.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796402861.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "krone.at",
-     "title": "LASK will Leader Rapid stoppen – Uniteds Megakrise",
-     "url": "https://www.krone.at/4401903"
-    }
-   ]
-  },
-  {
-   "id": "ab978539dff1c9fc346b1164",
-   "headline": "Nationalbank rutscht mit ihren Immobilien doch nicht ins Minus",
-   "summary": "Der Immobilienkonzern der Oesterreichischen Nationalbank soll heuer doch in der Gewinnzone bleiben: Die Gruppe wird umstrukturiert, ein Teil des Personals in eine neue Service-Gesellschaft abgezogen.",
-   "publishers": [
-    "derstandard.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796402538.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "derstandard.at",
-     "title": "Nationalbank rutscht mit ihren Immobilien doch nicht ins Minus",
-     "url": "https://www.derstandard.at/story/3000000352568/nationalbank-rutscht-mit-ihren-immobilien-doch-nicht-ins-minus?ref=rss"
-    }
-   ]
-  },
-  {
-   "id": "8e4b3cc34333cf575a3aa9e4",
-   "headline": "21 Verletzte bei Kollision von Lkw und Straßenbahn in Wien",
-   "summary": "Bei einer Kollision zwischen einem Lkw und einer Straßenbahn der Linie 18 am Freitagnachmittag in Wien wurde eine Person schwer verletzt, 21 Menschen wurden ins Krankenhaus gebracht.",
-   "publishers": [
-    "kleinezeitung.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796402111.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "kleinezeitung.at",
-     "title": "21 Verletzte bei Kollision von Lkw und Straßenbahn in Wien",
-     "url": "https://www.kleinezeitung.at/artikel/41523459/21-verletzte-bei-kollision-von-lkw-und-strassenbahn-in-wien"
-    }
-   ]
-  },
-  {
-   "id": "16af46538265e81b6941033e",
-   "headline": "Granada wird eine von zwei Kulturhauptstädten 2031",
-   "summary": "Die südspanische Stadt Granada wird eine von insgesamt zwei europäischen Kulturhauptstädten im Jahr 2031. Das gab die EU-Kommission am Freitag in Brüssel bekannt.",
-   "publishers": [
-    "krone.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796402044.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "krone.at",
-     "title": "Granada wird eine von zwei Kulturhauptstädten 2031",
-     "url": "https://www.krone.at/4401858"
-    }
-   ]
-  },
-  {
-   "id": "6fd2d72b47b86ecee9b69974",
-   "headline": "Koralmbahn und teurer Sprit bremsen den Autoverkehr in Kärnten ein",
-   "summary": "Deutlicher Rückgang des Verkehrs auf der Südautobahn A 2 durch die Koralmbahn. Verkehrsbelastung im Frühverkehr sei laut VCÖ aber weiterhin sehr hoch.",
-   "publishers": [
-    "kleinezeitung.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796401800.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "kleinezeitung.at",
-     "title": "Koralmbahn und teurer Sprit bremsen den Autoverkehr in Kärnten ein",
-     "url": "https://www.kleinezeitung.at/artikel/41521943/koralmbahn-und-teurer-sprit-bremsen-den-autoverkehr-in-kaernten-ein"
-    }
-   ]
-  },
-  {
-   "id": "c3fdbdefebd3c6e56a67c069",
-   "headline": "66-jährige Klagenfurterin getötet, Partner festgenommen",
-   "summary": "Der Tat verdächtigt wird der 65-Jährige Lebensgefährte, der auch selbst die Rettung rief.",
-   "publishers": [
-    "derstandard.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796401309.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "derstandard.at",
-     "title": "66-jährige Klagenfurterin getötet, Partner festgenommen",
-     "url": "https://www.derstandard.at/story/3000000352702/66-jaehrige-klagenfurterin-getoetet-partner-festgenommen?ref=rss"
-    }
-   ]
-  },
-  {
-   "id": "613c666670ae27b0d149bf75",
-   "headline": "Was beim „HNDBL3BEAT“ in Graz am Samstag alles neu ist",
-   "summary": "Vier Teams, ein Spieltag: Während die Liga pausiert, geht der neue Handball-Bewerb in seine zweite Auflage. In Graz spielt die Gruppe Süd um ein Ticket für das Finale in Wien.",
-   "publishers": [
-    "kleinezeitung.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796401302.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "kleinezeitung.at",
-     "title": "Was beim „HNDBL3BEAT“ in Graz am Samstag alles neu ist",
-     "url": "https://www.kleinezeitung.at/artikel/41523493/was-beim-hndbl3beat-in-graz-am-freitag-alles-neu-ist"
-    }
-   ]
-  },
-  {
-   "id": "e54b7e450d7886028bffaa42",
-   "headline": "Bestnote für Pfandbriefe der Hypo Oberösterreich",
-   "summary": "Die internationale Ratingagentur Standard & Poor’s hat die Hypothekenpfandbriefe der oberösterreichischen Landesbank erstmals mit der höchstmöglichen Bonitätsnote AAA bewertet. Das soll der Bank auch mehr Spielraum bei der Finanzierung des Wohnbaus verschaffen.",
-   "publishers": [
-    "krone.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796400923.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "krone.at",
-     "title": "Bestnote für Pfandbriefe der Hypo Oberösterreich",
-     "url": "https://www.krone.at/4401853"
-    }
-   ]
-  },
-  {
-   "id": "b6a6eed0eb5c2b500b77b2dd",
-   "headline": "Von Tiefkühlpizza & Co. schrumpfen Muskeln",
-   "summary": "Dass Tiefkühlpizza & Co. nicht gerade gesund sind, ist keine Neuigkeit. Fertigpizza und andere abgepackte Snacks könnten aber deutlich schädlicher sein als bisher angenommen und regelrecht die Muskeln wegschmelzen lassen.",
-   "publishers": [
-    "krone.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796400607.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "krone.at",
-     "title": "Von Tiefkühlpizza & Co. schrumpfen Muskeln",
-     "url": "https://www.krone.at/4401747"
-    }
-   ]
-  },
-  {
-   "id": "0a0150585ac13a7cb05d353b",
-   "headline": "Trump darf nicht mehr auf Nibelungentreue der Republikaner hoffen",
-   "summary": "Die Anhörung von Nvidia-Chef Jensen Huang vor dem US-Senat zeigt, worauf sich der US-Präsident nun einstellen muss: Gegenwind auch aus der eigenen Partei - angefacht von ihm selbst.",
-   "publishers": [
-    "derstandard.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796400420.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "derstandard.at",
-     "title": "Trump darf nicht mehr auf Nibelungentreue der Republikaner hoffen",
-     "url": "https://www.derstandard.at/story/3000000352678/trump-darf-nicht-mehr-auf-nibelungentreue-der-republikaner-hoffen?ref=rss"
-    }
-   ]
-  },
-  {
-   "id": "029f3adf85555945ec7775e7",
-   "headline": "Eisbärin in Dänemark brachte Drillinge zur Welt",
-   "summary": "In einem dänischen Tierpark hat eine Eisbärin Drillinge zur Welt gebracht. Normalerweise bekommen Eisbären ein bis zwei Jungtiere gleichzeitig, eine Geburt von Drillingen ist sehr selten.",
-   "publishers": [
-    "krone.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796400268.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "krone.at",
-     "title": "Eisbärin in Dänemark brachte Drillinge zur Welt",
-     "url": "https://www.krone.at/4401829"
-    }
-   ]
-  },
-  {
-   "id": "da9828e8f9903ad6dff58686",
-   "headline": "Drohnen-Boom als Jobmotor für das weite Land",
-   "summary": "Europas Milliarden für Aufrüstung in Sachen Sicherheit sollen heimische Betriebe stärken und 5000 Jobs schaffen – das gab Landeschefin Mikl-Leitner jetzt als „Marschrichtung“ vor!",
-   "publishers": [
-    "krone.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796400057.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "krone.at",
-     "title": "Drohnen-Boom als Jobmotor für das weite Land",
-     "url": "https://www.krone.at/4400436"
-    }
-   ]
-  },
-  {
-   "id": "cbbd91ab977421a966b4e113",
-   "headline": "Kultband Bon Jovi geht 2027 in die Verlängerung",
-   "summary": "„It’s my life, it’s now or never“: Wer im kommenden Jahr gemeinsam mit Jon Bon Jovi und seiner Band deren größten Hymnen anstimmen möchte, hat nun gleich zweimal die Gelegenheit dazu. Neben dem „Krone“-Konzert am 11. Juni 2027 legen die US-Rocker am 13. Juni jetzt im Wiener Ernst-Happel-Stadion nach.",
-   "publishers": [
-    "krone.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796400036.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "krone.at",
-     "title": "Kultband Bon Jovi geht 2027 in die Verlängerung",
-     "url": "https://www.krone.at/4401668"
-    }
-   ]
-  },
-  {
-   "id": "3a6f4feb87b8b56609fae0d4",
-   "headline": "Im Mariazeller Erlaufsee kann man jetzt auch unter Wasser wallfahren",
-   "summary": "Am Grund des Erlaufsees thront seit dem ersten Adventsonntag eine Marienstatue. Die Idee für das steirisch-niederösterreichische Projekt hatte Günter Persoglia aus Kapfenberg.",
-   "publishers": [
-    "kleinezeitung.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796400000.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "kleinezeitung.at",
-     "title": "Im Mariazeller Erlaufsee kann man jetzt auch unter Wasser wallfahren",
-     "url": "https://www.kleinezeitung.at/artikel/41520445/im-mariazeller-erlaufsee-kann-man-jetzt-auch-unter-wasser-wallfahren"
-    }
-   ]
-  },
-  {
-   "id": "e38dab4dbd7313f390247c75",
-   "headline": "Schönste Nebensache der Welt: \"Selling Sunset\"",
-   "summary": "Die zehnte Staffel startet auf Netflix. Der Trailer ist vielversprechend: Es fliegen wieder die Fetzen.",
-   "publishers": [
-    "derstandard.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796400000.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "derstandard.at",
-     "title": "Schönste Nebensache der Welt: \"Selling Sunset\"",
-     "url": "https://www.derstandard.at/story/3000000352465/schoenste-nebensache-der-welt-selling-sunset?ref=rss"
-    }
-   ]
-  },
-  {
-   "id": "0c0f962b76ed1237cafb0ac3",
-   "headline": "Aus dem Jörgerbad zur Feuerwehr – wohin in Wien alte Bauteile wandern",
-   "summary": "Am Nordwestbahnhof werden 190.000 Tonnen Abbruchmaterial vor Ort wieder verbaut. Langsam, aber sicher wird Kreislaufwirtschaft auch am Bau immer mehr zum Thema.",
-   "publishers": [
-    "derstandard.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796400000.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "derstandard.at",
-     "title": "Aus dem Jörgerbad zur Feuerwehr – wohin in Wien alte Bauteile wandern",
-     "url": "https://www.derstandard.at/story/3000000346762/aus-dem-joergerbad-zur-feuerwehr-wohin-in-wien-alte-bauteile-wandern?ref=rss"
-    }
-   ]
-  },
-  {
-   "id": "4a4c69ee0ea7359952b2341e",
-   "headline": "Fischbesatz: Neue Räuber für Südkärntner Badesee",
-   "summary": "Mehrere hundert Kilogramm Hechte und Zander aus dem Burgenland wurden vor Kurzem in den Klopeiner See eingesetzt.",
-   "publishers": [
-    "kleinezeitung.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796400000.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "kleinezeitung.at",
-     "title": "Fischbesatz: Neue Räuber für Südkärntner Badesee",
-     "url": "https://www.kleinezeitung.at/artikel/41523509/fischbesatz-neue-raeuber-fuer-suedkaerntner-badesee"
-    }
-   ]
-  },
-  {
-   "id": "9fb13e488343505e1f5f83f6",
-   "headline": "Intendantin Degot: Steirischer Herbst wird zu \"belanglosem Stadtfest degradiert\"",
-   "summary": "Seit der Ausschreibung für die Festivalintendanz ab 2028 gehen die Wogen hoch. Noch-Intendantin Ekaterina Degot ortet mangelnde Professionalität seitens der Politik.",
-   "publishers": [
-    "derstandard.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796400000.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "derstandard.at",
-     "title": "Intendantin Degot: Steirischer Herbst wird zu \"belanglosem Stadtfest degradiert\"",
-     "url": "https://www.derstandard.at/story/3000000352573/intendantin-degot-steirischer-herbst-wird-zu-belanglosem-stadtfest-degradiert?ref=rss"
-    }
-   ]
-  },
-  {
-   "id": "d4551c57454545655ad1edca",
-   "headline": "Ein Umstieg auf Erneuerbare würde im jetzigen Stromnetz die Gefahr für Blackouts erhöhen",
-   "summary": "Eine neue Studie ermittelt eine hundertfach erhöhte Gefahr für schwere Stromausfälle bei klimaneutraler Stromversorgung. Doch die Lösungen sind vergleichsweise günstig.",
-   "publishers": [
-    "derstandard.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796400000.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "derstandard.at",
-     "title": "Ein Umstieg auf Erneuerbare würde im jetzigen Stromnetz die Gefahr für Blackouts erhöhen",
-     "url": "https://www.derstandard.at/story/3000000352605/ein-umstieg-auf-erneuerbare-wuerde-im-jetzigen-stromnetz-die-gefahr-fuer-blackouts-erhoehen?ref=rss"
-    }
-   ]
-  },
-  {
-   "id": "e46556bf7a5c68c71b2acd2e",
-   "headline": "Warum Deutschlandsbergs Schüler kaum Platz zum Turnen haben",
-   "summary": "Im Bundesschulzentrum gibt es nur drei Säle und einen Gymnastikraum. Einige Schulen der Stadt weichen in Koralmhalle, Jufa und Laßnitzhaus aus.",
-   "publishers": [
-    "kleinezeitung.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796400000.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "kleinezeitung.at",
-     "title": "Warum Deutschlandsbergs Schüler kaum Platz zum Turnen haben",
-     "url": "https://www.kleinezeitung.at/artikel/41522314/warum-deutschlandsbergs-schueler-kaum-platz-zum-turnen-haben"
-    }
-   ]
-  },
-  {
-   "id": "b9353ec542f97f2b23b46b85",
-   "headline": "Diese Adventmärkte in Kärnten sollte man nicht verpassen",
-   "summary": "Von historischen Innenhöfen bis zu winterlichen Berglandschaften: Zahlreiche besondere Kulissen laden ein, die Vorweihnachtszeit in Kärnten und Osttirol zu genießen.",
-   "publishers": [
-    "kleinezeitung.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796400000.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "kleinezeitung.at",
-     "title": "Diese Adventmärkte in Kärnten sollte man nicht verpassen",
-     "url": "https://www.kleinezeitung.at/artikel/41522290/diese-adventmaerkte-in-kaernten-sollte-man-nicht-verpassen"
-    }
-   ]
-  },
-  {
-   "id": "4605fe319a7684ef89ddcc92",
-   "headline": "Koalitionskrach: Heftige grüne Kritik an KPÖ",
-   "summary": "Nächste Runde im Grazer Budget-Schlamassel: Nachdem KPÖ-Finanzstadtrat Manfred Eber ein nicht ausfinanziertes Budget vorgelegt hat und wieder Millionen eingespart werden müssen, kommt auch vom grünen Koalitionspartner heftige Kritik. Nun soll eine interne Revision eingeleitet werden.",
-   "publishers": [
-    "krone.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796399997.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "krone.at",
-     "title": "Koalitionskrach: Heftige grüne Kritik an KPÖ",
-     "url": "https://www.krone.at/4401475"
-    }
-   ]
-  },
-  {
-   "id": "4e67c348374356d40cf224ab",
-   "headline": "Nvidia-Aktien fielen vorbörslich um mehr als sechs Prozent",
-   "summary": "Laut Berichten reicht das Unternehmen den Quartalsbericht wohl später ein, obwohl Finanzchefin Kress noch vor kurzem erklärt hatte, dass der Bericht fast fertig sei.",
-   "publishers": [
-    "derstandard.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796399891.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "derstandard.at",
-     "title": "Nvidia-Aktien fielen vorbörslich um mehr als sechs Prozent",
-     "url": "https://www.derstandard.at/story/3000000352700/bericht-nvidia-reicht-quartalsbericht-wohl-sp228ter-ein?ref=rss"
-    }
-   ]
-  },
-  {
-   "id": "ee7edcf787e2bdbfec5cdb37",
-   "headline": "USA: Weniger Jobs, aber sinkende Arbeitslosigkeit",
-   "summary": "In den USA ist die Arbeitslosigkeit im November überraschend etwas gesunken. Die Arbeitslosenquote fiel auf 4,0 Prozent von zuvor 4,1 Prozent.",
-   "publishers": [
-    "krone.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796399821.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "krone.at",
-     "title": "USA: Weniger Jobs, aber sinkende Arbeitslosigkeit",
-     "url": "https://www.krone.at/4401783"
-    }
-   ]
-  },
-  {
-   "id": "3c914a80e576a17f26716e16",
-   "headline": "Wie viel ist der Sessel des Uno-Generalsekretärs wert?",
-   "summary": "Die Vereinigten Arabischen Emirate sind nah am höchsten Uno-Job und scheinen dazu bereit, deswegen ihre Sudan-Politik zu ändern.",
-   "publishers": [
-    "derstandard.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796399629.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "derstandard.at",
-     "title": "Wie viel ist der Sessel des Uno-Generalsekretärs wert?",
-     "url": "https://www.derstandard.at/story/3000000352588/wie-viel-ist-der-sessel-des-uno-generalsekretaers-wert?ref=rss"
-    }
-   ]
-  },
-  {
-   "id": "edf575410f9efc39f3437ab0",
-   "headline": "Grazer Haushalt 2027 laut Finanzstadtrat \"nicht ausfinanziert\"",
-   "summary": "Finanzstadtrat legt Voranschlag vor, einzelne Investitionen noch in Schwebe. Schuldenstand wächst, aber bis 2031 nicht mehr rapide.",
-   "publishers": [
-    "derstandard.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796399571.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "derstandard.at",
-     "title": "Grazer Haushalt 2027 laut Finanzstadtrat \"nicht ausfinanziert\"",
-     "url": "https://www.derstandard.at/story/3000000352699/grazer-haushalt-2027-laut-finanzstadtrat-nicht-ausfinanziert?ref=rss"
-    }
-   ]
-  },
-  {
-   "id": "6a2bcfa763c5c0f98754f05e",
-   "headline": "Frau tot aufgefunden: Bluttat in Klagenfurt",
-   "summary": "Am Freitag kam es in Klagenfurt-Viktring zu einer Gewalttat. Nach ersten Informationen steht ein Mann im Verdacht, seine Lebensgefährtin tödlich verletzt zu haben.",
-   "publishers": [
-    "kleinezeitung.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796399315.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "kleinezeitung.at",
-     "title": "Frau tot aufgefunden: Bluttat in Klagenfurt",
-     "url": "https://www.kleinezeitung.at/artikel/41522108/frau-tot-aufgefunden-mordalarm-in-klagenfurt"
-    }
-   ]
-  },
-  {
-   "id": "cb79f8f159013442323f748b",
-   "headline": "Musikverein Graz: Schuberts Nöte",
-   "summary": "Ausgezeichnet: Das Trio Brontë im Grazer Kammermusiksaal.",
-   "publishers": [
-    "kleinezeitung.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796398860.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "kleinezeitung.at",
-     "title": "Musikverein Graz: Schuberts Nöte",
-     "url": "https://www.kleinezeitung.at/artikel/41523402/musikverein-graz-schuberts-noete"
-    }
-   ]
-  },
-  {
-   "id": "132fc0c6b232008671eaeb73",
-   "headline": "Ukraine attackierte großen Sprengstoffhersteller",
-   "summary": "Das ukrainische Militär hat in der Nacht auf Freitag mehrere Ziele in russischen Regionen angegriffen, darunter einen der größten Sprengstoffhersteller Russlands. Auch ein Werk zur Herstellung von Fliegerbomben und ein Seehafen seien getroffen worden, sagte der ukrainische Präsident Wolodymyr Selenskyj.",
-   "publishers": [
-    "krone.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796398405.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "krone.at",
-     "title": "Ukraine attackierte großen Sprengstoffhersteller",
-     "url": "https://www.krone.at/4401763"
-    }
-   ]
-  },
-  {
    "id": "bd5d49d89b39dcd7316376d5",
    "headline": "Wie spät ist es auf dem Mond? Der Streit um eine einheitliche Mondzeit",
    "summary": "",
@@ -7297,46 +7203,6 @@
      "publisher": "derstandard.at",
      "title": "Wie spät ist es auf dem Mond? Der Streit um eine einheitliche Mondzeit",
      "url": "https://www.derstandard.at/story/3000000352516/wie-spaet-ist-es-auf-dem-mond-der-streit-um-eine-einheitliche-mondzeit?ref=rss"
-    }
-   ]
-  },
-  {
-   "id": "da09b4afc0fd2bc00057a29c",
-   "headline": "Sudoku extrem schwierig 6589a",
-   "summary": "",
-   "publishers": [
-    "derstandard.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796403600.0,
-   "status": "zurueckgestellt",
-   "status_label": "Zurückgestellt: kein verwertbarer Text in der Quelle",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "derstandard.at",
-     "title": "Sudoku extrem schwierig 6589a",
-     "url": "https://www.derstandard.at/story/3000000348463/sudoku-sschwierig-6434a?ref=rss"
-    }
-   ]
-  },
-  {
-   "id": "451295f78c1727b9e1ba64a4",
-   "headline": "Squiggly Sudoku schwierig 6589b",
-   "summary": "",
-   "publishers": [
-    "derstandard.at"
-   ],
-   "reports": 1,
-   "newest_at": 1796403600.0,
-   "status": "zurueckgestellt",
-   "status_label": "Zurückgestellt: kein verwertbarer Text in der Quelle",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "derstandard.at",
-     "title": "Squiggly Sudoku schwierig 6589b",
-     "url": "https://www.derstandard.at/story/3000000348464/squiggly-sudoku-s6434b?ref=rss"
     }
    ]
   }
