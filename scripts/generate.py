@@ -6,11 +6,17 @@ import html
 import json
 import re
 import subprocess
+import shutil
 import tempfile
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+try:
+    from scripts import media_rights
+except ModuleNotFoundError:  # run from the scripts folder
+    import media_rights
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -126,7 +132,7 @@ def download_media(candidates, mode, directory, index, max_bytes):
                             raise ValueError("RSS media too large")
                         output.write(chunk)
             subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(path)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=12)
-            return (path, kind)
+            return (path, kind, url)
         except Exception as exc:
             print(f"RSS media skipped: {type(exc).__name__}: {exc}")
     return None
@@ -278,8 +284,8 @@ def article_image_candidates(url):
 def improve_news_image(path, settings):
     """Conservative Pillow upscaling (max 2x) with light contrast/sharpening.
 
-    The former FSRCNN/OpenCV mode was removed (Nov. 2026); "ai" in older
-    configs is treated like "balanced"."""
+    The former FSRCNN/OpenCV mode was removed (Nov. 2026, main PR #207); "ai"
+    in older configs is treated like "balanced"."""
     from PIL import Image, ImageEnhance, ImageOps
     mode = settings.get("enhancement", "balanced")
     if mode == "off":
@@ -307,7 +313,7 @@ def improve_news_image(path, settings):
 def search_commons_image(title):
     """Find a conservatively matched, public-domain/CC0 illustrative photo."""
     from urllib.parse import urlencode
-    words = re.findall(r"[^\\W_]{4,}", title, flags=re.UNICODE)
+    words = re.findall(r"[^\W_]{4,}", title, flags=re.UNICODE)
     stop = {"diese", "einer", "einem", "einen", "wegen", "heute", "nach", "über", "gegen", "mehr", "beim", "durch", "sowie", "neuen", "neuer", "nicht", "wird", "sind"}
     terms = [w for w in words if w.casefold() not in stop][:5]
     if len(terms) < 2:
@@ -337,7 +343,9 @@ def search_commons_image(title):
                 continue
             image_url = info.get("thumburl") or info.get("url")
             if image_url and image_url.startswith("https://"):
-                return image_url, page.get("title", ""), info.get("descriptionurl", "")
+                meta = info.get("extmetadata", {})
+                return (image_url, page.get("title", ""), info.get("descriptionurl", ""),
+                        meta.get("LicenseShortName", {}).get("value", ""), meta.get("Artist", {}).get("value", ""))
     except Exception as exc:
         print(f"Commons image search unavailable: {exc}")
     return None
@@ -374,7 +382,11 @@ def select_balanced_groups(groups, limit):
         return (urlparse(entry[2]).hostname or "").removeprefix("www.")
     def newest(group):
         return max(FEED_DATES.get(entry[2], 0.0) for entry in group)
-    ranked = sorted(groups, key=newest, reverse=True)
+    try:
+        from .news_policy import source_weight
+    except ImportError:
+        from news_policy import source_weight
+    ranked = sorted(groups, key=lambda group: (max(source_weight(entry, CONFIG) for entry in group), newest(group)), reverse=True)
     selected, represented = [], set()
     # First pass: one story per previously unrepresented publisher.
     for group in ranked:
@@ -394,7 +406,12 @@ def select_balanced_groups(groups, limit):
 
 
 def items_from_feed(url):
-    root = ET.fromstring(fetch(url))
+    try:
+        from scripts.feed_resilience import load_feed
+    except ModuleNotFoundError:
+        from feed_resilience import load_feed
+    # Retries transient errors and falls back to the last valid copy (T071).
+    root = load_feed(url, lambda: fetch(url), ET.fromstring, CONFIG, ROOT)
     result = []
     for node in root.findall(".//item")[:15]:
         title = clean(node.findtext("title"))
@@ -427,11 +444,75 @@ def items_from_feed(url):
 def run(args):
     subprocess.run(args, check=True, stdout=subprocess.DEVNULL, timeout=480)
 
-def adjust_voice_pitch(wav):
+def render_stage(seconds, titles, boundaries):
+    """Name the scene at FFmpeg's current output timestamp, not input loading."""
+    if seconds < boundaries[2]:
+        return 'Intro'
+    for index, title in enumerate(titles):
+        if seconds < boundaries[index + 3]:
+            return f'Beitrag {index + 1}/{len(titles)}: {" ".join(title.split())}'
+    return 'Outro'
+
+
+def render_time(progress):
+    """Read the latest complete FFmpeg progress timestamp (in microseconds)."""
+    try:
+        lines = progress.read_text(encoding='utf-8').splitlines()
+    except OSError:
+        return None
+    for line in reversed(lines):
+        if line.startswith('out_time_us='):
+            try:
+                return max(0, int(line.split('=', 1)[1]) / 1_000_000)
+            except ValueError:
+                continue
+    return None
+
+
+def run_render(args, titles, boundaries):
+    """Keep existing timeout/error handling while reporting live render scenes."""
+    import threading
+    import time
+    duration = boundaries[-1]
+    with tempfile.TemporaryDirectory() as tmp:
+        progress = Path(tmp) / 'ffmpeg-progress.txt'
+        stopped = threading.Event()
+        last_stage = None
+        last_log = 0.0
+        position = 0.0
+
+        def report():
+            nonlocal last_stage, last_log, position
+            current = render_time(progress)
+            if current is not None:
+                position = max(position, min(current, duration))
+            stage = render_stage(position, titles, boundaries)
+            now = time.monotonic()
+            if stage != last_stage or now - last_log >= 15:
+                print(f'[Render] {stage} | Videozeit {position:.1f}/{duration:.1f} s', flush=True)
+                last_stage, last_log = stage, now
+
+        def monitor():
+            while not stopped.wait(1):
+                report()
+
+        report()
+        watcher = threading.Thread(target=monitor, name='render-progress', daemon=True)
+        watcher.start()
+        try:
+            run([args[0], '-progress', str(progress), '-stats_period', '1', '-nostats', *args[1:]])
+        finally:
+            stopped.set()
+            watcher.join()
+            report()
+        print('[Render] Rendering abgeschlossen.', flush=True)
+
+
+def adjust_voice_pitch(wav, profile=None):
     """Lower or raise voice pitch with FFmpeg while preserving speech duration."""
     import math
     import wave
-    semitones = float(CONFIG.get("voice_pitch_semitones", 0))
+    semitones = float((profile or {}).get("voice_pitch_semitones", CONFIG.get("voice_pitch_semitones", 0)))
     if not math.isfinite(semitones) or not -6 <= semitones <= 6:
         raise ValueError("voice_pitch_semitones must be between -6 and 6")
     if abs(semitones) < 0.01:
@@ -451,29 +532,55 @@ def adjust_voice_pitch(wav):
     finally:
         target.unlink(missing_ok=True)
 
-def synthesize(script, wav):
+DEFAULT_PIPER_MODEL = "de_DE-thorsten-high"
+
+
+def piper_model(profile=None):
+    """Configured Piper voice (``models/<name>.onnx``); missing voices fall back to the default."""
+    import re
+    name = (profile or {}).get("voice_model") or CONFIG.get("presenter_settings", {}).get("voice_model") or DEFAULT_PIPER_MODEL
+    if not re.fullmatch(r"[A-Za-z]{2}_[A-Za-z]{2}-[A-Za-z0-9_]+-(x_low|low|medium|high)", str(name)):
+        print("voice_model is not a Piper voice name; using " + DEFAULT_PIPER_MODEL)
+        name = DEFAULT_PIPER_MODEL
+    model = ROOT / "models" / f"{name}.onnx"
+    if name != DEFAULT_PIPER_MODEL and not model.is_file():
+        print(f"Piper voice {name} not installed; using {DEFAULT_PIPER_MODEL}")
+        name, model = DEFAULT_PIPER_MODEL, ROOT / "models" / f"{DEFAULT_PIPER_MODEL}.onnx"
+    return name, model
+
+
+def segment_voice(index, count):
+    """Voice profile for spoken part ``index``: stories alternate when a co-host is configured."""
+    profiles = CONFIG.get("voice_profiles") or []
+    if len(profiles) < 2 or index < 2 or index >= count - 1:
+        return None
+    return profiles[(index - 2) % len(profiles)]
+
+
+def synthesize(script, wav, profile=None):
     """Use local Piper neural TTS if available; retain eSpeak as safe fallback."""
     import os
-    model = ROOT / "models" / "de_DE-thorsten-high.onnx"
+    profile = profile or {}
+    name, model = piper_model(profile)
     engine = CONFIG.get("tts_engine", "piper")
     if engine not in ("piper", "espeak"):
         raise ValueError("Unsupported tts_engine")
     if engine == "piper" and model.is_file():
         try:
             subprocess.run(
-                ["piper", "--model", str(model), "--length_scale", str(CONFIG.get("piper_length_scale", 1.13)), "--sentence_silence", "0.38", "--output_file", str(wav)],
+                ["piper", "--model", str(model), "--length_scale", str(profile.get("piper_length_scale", CONFIG.get("piper_length_scale", 1.13))), "--sentence_silence", "0.38", "--output_file", str(wav)],
                 input=script, text=True, check=True, timeout=180,
                 stdout=subprocess.DEVNULL
             )
             if wav.is_file() and wav.stat().st_size > 44:
-                print("Speech engine: Piper (de_DE-thorsten-high)")
-                adjust_voice_pitch(wav)
+                print(f"Speech engine: Piper ({name})")
+                adjust_voice_pitch(wav, profile)
                 return
         except (OSError, subprocess.SubprocessError) as exc:
             print(f"Piper failed; falling back to eSpeak-NG: {exc}")
-    run(["espeak-ng", "-v", CONFIG.get("voice", "de"), "-s", "145", "-w", str(wav), script])
+    run(["espeak-ng", "-v", profile.get("voice", CONFIG.get("voice", "de")), "-s", "145", "-w", str(wav), script])
     print("Speech engine: eSpeak-NG fallback")
-    adjust_voice_pitch(wav)
+    adjust_voice_pitch(wav, profile)
 
 def referenced_sources(text):
     """Find explicitly attributed third-party sources in RSS text.
@@ -516,7 +623,7 @@ def crosscheck_headline(title, original_url, max_results=2):
             "über", "nach", "beim", "sich", "dass", "wird", "sind",
             "auch", "mehr", "gegen", "wegen", "durch", "heute", "neue"}
     def terms(value):
-        return {w.casefold() for w in re.findall(r"[^\\W_]{4,}", value, re.UNICODE)
+        return {w.casefold() for w in re.findall(r"[^\W_]{4,}", value, re.UNICODE)
                 if w.casefold() not in stop}
     original_terms = terms(title)
     result = {"status": "unavailable", "matches": [], "scope": "headline/topic",
@@ -524,7 +631,7 @@ def crosscheck_headline(title, original_url, max_results=2):
     if len(original_terms) < 2:
         result["status"] = "insufficient_terms"
         return result
-    query = " ".join(list(dict.fromkeys(re.findall(r"[^\\W_]{4,}", title, re.UNICODE)))[:7])
+    query = " ".join(list(dict.fromkeys(re.findall(r"[^\W_]{4,}", title, re.UNICODE)))[:7])
     url = "https://news.google.com/rss/search?" + urlencode(
         {"q": query, "hl": "de", "gl": "AT", "ceid": "AT:de"})
     original_host = (urlparse(original_url).hostname or "").removeprefix("www.")
@@ -592,44 +699,37 @@ def edit_news(title, description, style, max_sentences, limit):
     return title.rstrip(".!?") + "." + ("\n" + " ".join(selected) if selected else "")
 
 def group_news_items(items, enabled=True):
-    """Conservatively group near-identical headlines from different publishers.
+    """Group event duplicates deterministically, retaining each original source URL.
 
-    Never merge based on a person's name or a broad topic alone.
-    Returns (representative stories, groups of original entries).
+    Complete-link matching prevents unrelated events joining via a broad bridge.
+    The editorial path owns the shared conservative headline/location matcher.
+    Disabled clustering preserves the legacy input order and individual entries.
     """
-    from urllib.parse import urlparse
-    from difflib import SequenceMatcher
-    stop = {"und", "oder", "aber", "eine", "einer", "einem", "einen",
-            "sich", "nach", "über", "wegen", "durch", "gegen", "beim",
-            "sind", "wird", "werden", "heute", "neue", "neuer", "neuen",
-            "auch", "mehr", "dass", "nicht", "jetzt", "schon", "noch"}
-    def tokens(title):
-        return set(w for w in re.findall(r"[^\\W_]{4,}", title.casefold(), re.UNICODE)
-                   if w not in stop)
-    def publisher(entry):
-        return (urlparse(entry[2]).hostname or "").removeprefix("www.")
-    def same_event(a, b):
-        ta, tb = tokens(a[0]), tokens(b[0])
-        if len(ta) < 3 or len(tb) < 3:
-            return False
-        overlap = len(ta & tb)
-        containment = overlap / min(len(ta), len(tb))
-        jaccard = overlap / len(ta | tb)
-        similarity = SequenceMatcher(None, a[0].casefold(), b[0].casefold()).ratio()
-        return overlap >= 3 and ((containment >= .8 and jaccard >= .58) or
-                                 (jaccard >= .72 and similarity >= .68))
+    items = list(items)
+    if not enabled:
+        return items, [[item] for item in items]
+    try:
+        from .editorial_pipeline import same_event
+    except ImportError:
+        from editorial_pipeline import same_event
+
+    def article(entry):
+        return {'title': entry[0], 'text': entry[1]}
+
     groups = []
-    for item in items:
-        found = False
-        if enabled:
-            for group in groups:
-                if publisher(item) not in {publisher(x) for x in group} and all(
-                        same_event(item, x) for x in group):
-                    group.append(item)
-                    found = True
-                    break
-        if not found:
+    seen = set()
+    for item in sorted(items, key=lambda x: (-FEED_DATES.get(x[2], 0), x[2], x[0], x[1])):
+        # The same URL read from several feeds is one source, not corroboration.
+        if item[2] and item[2] in seen:
+            continue
+        if item[2]:
+            seen.add(item[2])
+        match = next((group for group in groups if all(
+            same_event(article(item), article(other)) for other in group)), None)
+        if match is None:
             groups.append([item])
+        else:
+            match.append(item)
     return [group[0] for group in groups], groups
 
 
@@ -692,6 +792,31 @@ def subtitle_timestamp(milliseconds, separator="."):
     return f"{hours:02d}:{minutes:02d}:{seconds:02d}{separator}{millis:03d}"
 
 
+def parallel_map(function, values, stage):
+    """Bound concurrent work while returning results in bulletin order.
+
+    Workers own their outputs; only the caller assembles shared metadata.
+    A failed task aborts the stage, so incomplete audio cannot be assembled.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+    values = list(values)
+    workers = max(1, min(4, int(CONFIG.get("production", {}).get("parallel_workers", 2))))
+    workers = min(workers, len(values))
+    if not values:
+        return []
+    print(f"[Production] {stage}: {len(values)} tasks, {workers} workers", flush=True)
+    if workers == 1:
+        return [function(value) for value in values]
+    with ThreadPoolExecutor(max_workers=workers, thread_name_prefix="bulletin") as pool:
+        futures = [pool.submit(function, value) for value in values]
+        try:
+            return [future.result() for future in futures]
+        except BaseException:
+            for future in futures:
+                future.cancel()
+            raise
+
+
 def append_silence(output, seconds, channels, sample_width, sample_rate):
     """Append PCM silence and return its exact duration in seconds."""
     frames = round(seconds * sample_rate)
@@ -700,13 +825,19 @@ def append_silence(output, seconds, channels, sample_width, sample_rate):
     return frames / sample_rate
 
 
-def write_subtitles(parts, boundaries, directory, speech_durations=None):
-    """Use measured speech boundaries; estimate cue timing within each segment.
+def write_subtitles(parts, boundaries, directory, speech_durations=None, segment_audio=None):
+    """Use measured speech boundaries; align cues inside each segment to its audio.
 
-    No speech recognition is needed. Text is the exact input to synthesis;
-    within-segment timing is proportional to character counts, not word alignment.
+    No speech recognition is needed. Text is the exact input to synthesis.
+    With ``segment_audio`` (one WAV per part) sentence boundaries are located
+    from the pauses in the speech (scripts/subtitle_alignment.py); without it,
+    or if alignment fails, timing is proportional to character counts.
     """
     import textwrap
+    try:
+        from scripts.subtitle_alignment import aligned_cues
+    except ModuleNotFoundError:
+        from subtitle_alignment import aligned_cues
     if len(boundaries) != len(parts) + 1:
         raise ValueError("Subtitle text and speech boundaries must match")
     cues = []
@@ -715,6 +846,15 @@ def write_subtitles(parts, boundaries, directory, speech_durations=None):
         end = round((boundaries[index] + speech_durations[index]) * 1000) if speech_durations is not None else round(boundaries[index + 1] * 1000)
         if end <= start:
             continue
+        if segment_audio is not None:
+            try:
+                aligned = aligned_cues(part, segment_audio[index], boundaries[index], end / 1000)
+            except (OSError, EOFError, ValueError) as exc:
+                print(f"Subtitle alignment unavailable ({type(exc).__name__}); using proportional timing")
+                aligned = []
+            if aligned:
+                cues.extend(aligned)
+                continue
         lines = textwrap.wrap(" ".join(part.split()), width=42,
                               break_long_words=False, break_on_hyphens=False)
         chunks = ["\n".join(lines[i:i + 2]) for i in range(0, len(lines), 2)]
@@ -735,7 +875,18 @@ def write_subtitles(parts, boundaries, directory, speech_durations=None):
     (directory / "subtitles.de.srt").write_text("".join(srt), encoding="utf-8")
 
 
-def main():
+def _generate():
+    try:
+        from .validate_config import validate_config
+    except ImportError:
+        from validate_config import validate_config
+    validate_config(CONFIG)
+    try:
+        from .news_policy import allowed, category
+    except ImportError:
+        from news_policy import allowed, category
+    if 'shows' in CONFIG:
+        raise ValueError('Use scripts/produce_show.py --show ID for explicit show configurations')
     DOCS.mkdir(exist_ok=True)
     pipeline_enabled = CONFIG.get("editorial", {}).get("pipeline", {}).get("enabled", True)
     prepared_by_group = {}
@@ -752,6 +903,7 @@ def main():
             max_sentences=int(CONFIG.get("editorial", {}).get("max_sentences", 2)),
             limit=int(CONFIG.get("max_items", 5)),
             max_store_age_minutes=max(1, min(120, int(pipeline.get("max_store_age_minutes", 30)))),
+            selection_config=CONFIG,
             prefer_multi_source=bool(pipeline.get("prefer_multi_source", True)))
         story_groups = []
         entry_feeds = {}
@@ -772,6 +924,10 @@ def main():
                 group.append(entry)
                 entry_feeds[(entry[0], entry[2])] = next(iter(member.get("feed_urls", [])), "")
                 FEED_DATES[entry[2]] = prepared["newest_at"]
+            # Never remove a source from a preapproved draft while keeping its wording.
+            # Reject the entire group if any member violates this show's selection policy.
+            if not all(allowed(entry, entry_feeds[(entry[0], entry[2])], CONFIG) for entry in group):
+                continue
             story_groups.append(group)
             prepared_by_group[id(group)] = prepared
     else:
@@ -782,13 +938,15 @@ def main():
                 for entry in items_from_feed(url):
                     title, desc, link = entry[:3]
                     media = entry[3] if len(entry) > 3 else []
-                    key = title.casefold()
+                    if not allowed((title, desc, link, media), url, CONFIG):
+                        continue
+                    key = link or (title.casefold(), desc)
                     if key not in seen:
                         seen.add(key)
                         collected.append((title, desc, link, media))
                         entry_feeds[(title, link)] = url
             except Exception as exc:
-                print(f"Feed skipped: {url}: {exc}")
+                print(f"Feed skipped ({type(exc).__name__}); source details withheld")
         if not collected:
             raise RuntimeError("No RSS entries available; previous published edition remains unchanged")
         clustering = CONFIG.get("editorial", {}).get("topic_clustering", {})
@@ -796,12 +954,20 @@ def main():
             collected, enabled=clustering.get("enabled", True))
         max_items = max(1, min(int(CONFIG.get("max_items", 5)), 10))
         story_groups = select_balanced_groups(all_groups, max_items)
+    if not story_groups:
+        raise RuntimeError('No eligible news after show selection rules')
     section_settings = CONFIG.get("editorial", {}).get("broadcast_sections", {})
     section_plan = prepare_sections(story_groups, entry_feeds, section_settings)
     story_groups = [group for group, section in section_plan]
     section_ids = [section for group, section in section_plan]
     section_labels = {section["id"]: section["label"] for section in section_settings.get("sections", [])}
     selected = [group[0] for group in story_groups]
+    try:
+        from .configured_providers import analyze_entries
+    except ImportError:
+        from configured_providers import analyze_entries
+    analyze_entries(CONFIG, selected, ROOT / 'state' / 'providers', DOCS / 'provider-analysis.json',
+                    namespace='installation')
     now = dt.datetime.now(dt.timezone.utc)
     local_now = now.astimezone(ZoneInfo("Europe/Vienna"))
     timestamp = local_now.strftime("%d.%m.%Y um %H:%M Uhr")
@@ -822,13 +988,15 @@ def main():
     verification = editorial.get("crosscheck", {})
     verify_enabled = verification.get("enabled", True)
     max_results = max(1, min(3, int(verification.get("max_sources", 2))))
-    for story_idx, (title, desc, link, _) in enumerate(selected):
+
+    def prepare_story(indexed_entry):
+        story_idx, (title, desc, link, _) = indexed_entry
         related = story_groups[story_idx]
         mentions = referenced_sources(title + ". " + desc)
-        source_mentions.append({"title": title, "article_url": link,
+        source_mention = {"title": title, "article_url": link,
                                 "mentioned_sources": mentions,
                                 "checked_scope": "RSS title and description only",
-                                "independently_verified": False})
+                                "independently_verified": False}
         prepared = prepared_by_group.get(id(related))
         if pipeline_enabled:
             if prepared is None or prepared["verification"]["status"] != "approved":
@@ -837,7 +1005,6 @@ def main():
             checked = {"status": "source_support_approved", "matches": [],
                        "scope": "stored_source_support", "claim_verified": False,
                        "pipeline_group_id": prepared["id"], "verification": prepared["verification"]}
-            crosschecks.append(checked)
             print(f"Story {story_idx + 1}: stored, edited and source-checked group {prepared['id']}")
         else:
             checked = (crosscheck_headline(title, link, max_results)
@@ -845,7 +1012,6 @@ def main():
                                                "scope": "headline/topic", "claim_verified": False})
             checked["original_title"] = title
             checked["original_url"] = link
-            crosschecks.append(checked)
             article_text = extract_article_text(link)
             source_text = article_text or desc
             print(f"Story {story_idx + 1}: {'rdrr full article' if article_text else 'RSS fallback'}")
@@ -857,7 +1023,7 @@ def main():
                 from urllib.parse import urlparse
                 publishers = sorted({(urlparse(x[2]).hostname or "Unbekannt").removeprefix("www.")
                                      for x in related})
-                edited += "\\n" + "Über dieses Ereignis berichten auch: " + ", ".join(publishers[1:]) + "."
+                edited += "\n" + "Quellen zu diesem Ereignis: " + ", ".join(publishers) + "."
             if mentions:
                 edited += "\n" + "Im RSS-Beitrag werden als weitere Quellen genannt: " + ", ".join(mentions) + "."
             if checked["matches"]:
@@ -867,9 +1033,14 @@ def main():
                 edited += "\n" + "Bei der automatischen Gegenrecherche wurde keine ausreichend ähnliche Meldung einer anderen Quelle gefunden."
             elif checked["status"] == "unavailable":
                 edited += "\n" + "Eine unabhängige Gegenrecherche war technisch nicht möglich."
+        return edited, source_mention, checked
+
+    for edited, source_mention, checked in parallel_map(prepare_story, enumerate(selected), "Articles and research"):
         parts.append(edited)
+        source_mentions.append(source_mention)
+        crosschecks.append(checked)
     (DOCS / "story-groups.json").write_text(
-        json.dumps([{"headline": group[0][0], "section": section_ids[index],
+        json.dumps([{"headline": group[0][0], "category": category(group[0], entry_feeds.get((group[0][0], group[0][2]), ""), CONFIG), "section": section_ids[index],
             "pipeline_group_id": prepared_by_group.get(id(group), {}).get("id"),
             "editorial_text": prepared_by_group.get(id(group), {}).get("draft", {}).get("text"),
             "sources": [
@@ -892,15 +1063,22 @@ def main():
         # The measured WAV sample counts become authoritative scene boundaries.
         import wave
         wav = Path(tmp) / "speech.wav"
-        segment_paths = []
         segment_durations = []
         speech_durations = []
         sample_params = None
-        with wave.open(str(wav), "wb") as combined:
-            for idx, part in enumerate(spoken_parts):
-                segment = Path(tmp) / f"segment_{idx:02d}.wav"
+        def synthesize_segment(indexed_part):
+            idx, part = indexed_part
+            segment = Path(tmp) / f"segment_{idx:02d}.wav"
+            voice = segment_voice(idx, len(parts))
+            if voice:
+                synthesize(part, segment, voice)
+            else:
                 synthesize(part, segment)
-                segment_paths.append(segment)
+            return segment
+
+        segment_paths = parallel_map(synthesize_segment, enumerate(spoken_parts), "Speech")
+        with wave.open(str(wav), "wb") as combined:
+            for idx, segment in enumerate(segment_paths):
                 with wave.open(str(segment), "rb") as source:
                     params = (source.getnchannels(), source.getsampwidth(), source.getframerate(), source.getcomptype())
                     if sample_params is None:
@@ -925,7 +1103,7 @@ def main():
         boundaries = [0.0]
         for seconds in segment_durations:
             boundaries.append(boundaries[-1] + seconds)
-        write_subtitles(spoken_parts, boundaries, DOCS, speech_durations)
+        write_subtitles(spoken_parts, boundaries, DOCS, speech_durations, segment_paths)
         timeline = {
             "version": 1,
             "segments": [
@@ -948,34 +1126,51 @@ def main():
         if media_mode not in ("off", "images", "images_and_videos"):
             raise ValueError("Unsupported RSS media mode")
         max_media_bytes = max(1, min(25, int(media_settings.get("max_download_mb", 12)))) * 1024 * 1024
-        story_media = []
-        media_credits = []
-        for i, entry in enumerate(selected):
+        def prepare_media(indexed_entry):
+            i, entry = indexed_entry
+            # Each worker owns a separate directory, including enhancement files.
+            media_directory = Path(tmp) / f"media_{i:02d}"
+            media_directory.mkdir()
             article_images = (article_image_candidates(entry[2])
                               if media_mode != "off" and media_settings.get("prefer_article_images", True)
                               else [])
             # Prefer original article image metadata to small RSS thumbnails.
             videos = [candidate for candidate in entry[3] if candidate[1] == "video"]
             candidates = (videos if media_mode == "images_and_videos" else []) + article_images + entry[3]
-            asset = download_media(candidates, media_mode, Path(tmp), i, max_media_bytes)
-            credit = {"source": entry[2], "image_origin": "article_metadata_or_rss"}
+            asset = download_media(candidates, media_mode, media_directory, i, max_media_bytes)
+            credit = None
+            if asset:
+                # Rights: publisher media is only used with a provable licence (T062).
+                credit = media_rights.publisher_credit(entry[2], asset[2] if len(asset) > 2 else "", CONFIG)
+                if not media_rights.usable(credit, CONFIG):
+                    print(f"Story {i + 1}: publisher image skipped (no provable licence)")
+                    asset, credit = None, media_rights.reject(credit)
             if asset is None and media_mode != "off" and media_settings.get("web_image_fallback", True):
                 result = search_commons_image(entry[0])
                 if result:
-                    url, image_title, source_url = result
-                    asset = download_media([(url, "image")], "images", Path(tmp), i, max_media_bytes)
+                    url, image_title, source_url, license_name, artist = result
+                    asset = download_media([(url, "image")], "images", media_directory, i, max_media_bytes)
                     if asset:
-                        credit = {"title": image_title, "source": source_url, "note": "Illustrationsbild, nicht zwingend Aufnahme des Ereignisses"}
+                        credit = media_rights.commons_credit(source_url, image_title, license_name, artist)
                         print(f"Commons fallback for story {i + 1}: {image_title}")
+            if asset is None:
+                rejected = credit
+                credit = media_rights.generated_credit(entry[2])
+                if rejected:
+                    credit["rejected_publisher_image"] = rejected.get("image_url", "")
+            credit["story"] = entry[0]
             if asset and asset[1] == "image":
                 improved_path, method = improve_news_image(asset[0], media_settings)
                 asset = (improved_path, "image")
-                if credit is None:
-                    credit = {}
                 credit["image_processing"] = method
                 credit["original_media_retained"] = True
-            story_media.append(asset)
-            media_credits.append(credit)
+            return asset, credit
+
+        media_results = parallel_map(prepare_media, enumerate(selected), "Media")
+        story_media = [asset for asset, credit in media_results]
+        media_credits = [credit for asset, credit in media_results]
+        for problem in media_rights.validate_credits(media_credits):
+            raise ValueError("Incomplete image credit: " + problem)
         (DOCS / "media-credits.json").write_text(json.dumps(media_credits, ensure_ascii=False, indent=2), encoding="utf-8")
         # Studio stays as background; story media appears on a tilted virtual screen.
         duration_text = subprocess.check_output(
@@ -1210,49 +1405,22 @@ def main():
             for idx, (title, _, _, _) in enumerate(selected):
                 start_time = boundaries[idx + 2]
                 end_time = boundaries[idx + 3]
-                headline_file = Path(tmp) / f"headline_{idx}.txt"
-                # Wrap text to fit the 1280px canvas.
-                import textwrap
-                wrapped = textwrap.wrap(title, width=34, break_long_words=True)
-                if len(wrapped) > 3:
-                    wrapped = wrapped[:3]
-                    wrapped[-1] = wrapped[-1].rstrip(" .") + "…"
-                headline_file.write_text("\n".join(wrapped), encoding="utf-8")
+                try:
+                    from scripts.motion_graphics import add_news_card, add_section_transition, section_transition_end, load_style
+                except ModuleNotFoundError:
+                    from motion_graphics import add_news_card, add_section_transition, section_transition_end, load_style
                 print(f"Headline {idx+1}/{story_count}: {start_time:.1f}-{end_time:.1f}s: {title[:65]}")
-                source_file = Path(tmp) / f"source_{idx}.txt"
-                source_file.write_text(card_credit(story_groups[idx]), encoding="utf-8")
-                source_label = f"source{idx}"
-                # Unified left-side editorial card, with media above the title.
-                card_x, card_w = 55, 635
-                has_media = story_media[idx] is not None
-                card_y = 425 if has_media else 195
-                card_h = 200 if has_media else 325
-                filters.append(
-                    f"[{current}]drawbox=x={card_x}:y={card_y}:w={card_w}:h={card_h}:"
-                    f"color=0x07182b@0.91:t=fill:"
-                    f"enable='gte(t,{start_time:.3f})*lt(t,{end_time:.3f})'[card{idx}]"
-                )
-                current = f"card{idx}"
-                filters.append(
-                    f"[{current}]drawbox=x={card_x}:y={card_y}:w=7:h={card_h}:"
-                    f"color=0x35d9ff@0.98:t=fill:"
-                    f"enable='gte(t,{start_time:.3f})*lt(t,{end_time:.3f})'[stripe{idx}]"
-                )
-                current = f"stripe{idx}"
-                filters.append(
-                    f"[{current}]drawtext=fontfile={font}:textfile={source_file}:"
-                    f"fontcolor=0x67dfff:fontsize=21:x={card_x + 24}:y={card_y + card_h - 38}:"
-                    f"enable='gte(t,{start_time:.3f})*lt(t,{end_time:.3f})'[credit{idx}]"
-                )
-                current = f"credit{idx}"
-                next_label = "v" if idx == story_count - 1 else f"story{idx}"
-                filters.append(
-                    f"[{current}]drawtext=fontfile={font}:"
-                    f"textfile={headline_file}:fontcolor=white:fontsize={28 if has_media else 34}:"
-                    f"line_spacing=8:x={card_x + 24}:y={card_y + 22}:"
-                    f"enable='gte(t,{start_time:.3f})*lt(t,{end_time:.3f})'[{next_label}]"
-                )
-                current = next_label
+                source = card_credit(story_groups[idx])
+                section = section_labels.get(section_ids[idx], "Allgemein")
+                current = add_news_card(
+                    args, filters, current, ROOT, tmp, idx, title, source,
+                    section, start_time, end_time, story_media[idx] is not None, font)
+                transition_end = section_transition_end(
+                    section_ids, idx, start_time, end_time,
+                    section_settings.get("enabled", False), load_style(ROOT).get("section_seconds", 1.6))
+                current = add_section_transition(
+                    args, filters, current, ROOT, tmp, idx, section,
+                    start_time, transition_end, font)
         # Render source credits on top of every earlier story layer.
         # Use the configured RSS URLs rather than the article landing-page URLs.
         outro_media = Path(tmp) / "outro_media.txt"
@@ -1262,7 +1430,12 @@ def main():
         feed_lines = []
         for feed_url in CONFIG.get("feeds", []):
             # Break after URL separators, but never truncate the only source.
-            url_text = str(feed_url).strip()
+            try:
+                from .security_checks import public_source_url
+            except ImportError:
+                from security_checks import public_source_url
+            # Never burn credentials or signed query strings into a video.
+            url_text = public_source_url(feed_url)
             feed_lines.extend(textwrap.wrap(url_text, width=45, break_long_words=True,
                                             break_on_hyphens=False))
         if not feed_lines:
@@ -1273,7 +1446,8 @@ def main():
         outro_editorial = Path(tmp) / "outro_editorial.txt"
         outro_editorial.write_text(
             "Redaktionelle Bearbeitung:\n"
-            "Quellensynthese und Quellenpruefung",
+            "Quellensynthese und Quellenpruefung\n"
+            + media_rights.outro_line(media_credits),
             encoding="utf-8"
         )
         outro_headline = Path(tmp) / "outro_headline.txt"
@@ -1318,11 +1492,11 @@ def main():
                  "-c:v", "libx264", "-preset", "ultrafast", "-tune", "stillimage",
                  "-r", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k",
                  "-t", f"{duration:.3f}", "-shortest", "-movflags", "+faststart", str(DOCS / "latest.mp4")]
-        run(args)
+        run_render(args, [item[0] for item in selected], boundaries)
     lines = ["<!doctype html><html lang='de'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>",
              "<title>PersonalNewsHost</title><style>body{font:1.1rem system-ui;background:#13243a;color:white;max-width:900px;margin:3rem auto;padding:1rem}a{color:#8ed6ff}video{width:100%}.site-logo{display:block;width:min(320px,75vw);height:auto;margin:0 auto 1.2rem}.logo-link{display:block;text-align:center}</style>",
              "<a class='logo-link' href='" + BASE + "' aria-label='Zur Nachrichtenseite'><img class='site-logo' src='https://raw.githubusercontent.com/ploeffler/PersonalNewsHost/main/assets/logo.png' alt='PersonalNewsHost Logo'></a><h1>PersonalNewsHost</h1><p>Stand: " + html.escape(timestamp) + "</p>",
-             "<video controls src='latest.mp4?v=" + now.strftime("%Y%m%d%H%M%S") + "'><track kind='subtitles' src='subtitles.de.vtt?v=" + now.strftime("%Y%m%d%H%M%S") + "' srclang='de' label='Deutsch' default></video><p><a href='subtitles.de.srt' download>Untertitel (SRT)</a> · <a href='short-updates.html'>Kurzupdates</a> · <a href='redaktion.html'>Redaktionsübersicht</a> · <a href='feed.xml'>Video-RSS abonnieren</a> · <a href='transcript.txt'>Transkript</a> · <a href='settings.html'>Konfiguration (Beta)</a> · <a href='browser-studio.html'>Browser-Studio (Beta)</a></p><h2>Quellen</h2><ul>"]
+             "<video controls src='latest.mp4?v=" + now.strftime("%Y%m%d%H%M%S") + "'><track kind='subtitles' src='subtitles.de.vtt?v=" + now.strftime("%Y%m%d%H%M%S") + "' srclang='de' label='Deutsch' default></video><p><a href='subtitles.de.srt' download>Untertitel (SRT)</a> · <a href='short-updates.html'>Kurzupdates</a> · <a href='redaktion.html'>Redaktionsübersicht</a> · <a href='feed.xml'>Video-RSS abonnieren</a> · <a href='transcript.txt'>Transkript</a> · <a href='archive.html'>Archiv</a> · <a href='settings.html'>Konfiguration (Beta)</a> · <a href='browser-studio.html'>Browser-Studio (Beta)</a></p><h2>Quellen</h2><ul>"]
     for story_idx, (title, _, link, _) in enumerate(selected):
         safe = link if link.startswith(("https://", "http://")) else "#"
         lines.append("<li><a rel='noopener noreferrer' href='" + html.escape(safe, quote=True) + "'>" + html.escape(title) + "</a>")
@@ -1331,6 +1505,14 @@ def main():
                 lines.append(" – <a rel='noopener noreferrer' href='" + html.escape(source[2], quote=True) + "'>" + html.escape(source[0]) + "</a>")
         lines.append("</li>")
     lines.append("</ul><p>Automatisch aus RSS erstellt; Inhalte nicht unabhängig überprüft.</p></html>")
+    legal_navigation = "<nav aria-label='Rechtliches'><a href='datenschutz.html'>Datenschutz</a> · <a href='impressum.html'>Impressum</a></nav>"
+    for legal_page in ('datenschutz.html', 'impressum.html'):
+        template = ROOT / 'docs' / legal_page
+        if not template.is_file():
+            template = Path(__file__).resolve().parents[1] / 'docs' / legal_page
+        if template.is_file() and template.resolve() != (DOCS / legal_page).resolve():
+            shutil.copyfile(template, DOCS / legal_page)
+    lines[-1] = lines[-1].replace("</html>", legal_navigation + "</html>")
     (DOCS / "index.html").write_text("\n".join(lines), encoding="utf-8")
     pubdate = email.utils.format_datetime(now)
     guid = now.isoformat()
@@ -1345,6 +1527,16 @@ def main():
             '<description>Aktuelle Ausgabe; Quellen auf der Webseite.</description>'
             '<enclosure url="' + BASE + 'latest.mp4" length="' + str((DOCS / "latest.mp4").stat().st_size) + '" type="video/mp4"/>'
             '</item></channel></rss>')
+    try:
+        from scripts import breaking_news
+    except ModuleNotFoundError:
+        import breaking_news
+    breaking_settings = breaking_news.settings_from(CONFIG)
+    try:
+        current_breaking = json.loads((DOCS / "short-updates.json").read_text(encoding="utf-8")).get("updates", [])
+    except (OSError, ValueError):
+        current_breaking = []
+    feed = breaking_news.merge_into_feed(feed, [u for u in current_breaking if isinstance(u, dict) and u.get("id")], BASE)
     (DOCS / "feed.xml").write_text(feed, encoding="utf-8")
     try:
         from scripts.broadcast_archive import archive_broadcast, decorate_homepage
@@ -1352,9 +1544,56 @@ def main():
         from broadcast_archive import archive_broadcast, decorate_homepage
     archive_broadcast(DOCS, now.timestamp(), "Nachrichten " + timestamp,
                       [{"title": item[0], "url": item[2]} for group in story_groups for item in group])
+    try:
+        from scripts.article_pages import build_article_pages, link_articles_on_homepage
+    except ModuleNotFoundError:
+        from article_pages import build_article_pages, link_articles_on_homepage
+    articles_enabled = CONFIG.get("article_pages", {}).get("enabled", True)
+    article_links = build_article_pages(DOCS, [
+        {"title": group[0][0], "summary": parts[idx + 2],
+         "category": category(group[0], entry_feeds.get((group[0][0], group[0][2]), ""), CONFIG),
+         "section": section_ids[idx], "section_label": section_labels.get(section_ids[idx]),
+         "image_credit": media_rights.credit_text(media_credits[idx] if idx < len(media_credits) else None),
+         "start": boundaries[idx + 2], "end": boundaries[idx + 3],
+         "sources": [{"title": item[0], "url": item[2]} for item in group]}
+        for idx, group in enumerate(story_groups)], now.timestamp(), str(CONFIG["title"]),
+        enabled=articles_enabled)
     home = DOCS / "index.html"
-    home.write_text(decorate_homepage(home.read_text(encoding="utf-8")), encoding="utf-8")
+    home.write_text(breaking_news.inject_banner(
+        link_articles_on_homepage(decorate_homepage(home.read_text(encoding="utf-8")),
+                                  [group[0][0] for group in story_groups], article_links),
+        breaking_settings["banner_hours"]), encoding="utf-8")
+    try:
+        from scripts.homepage import update_homepage
+    except ModuleNotFoundError:
+        from homepage import update_homepage
+    update_homepage(DOCS, CONFIG)
     print(f"Generated {len(selected)} stories; video size {(DOCS / 'latest.mp4').stat().st_size} bytes")
+
+def main():
+    global DOCS
+    try:
+        from .production_quality import check_edition, staged_edition, QualityError
+    except ImportError:
+        from production_quality import check_edition, staged_edition, QualityError
+    destination = DOCS
+    try:
+        with staged_edition(destination) as candidate:
+            DOCS = candidate
+            _generate()
+            report = check_edition(candidate, CONFIG)
+            (candidate / 'production-quality.json').write_text(json.dumps(report, indent=2) + '\n')
+            # Archive index and, if configured, the permanent copy; a failure keeps the last edition (T030).
+            try:
+                from .archive_store import persist_edition
+            except ImportError:
+                from archive_store import persist_edition
+            persist_edition(candidate, CONFIG)
+    except QualityError as error:
+        print('Production rejected: ' + str(error))
+        raise
+    finally:
+        DOCS = destination
 
 if __name__ == "__main__":
     main()

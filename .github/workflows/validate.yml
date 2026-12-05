@@ -18,6 +18,9 @@ concurrency:
   group: validate-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+env:
+  PIP_CONSTRAINT: ${{ github.workspace }}/requirements-constraints.txt
+
 permissions:
   contents: read
   actions: read        # Artefakte „validate-full-<tree>“ finden
@@ -34,7 +37,7 @@ jobs:
       browser: ${{ steps.scope.outputs.browser }}
       tree: ${{ steps.scope.outputs.tree }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - name: Testumfang bestimmen
         id: scope
         env:
@@ -67,7 +70,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - name: Install tools
         run: |
           if [ "${{ needs.scope.outputs.ffmpeg }}" = "1" ]; then
@@ -96,21 +99,24 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
-      - name: Install Playwright (uses system Chrome)
-        run: npm install --no-save --no-audit --no-fund playwright
+      - name: Install Playwright and axe-core (uses system Chrome)
+        run: npm install --no-save --no-audit --no-fund playwright@1.56.1 playwright-core@1.56.1 axe-core@4.10.3
       - name: Browser tests
         env:
           CHROME_PATH: /usr/bin/google-chrome
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 --directory docs >/tmp/http.log 2>&1 &
           sleep 1
+          # The start-page accessibility test needs a site copy refreshed by homepage.py (as in foundation-ci).
+          cp -r docs "$RUNNER_TEMP/site"
+          python3 scripts/homepage.py --refresh "$RUNNER_TEMP/site" > /dev/null
           for f in tests/*.cjs; do
             echo "::group::$f"
-            node "$f"
+            SITE_DIR="$RUNNER_TEMP/site" node "$f"
             echo "::endgroup::"
           done
 
@@ -122,9 +128,17 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - run: echo "${{ needs.scope.outputs.tree }}" > /tmp/validate-tree.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - run: echo "${{ needs.scope.outputs.tree }}" > validate-tree.txt
+      - name: Check artifact publication boundary
+        id: pnh_publication_1
+        env:
+          PNH_OUTPUT_PATHS: |
+            validate-tree.txt
+        run: python3 scripts/security_checks.py --outputs-env PNH_OUTPUT_PATHS
+      - if: ${{ steps.pnh_publication_1.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: validate-full-${{ needs.scope.outputs.tree }}
-          path: /tmp/validate-tree.txt
+          path: validate-tree.txt
           retention-days: 7

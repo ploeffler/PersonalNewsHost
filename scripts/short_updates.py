@@ -11,6 +11,10 @@ editorial pipeline – and decides whether one of them is breaking news:
 * Austrian relevance plus an urgent development (threat, warning, flood, …),
   reported by at least two publishers within the window.
 
+Detected updates are also put first in feed.xml and announced by a banner slot
+on the start page (breaking_news.py); clips never run longer than
+``short_updates.breaking.max_clip_seconds`` (at most 60 seconds).
+
 Texts are the verified, extractive multi-source drafts of the pipeline – nothing
 is invented. Media (speech, video) are only produced when an update needs them,
 so a run without breaking news needs no speech or video tools.
@@ -29,6 +33,10 @@ from urllib.parse import urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import breaking_news  # noqa: E402  (feed entries, start-page banner, clip length)
+
+DEFAULT_BASE = 'https://ploeffler.github.io/PersonalNewsHost/'
 PIPELINE = Path(__file__).resolve().parent / 'editorial_pipeline.py'
 MAX_MEDIA_ATTEMPTS = 2
 
@@ -184,13 +192,28 @@ def produce_media(updates, media_dir, video_dir):
                         from scripts.short_update_video import render_short_update
                     except ModuleNotFoundError:
                         from short_update_video import render_short_update
-                    render_short_update(update, ROOT / 'docs' / update['audio'], video, ROOT, news.CONFIG)
+                    render_short_update(update, ROOT / 'docs' / update['audio'], video, ROOT, news.CONFIG,
+                                        breaking_news.settings_from(news.CONFIG)['max_clip_seconds'])
                 except Exception as exc:
                     print(f'Short-update video unavailable: {type(exc).__name__}')
             if video.is_file():
                 update['video'] = 'short-update-video/' + video.name
+                update['video_bytes'] = video.stat().st_size
         if not update.get('video'):
             update['media_attempts'] = update.get('media_attempts', 0) + 1
+
+
+def publish_breaking(docs, updates, base, settings):
+    """Breaking updates first in feed.xml and a banner slot on the start page."""
+    feed = docs / 'feed.xml'
+    if feed.is_file():
+        feed.write_text(breaking_news.merge_into_feed(feed.read_text(encoding='utf-8'), updates, base), encoding='utf-8')
+    home = docs / 'index.html'
+    if home.is_file():
+        page = home.read_text(encoding='utf-8')
+        changed = breaking_news.inject_banner(page, settings['banner_hours'])
+        if changed != page:
+            home.write_text(changed, encoding='utf-8')
 
 
 def read(path, default):
@@ -212,8 +235,9 @@ def main(argv=None):
     media_dir, video_dir = docs / 'short-update-audio', docs / 'short-update-video'
     media_dir.mkdir(parents=True, exist_ok=True); video_dir.mkdir(parents=True, exist_ok=True)
     state = read(state_path, {})
+    config = read(ROOT / 'config.json', {})
     if args.detect or both:
-        settings = settings_from(read(ROOT / 'config.json', {}))
+        settings = settings_from(config)
         store = read(docs / 'news-store.json', {'articles': [], 'feeds': []})
         state = select_breaking(store, state, now, settings)
         new = [u for u in state['updates'] if u['created_at'] == now]
@@ -233,6 +257,8 @@ def main(argv=None):
             video.unlink()
     state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + '\n')
     path.write_text(json.dumps({'updated_at': now, 'updates': state['updates']}, ensure_ascii=False, indent=2) + '\n')
+    base = (config.get('site') or {}).get('base_url') or DEFAULT_BASE
+    publish_breaking(docs, state['updates'], base, breaking_news.settings_from(config))
     if args.detect and os.environ.get('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
             out.write(f"media_needed={'true' if needs_media(state['updates']) else 'false'}\n")

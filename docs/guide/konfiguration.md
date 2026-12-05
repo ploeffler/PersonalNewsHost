@@ -50,6 +50,19 @@ Die kostenlose CPU-Version ist für ein Budget von **0 € monatlichen Zusatzkos
 
 Verwende GitHub-Tokens nur auf einer vertrauenswürdigen Konfigurationsseite und niemals in Chats, Issues oder öffentlichen Dateien. Der Browser benötigt für das direkte Speichern einen Token; die Konfigurationsseite ist keine vollwertige Benutzerverwaltung.
 
+
+## Konfigurationsvalidierung (Newsoutlet 0.1 in Arbeit)
+
+`config.schema.json` beschreibt bekannte Felder. Zusätzliche Erweiterungsfelder bleiben während der Migration zulässig; sie sind dadurch nicht automatisch implementiert. Vor Produktion werden Konfiguration, endliche Zahlen und Zeitzone geprüft. Fehler enthalten Feldpfad und Regel, keine Konfigurationswerte.
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 scripts/validate_config.py
+# Alternativ eine private Datei prüfen:
+python3 scripts/validate_config.py /pfad/config.json
+```
+
+Beide Repositorykonfigurationen werden standardmäßig geprüft. Der reguläre News-Workflow validiert nach Laden des privaten Konfigurations-Secrets und vor Produktion; `generate.main()` prüft ebenfalls vor Feed-Abrufen und Dateiausgabe.
 ## Senderlogo in der Sendung
 
 Unter **Bilder → Senderlogo hochladen** lässt sich ein PNG- oder JPEG-Bild
@@ -117,3 +130,8 @@ anschließenden gemeinsamen Job. Neue oder fehlende Logos werden gesucht,
 bestehende nach 30 Tagen geprüft. Die aktualisierten Dateien liegen im Artefakt
 `feed-research-with-logos`; veröffentlicht werden sie nach ihrer Übernahme ins
 Repository.
+
+
+## Mehrere Shows
+
+Die erste getrennte Showproduktion und Vererbung sind in [Shows](shows.md) beschrieben. `config.shows.example.json` enthält zwei Editionen; der alte Generator bleibt für Konfigurationen ohne explizite Shows verfügbar.

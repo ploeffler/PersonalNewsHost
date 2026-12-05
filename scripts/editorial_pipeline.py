@@ -82,6 +82,12 @@ def load_pair_decisions(path):
 def title_match(first,second):
     """Rule-based headline match: at least three shared word stems with high
     overlap, or half of the shorter headline plus clearly shared opening sentences."""
+    # Identical short headlines still need two meaningful words; generic alerts
+    # or a shared person's name alone are never sufficient event evidence.
+    plain=words(first['title'])
+    short_event={'gesperrt','beschlossen','eröffnet','geschlossen','evakuiert','verletzt','abgesagt','ausgefallen'}
+    if prose(first['title']).casefold()==prose(second['title']).casefold():
+        if len(plain-GENERIC)>=3 or (len(plain-GENERIC)>=2 and plain&short_event):return True
     a,b=stems(first['title']),stems(second['title'])
     overlap=len(a&b)
     if overlap<2:return False
@@ -116,8 +122,8 @@ def same_event(first,second):
     Rules first (title_match). For borderline pairs a stored "ja" of the local
     language model counts as a match. Distinct places always keep stories apart.
     """
-    if not (title_match(first,second) or
-            (PAIR_DECISIONS.get(pair_key(first,second)) is True and borderline(first,second))):
+    decided=bool(PAIR_DECISIONS) and 'id' in first and 'id' in second and PAIR_DECISIONS.get(pair_key(first,second)) is True
+    if not (title_match(first,second) or (decided and borderline(first,second))):
         return False
     return places_compatible(first,second)
 
@@ -301,13 +307,25 @@ def publisher_count(report,group):
     return len({report['sources'][sid]['publisher'] for sid in group['member_ids']})
 
 
-def select(report,limit,prefer_multi_source=True):
-    """Pick approved groups: widely reported events first (capped at three
-    publishers so freshness still decides among them), then newest first."""
+def select(report,limit,selection_config=None,prefer_multi_source=True):
+    """Pick approved groups allowed by the source rules: widely reported events
+    first (capped at three publishers so freshness still decides among them),
+    then source weight, then newest first."""
+    try:
+        from .news_policy import allowed, source_weight
+    except ImportError:
+        from news_policy import allowed, source_weight
+    config=selection_config or {}
+    def entries(group):
+        for sid in group['member_ids']:
+            member=report['sources'][sid]
+            yield (member['title'], member.get('text',''), member.get('url',''), []), next(iter(member.get('feed_urls',[])), '')
+    for group in report['groups']:
+        group['selection_excluded']=not all(allowed(entry,feed,config) for entry,feed in entries(group))
     def rank(g):
         coverage=min(3,publisher_count(report,g)) if prefer_multi_source else 1
-        return (-coverage,-g['newest_at'],g['id'])
-    ready=sorted((g for g in report['groups'] if g['verification']['status']=='approved'),key=rank)
+        return (-coverage,-max(source_weight(entry,config) for entry,feed in entries(g)),-g['newest_at'],g['id'])
+    ready=sorted((g for g in report['groups'] if g['verification']['status']=='approved' and not g['selection_excluded']),key=rank)
     selected=[];represented=set()
     for group in ready:
         publishers={report['sources'][sid]['publisher'] for sid in group['member_ids']}
@@ -322,7 +340,7 @@ def select(report,limit,prefer_multi_source=True):
     return selected
 
 
-def production_plan(path,now,max_sentences=2,limit=5,max_store_age_minutes=30,prefer_multi_source=True):
+def production_plan(path,now,max_sentences=2,limit=5,max_store_age_minutes=30,selection_config=None,prefer_multi_source=True):
     path=Path(path)
     if not path.is_file():raise RuntimeError('News store missing; run collect_news.py before production')
     store=json.loads(path.read_text(encoding='utf-8'))
@@ -331,7 +349,7 @@ def production_plan(path,now,max_sentences=2,limit=5,max_store_age_minutes=30,pr
         raise RuntimeError('News store stale; refresh stored messages before production')
     report=prepare(store,now,max_sentences=max(1,min(4,max_sentences)),
                    pair_decisions=load_pair_decisions(path.parent/'event-pairs.json'))
-    selected=select(report,max(1,min(10,limit)),prefer_multi_source)
+    selected=select(report,max(1,min(10,limit)),selection_config,prefer_multi_source)
     report['mode']='production'
     report['selected_ids']=[g['id'] for g in selected]
     output=path.parent/'editorial-report.json'

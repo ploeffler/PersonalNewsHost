@@ -126,6 +126,8 @@
     "mode": "images_and_videos",
     "max_download_mb": 12,
     "web_image_fallback": true,
+    "license_policy": "strict",
+    "licensed_sources": [],
     "enhancement": "balanced",
     "enhancement_modes": [
       "off",
@@ -134,6 +136,22 @@
     "prefer_article_images": true
   },
   "fork_config_initialized": false,
+  "archive": {
+    "path": ""
+  },
+  "about": {
+    "correction_contact": ""
+  },
+  "site": {
+    "base_url": "https://ploeffler.github.io/PersonalNewsHost/"
+  },
+  "search": {
+    "enabled": true,
+    "max_bytes": 1000000
+  },
+  "article_pages": {
+    "enabled": true
+  },
   "short_updates": {
     "enabled": true,
     "freshness_minutes": 60,
@@ -143,10 +161,141 @@
     "interval_minutes": 15,
     "austria_rule": true,
     "breaking_feeds": [],
-    "timezone": "Europe/Vienna"
+    "timezone": "Europe/Vienna",
+    "breaking": {
+      "max_clip_seconds": 60,
+      "banner_hours": 3
+    }
+  },
+  "feed_resilience": {
+    "attempts": 3,
+    "backoff_seconds": [2, 6],
+    "cache_max_age_hours": 48,
+    "reuse_seconds": 300,
+    "failure_threshold": 3,
+    "notify_interval_hours": 24,
+    "notify": {
+      "telegram": true,
+      "github_issue": false
+    }
   },
   "article_enrichment": {
     "enabled": true,
     "max_fetches_per_run": 24
+  },
+  "production": {
+    "parallel_workers": 2
+  },
+  "feed_categories": {},
+  "category_filter": [],
+  "source_policy": {
+    "blocked_domains": [],
+    "excluded_keywords": [],
+    "weights": {}
+  },
+  "providers": [
+    {
+      "id": "mock-text-generation",
+      "kind": "text_generation",
+      "adapter": "mock",
+      "enabled": true,
+      "secret_name": "",
+      "endpoint": "",
+      "model": "mock-v1",
+      "timeout_s": 30,
+      "retries": 0,
+      "rate_limit": 0,
+      "cost_model": {
+        "max_cost_eur": 0
+      },
+      "priority": 100
+    },
+    {
+      "id": "mock-text-analysis",
+      "kind": "text_analysis",
+      "adapter": "mock",
+      "enabled": true,
+      "secret_name": "",
+      "endpoint": "",
+      "model": "mock-v1",
+      "timeout_s": 30,
+      "retries": 0,
+      "rate_limit": 0,
+      "cost_model": {
+        "max_cost_eur": 0
+      },
+      "priority": 100
+    },
+    {
+      "id": "mock-factcheck-source",
+      "kind": "factcheck_source",
+      "adapter": "mock",
+      "enabled": true,
+      "secret_name": "",
+      "endpoint": "",
+      "model": "mock-v1",
+      "timeout_s": 30,
+      "retries": 0,
+      "rate_limit": 0,
+      "cost_model": {
+        "max_cost_eur": 0
+      },
+      "priority": 100
+    },
+    {
+      "id": "mock-video-generation",
+      "kind": "video_generation",
+      "adapter": "mock",
+      "enabled": true,
+      "secret_name": "",
+      "endpoint": "",
+      "model": "mock-v1",
+      "timeout_s": 30,
+      "retries": 0,
+      "rate_limit": 0,
+      "cost_model": {
+        "max_cost_eur": 0
+      },
+      "priority": 100
+    },
+    {
+      "id": "mock-avatar-video",
+      "kind": "avatar_video",
+      "adapter": "mock",
+      "enabled": true,
+      "secret_name": "",
+      "endpoint": "",
+      "model": "mock-v1",
+      "timeout_s": 30,
+      "retries": 0,
+      "rate_limit": 0,
+      "cost_model": {
+        "max_cost_eur": 0
+      },
+      "priority": 100
+    },
+    {
+      "id": "mock-tts",
+      "kind": "tts",
+      "adapter": "mock",
+      "enabled": true,
+      "secret_name": "",
+      "endpoint": "",
+      "model": "mock-v1",
+      "timeout_s": 30,
+      "retries": 0,
+      "rate_limit": 0,
+      "cost_model": {
+        "max_cost_eur": 0
+      },
+      "priority": 100
+    }
+  ],
+  "provider_tasks": {},
+  "provider_budgets": {
+    "allow_paid": false,
+    "monthly_budget_eur": 0,
+    "per_run_budget_eur": 0,
+    "unit_limits": {}
   }
 }

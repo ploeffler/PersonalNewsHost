@@ -1,9 +1,10 @@
+import contextlib
 import importlib.util
+import io
 import json
-import threading
 import unittest
-from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('llm_pair_judge', ROOT / 'scripts/llm_pair_judge.py')
@@ -60,28 +61,23 @@ class PairJudgeTest(unittest.TestCase):
         self.assertEqual((s['max_pairs_per_run'], s['enabled']), (200, False))
 
     def test_ask_parses_yes_and_no_from_server(self):
+        # No real socket: the offline regression (check_repository.py) blocks all
+        # connections, loopback included.
         answers = iter(['Ja', 'nein.', 'vielleicht'])
+        requests = []
 
-        class Handler(BaseHTTPRequestHandler):
-            def do_POST(self):
-                self.rfile.read(int(self.headers['Content-Length']))
-                body = json.dumps({'choices': [{'message': {'content': next(answers)}}]}).encode()
-                self.send_response(200); self.send_header('Content-Type', 'application/json'); self.end_headers()
-                self.wfile.write(body)
+        def fake_urlopen(request, timeout=None):
+            requests.append(json.loads(request.data))
+            body = json.dumps({'choices': [{'message': {'content': next(answers)}}]}).encode()
+            return contextlib.closing(io.BytesIO(body))
 
-            def log_message(self, *args):
-                pass
-
-        server = HTTPServer(('127.0.0.1', 0), Handler)
-        threading.Thread(target=server.serve_forever, daemon=True).start()
-        url = f'http://127.0.0.1:{server.server_port}'
-        try:
+        url = 'http://127.0.0.1:8080'
+        with patch('urllib.request.urlopen', fake_urlopen):
             self.assertIs(j.ask(url, P, HUANG, WHY), True)
             self.assertIs(j.ask(url, P, HUANG, WHY), False)
             self.assertIsNone(j.ask(url, P, HUANG, WHY))
-        finally:
-            server.shutdown(); server.server_close()
-
+        self.assertEqual(len(requests), 3)
+        self.assertEqual(requests[0]['temperature'], 0)
 
 if __name__ == '__main__':
     unittest.main()

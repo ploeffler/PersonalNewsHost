@@ -4,47 +4,39 @@
 
 ### 1. Produktive Veröffentlichung
 
-```text
-RSS-Feeds
-   ↓
-scripts/generate.py
-   ↓
-Titel und Kurzbeschreibungen → Piper TTS → FFmpeg
-   ↓
-docs/latest.mp4 + docs/index.html
-docs/transcript.txt + docs/feed.xml
-   ↓
-GitHub Pages
-```
+![Produktiver Ablauf von RSS über Sprache und Video zu GitHub Pages](assets/workflows/production-de.png)
+
+[SVG öffnen](assets/workflows/production-de.svg)
 
 Workflow: [Generate news video](https://github.com/ploeffler/PersonalNewsHost/actions/workflows/news.yml)
 
+Die produktive Erstellung verarbeitet Artikel und Gegenrecherche, Sprachsegmente
+sowie Medienaufbereitung pro Phase parallel. `production.parallel_workers` begrenzt
+die gleichzeitig laufenden Aufgaben (Standard: 2, Bereich: 1–4). Mit 1 läuft die
+Aufbereitung wieder nacheinander. Dies gilt auch für ältere Konfigurationen ohne
+diesen Eintrag: Sie nutzen standardmäßig zwei Aufgaben.
+
+Die Ergebnisse werden in der geplanten Sendungsreihenfolge zusammengeführt.
+Jedes Sprachsegment und jeder Medienbeitrag erhält eigene temporäre Dateien.
+Ein Fehler bei einem erforderlichen Arbeitsschritt bricht die Erstellung ab;
+es wird keine Sendung mit fehlenden Sprachsegmenten zusammengesetzt. Die
+bestehenden Rückfälle auf RSS, Ersatzstimme und fehlende Bilder bleiben erhalten.
+Pausen und Untertitel richten sich weiterhin nach den gemessenen Audiodauern.
+Das fertige Video wird abschließend in einem gemeinsamen FFmpeg-Durchlauf
+berechnet; die parallelen Schritte benötigen keine zusätzlichen Actions-Jobs.
+Die tatsächliche Beschleunigung hängt von Netzwerk, CPU und Spracherzeugung ab.
+
 ### 2. Experimentelle parallele Nachrichtensendung
 
-```text
-RSS-Feeds
-   ↓
-scripts/analyze_topics.py
-   ↓
-Themenkandidaten und Quellenhinweise
-   ↓
-scripts/build_broadcast_plan.py
-   ↓
-Intro ───────── MuseTalk + Piper
-Meldungen 1–5 ─ FFmpeg + Piper   (parallel)
-Outro ───────── MuseTalk + Piper
-   ↓
-scripts/assemble_segments.py
-   ↓
-Testvideo als GitHub-Actions-Artefakt
-(keine automatische Veröffentlichung)
-```
+![Experimentelle parallele Produktion von Intro, Nachrichten und Outro](assets/workflows/experimental-de.png)
+
+[SVG öffnen](assets/workflows/experimental-de.svg)
 
 Das Clustering verwendet eine konservative Ähnlichkeitsheuristik. Ähnliche Artikel werden **nicht** zu neuen, vermeintlich bestätigten Fakten verschmolzen: Der gesprochene Beitrag stammt jeweils aus einer führenden RSS-Meldung. Weitere ähnliche Quellen werden als Prüfkandidaten markiert.
 
 Der Moderator erscheint im experimentellen Konzept nur in Intro und Outro. Die fünf Nachrichtenbeiträge benötigen daher keine rechenintensive Lippenanimation. Für die MuseTalk-Segmente werden **10 KI-Bilder pro Sekunde** berechnet; FFmpeg interpoliert auf **25 FPS**. Die Stimme bleibt Piper `de_DE-thorsten-high`. Der vollständige Zusammenschnitt war in Testlauf #39800872982 erfolgreich. Die neuesten Änderungen sind noch nicht getestet.
 
-Testworkflow: [Parallel broadcast with MuseTalk](https://github.com/ploeffler/PersonalNewsHost/actions/workflows/parallel-musetalk-broadcast.yml)
+Die MuseTalk-Versuchsworkflows und -Skripte wurden am 01.12.2026 entfernt (#208); sie liegen im Verlauf von PersonalNewsHost.
 
 
 ## Workflows und wichtige Dateien
@@ -54,14 +46,11 @@ Testworkflow: [Parallel broadcast with MuseTalk](https://github.com/ploeffler/Pe
 | `.github/workflows/news.yml` | Produktivveröffentlichung (GitHub um 7, 12, 20 Uhr; optional externer Taktgeber) |
 | `.github/workflows/analyze-rss-topics.yml` | Themenanalyse testen |
 | `.github/workflows/parallel-broadcast.yml` | Parallele Sendung ohne MuseTalk testen |
-| `.github/workflows/musetalk-piper-10fps.yml` | Lippenanimation einzeln testen |
-| `.github/workflows/parallel-musetalk-broadcast.yml` | Vollständige experimentelle Sendung |
 | `scripts/generate.py` | Produktive Generierung |
 | `scripts/analyze_topics.py` | RSS-Themenkandidaten |
 | `scripts/build_broadcast_plan.py` | Szenen- und Sprechplan |
 | `scripts/render_segment.py` | Nachrichtenbeiträge und Standbildszenen |
 | `scripts/story_card.py` | Automatisch erzeugte Nachrichtentafeln |
-| `scripts/render_musetalk_segment.py` | MuseTalk-Intro/-Outro mit Piper |
 | `scripts/assemble_segments.py` | Zusammenfügen der Testsegmente |
 | `assets/` | Moderatorenbild und optionale Kulisse |
 | `docs/` | Veröffentlichte Dateien |

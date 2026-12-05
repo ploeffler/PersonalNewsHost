@@ -152,5 +152,16 @@
   "article_enrichment": {
     "enabled": true,
     "max_fetches_per_run": 24
+  },
+  "production": {
+    "parallel_workers": 2
+  },
+  "providers": [],
+  "provider_tasks": {},
+  "provider_budgets": {
+    "allow_paid": false,
+    "monthly_budget_eur": 0,
+    "per_run_budget_eur": 0,
+    "unit_limits": {}
   }
 }
