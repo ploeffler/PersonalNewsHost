@@ -4,6 +4,140 @@
     "matches": [],
     "scope": "stored_source_support",
     "claim_verified": false,
+    "pipeline_group_id": "d4ae6d8b94d17fc3446d1ec8",
+    "verification": {
+      "status": "approved",
+      "scope": "stored_source_support",
+      "issues": [],
+      "claims": [
+        {
+          "claim_index": 0,
+          "source_id": "0f8c6a3064f1a3425e48c666",
+          "supported": true,
+          "quote": "Der LASK hat Rapid die erste Saisonniederlage vor heimischer Kulisse zugefügt und das Titelrennen wieder spannender gemacht."
+        },
+        {
+          "claim_index": 1,
+          "source_id": "b95f40a47c7d1d4ff5e1853c",
+          "supported": true,
+          "quote": "Die Linzer gewinnen mit 1:0, Freckleton erzielte das Tor des Abends."
+        },
+        {
+          "claim_index": 2,
+          "source_id": "988ac51315fce55f6cef98d3",
+          "supported": true,
+          "quote": "Miguel Freckleton hat mit seinem Tor den LASK zum 1:0-Sieg gegen Rapid geschossen."
+        }
+      ],
+      "conflicts": [],
+      "independent_fact_check": false,
+      "source_independence": "not_assessed"
+    }
+  },
+  {
+    "status": "source_support_approved",
+    "matches": [],
+    "scope": "stored_source_support",
+    "claim_verified": false,
+    "pipeline_group_id": "2861d1da79f6721083b40739",
+    "verification": {
+      "status": "approved",
+      "scope": "stored_source_support",
+      "issues": [],
+      "claims": [
+        {
+          "claim_index": 0,
+          "source_id": "eeff1ae00d6a76b8dc922a76",
+          "supported": true,
+          "quote": "Im Streit über die Arbeitskosten bei Mercedes-Benz in Deutschland haben der Autobauer und die Arbeitnehmerseite nach harten Verhandlungen gestern eine Einigung erzielt."
+        },
+        {
+          "claim_index": 1,
+          "source_id": "e8d043938c46917ddc22677d",
+          "supported": true,
+          "quote": "Das Unternehmen will alle Werke in Deutschland erhalten."
+        },
+        {
+          "claim_index": 2,
+          "source_id": "def7a364f3c9fd3c011fba26",
+          "supported": true,
+          "quote": "Während der Konzern auf die angedrohte Schließung von Standorten verzichtet und Milliardeninvestitionen ankündigt, kommen Beschäftigten ihrem Arbeitgeber entgegen und leisten pro Woche zusätzliche 2,5 Arbeitsstunden ohne Entgeltausgleich."
+        }
+      ],
+      "conflicts": [],
+      "independent_fact_check": false,
+      "source_independence": "not_assessed"
+    }
+  },
+  {
+    "status": "source_support_approved",
+    "matches": [],
+    "scope": "stored_source_support",
+    "claim_verified": false,
+    "pipeline_group_id": "1c21188ca701afc9c08966b7",
+    "verification": {
+      "status": "approved",
+      "scope": "stored_source_support",
+      "issues": [],
+      "claims": [
+        {
+          "claim_index": 0,
+          "source_id": "16b48eda02d29f97a7682e4e",
+          "supported": true,
+          "quote": "Graz | Graz – Samstagabend, 5. Dezember 2026, ereignete sich gegen 17:40 Uhr auf der A2 Südautobahn, unmittelbar im Bereich der Abfahrt Graz Ost, ein Verkehrsunfall mit zwei beteiligten Pkw."
+        },
+        {
+          "claim_index": 1,
+          "source_id": "16b48eda02d29f97a7682e4e",
+          "supported": true,
+          "quote": "Ein 77-jähriger Pkw-Lenker (AUT) war von Wien kommend auf der Abfahrtsrampe Graz Ost in Fahrtrichtung Liebenau unterwegs."
+        }
+      ],
+      "conflicts": [],
+      "independent_fact_check": false,
+      "source_independence": "not_assessed"
+    }
+  },
+  {
+    "status": "source_support_approved",
+    "matches": [],
+    "scope": "stored_source_support",
+    "claim_verified": false,
+    "pipeline_group_id": "31cb45f473e39bccb6b72796",
+    "verification": {
+      "status": "approved",
+      "scope": "stored_source_support",
+      "issues": [],
+      "claims": [
+        {
+          "claim_index": 0,
+          "source_id": "b732ac63a35fbbccc3c0e037",
+          "supported": true,
+          "quote": "Der Kreml hält Gespräche mit den Europäern über die Ukraine derzeit für sinnlos."
+        },
+        {
+          "claim_index": 1,
+          "source_id": "9609799cac53266488165697",
+          "supported": true,
+          "quote": "Wenn die Führer Europas so dächten wie Frankreichs Präsident Emmanuel Macron und der britische Premierminister Andrew Burnham, „dürfte eine Fortsetzung der Gespräche in einem multilateralen Format absolut sinnlos sein“, sagte Kreml-Sprecher Dmitri Peskow gestern laut der staatlichen russischen Nachrichtenagentur TASS in Moskau."
+        },
+        {
+          "claim_index": 2,
+          "source_id": "64e604c3416f3f81717acac4",
+          "supported": true,
+          "quote": "In der Nacht auf Samstag kam es bei russischen Angriffen auf die ukrainische Hauptstadt Kyjiw zu mehreren Toten und Verletzten."
+        }
+      ],
+      "conflicts": [],
+      "independent_fact_check": false,
+      "source_independence": "not_assessed"
+    }
+  },
+  {
+    "status": "source_support_approved",
+    "matches": [],
+    "scope": "stored_source_support",
+    "claim_verified": false,
     "pipeline_group_id": "7b512cb2ce17be209aa737a1",
     "verification": {
       "status": "approved",
@@ -27,128 +161,6 @@
           "source_id": "e0c81ed63f4e61bb82d37006",
           "supported": true,
           "quote": "Das teilte US-Präsident Donald Trump gestern (Ortszeit) auf seiner Onlineplattform Truth Social mit."
-        }
-      ],
-      "conflicts": [],
-      "independent_fact_check": false,
-      "source_independence": "not_assessed"
-    }
-  },
-  {
-    "status": "source_support_approved",
-    "matches": [],
-    "scope": "stored_source_support",
-    "claim_verified": false,
-    "pipeline_group_id": "013be4f86cde62496e00315f",
-    "verification": {
-      "status": "approved",
-      "scope": "stored_source_support",
-      "issues": [],
-      "claims": [
-        {
-          "claim_index": 0,
-          "source_id": "ff7f54cf5289e75ca29f28c6",
-          "supported": true,
-          "quote": "\"Digitales Konsulat\" soll Amtswege erleichtern."
-        },
-        {
-          "claim_index": 1,
-          "source_id": "a47af50e29496e4773044c31",
-          "supported": true,
-          "quote": "Auch für Österreicherinnen und Österreicher, die im Ausland leben, werden Behördenwege vereinfacht."
-        }
-      ],
-      "conflicts": [],
-      "independent_fact_check": false,
-      "source_independence": "not_assessed"
-    }
-  },
-  {
-    "status": "source_support_approved",
-    "matches": [],
-    "scope": "stored_source_support",
-    "claim_verified": false,
-    "pipeline_group_id": "689cc5d1bc409ec3a663ac74",
-    "verification": {
-      "status": "approved",
-      "scope": "stored_source_support",
-      "issues": [],
-      "claims": [
-        {
-          "claim_index": 0,
-          "source_id": "2b0a9103e841b9d2023f21a1",
-          "supported": true,
-          "quote": "Steiermark im Bezirk Verkehr: Die steirische Polizei führte am Freitag, 4. Dezember 2026, erneut eine landesweite Schwerpunktaktion zur Erhöhung der Verkehrssicherheit durch."
-        },
-        {
-          "claim_index": 1,
-          "source_id": "2b0a9103e841b9d2023f21a1",
-          "supported": true,
-          "quote": "Bei dieser Schwerpunktaktion wurden insgesamt 2077 Lenkerinnen und Lenker auf ihre Fahrtüchtigkeit überprüft."
-        }
-      ],
-      "conflicts": [],
-      "independent_fact_check": false,
-      "source_independence": "not_assessed"
-    }
-  },
-  {
-    "status": "source_support_approved",
-    "matches": [],
-    "scope": "stored_source_support",
-    "claim_verified": false,
-    "pipeline_group_id": "ac8e72c2351c1b36b5f31eac",
-    "verification": {
-      "status": "approved",
-      "scope": "stored_source_support",
-      "issues": [],
-      "claims": [
-        {
-          "claim_index": 0,
-          "source_id": "64d3f218d398c13bb6aaaf47",
-          "supported": true,
-          "quote": "Der frühere Sicherheitsberater von US-Präsident Donald Trump, John Bolton, ist in einer Dokumentenaffäre zu sechs Monaten Haft verurteilt worden."
-        },
-        {
-          "claim_index": 1,
-          "source_id": "09c3e22c8a47486c5dd2010b",
-          "supported": true,
-          "quote": "Ein Bundesgericht in Greenbelt im US-Bundesstaat Maryland verkündete gestern das Urteil."
-        },
-        {
-          "claim_index": 2,
-          "source_id": "0be2d7ea93bf4d6fdce0edd3",
-          "supported": true,
-          "quote": "Das Gericht blieb damit deutlich unter der Forderung der Staatsanwaltschaft."
-        }
-      ],
-      "conflicts": [],
-      "independent_fact_check": false,
-      "source_independence": "not_assessed"
-    }
-  },
-  {
-    "status": "source_support_approved",
-    "matches": [],
-    "scope": "stored_source_support",
-    "claim_verified": false,
-    "pipeline_group_id": "b45ab4b6b4ddd3bcb852a7d8",
-    "verification": {
-      "status": "approved",
-      "scope": "stored_source_support",
-      "issues": [],
-      "claims": [
-        {
-          "claim_index": 0,
-          "source_id": "9609799cac53266488165697",
-          "supported": true,
-          "quote": "Der Kreml hält Gespräche mit den Europäern über die Ukraine derzeit für sinnlos."
-        },
-        {
-          "claim_index": 1,
-          "source_id": "64e604c3416f3f81717acac4",
-          "supported": true,
-          "quote": "In der Nacht auf Samstag kam es bei russischen Angriffen auf die ukrainische Hauptstadt Kyjiw zu mehreren Toten und Verletzten."
         }
       ],
       "conflicts": [],
