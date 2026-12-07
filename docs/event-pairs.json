@@ -1,14 +1,6 @@
 {
  "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
  "pairs": {
-  "0a1ed70644c2b88ce3f9cf6c|da9503d84b14a0afef262e03": {
-   "decided_at": 1796563165,
-   "same": false
-  },
-  "1035a98aa1f710cece568d3c|be494ea78f8deb923bc52af5": {
-   "decided_at": 1796563165,
-   "same": true
-  },
   "14b858142fd96bb2e1006b72|7a9ccfc9402abf6828d133c9": {
    "decided_at": 1796611922,
    "same": false
@@ -17,33 +9,21 @@
    "decided_at": 1796592211,
    "same": true
   },
-  "230873b3654350a507c15f04|f67aff2b80e70cb0ce1d2cd6": {
-   "decided_at": 1796563165,
-   "same": false
-  },
-  "2c38cbb97fc01f8fb591b1c8|e0a287c0e874696fbf2dae55": {
-   "decided_at": 1796563165,
-   "same": false
-  },
-  "2e228f36f6137c1bb8d9190b|caebcb6a9739751e1cf23f36": {
-   "decided_at": 1796563165,
-   "same": false
-  },
-  "30a52eb0818e646b31dae981|b62c3e596f2e281dc2420b08": {
-   "decided_at": 1796563165,
-   "same": true
-  },
   "40e8faeb632dfd89d642d1b0|4dd5268316458dfb51c7384b": {
-   "decided_at": 1796592211,
-   "same": true
-  },
-  "4e3dd04814c725c690f79d14|6a571ef4bd54a420ca2f6170": {
    "decided_at": 1796592211,
    "same": true
   },
   "52ad0680e22c9e1a2902fd28|a7f96d2fa590d5f1deb366c3": {
    "decided_at": 1796592211,
    "same": false
+  },
+  "52ad0680e22c9e1a2902fd28|eb3075667472873dc1c5bf6a": {
+   "decided_at": 1796646244,
+   "same": true
+  },
+  "5ba7ebe3c9a98aa79498deb7|6fab1bf493a1774d2cf78d3b": {
+   "decided_at": 1796646244,
+   "same": true
   },
   "652e5c812feb1f193ef9692b|d293e8af88216ac42e23af96": {
    "decided_at": 1796563165,
@@ -57,25 +37,17 @@
    "decided_at": 1796592211,
    "same": true
   },
-  "6e45f4c1ea5a564211f7583c|7fe079c9e20991f2995ce0d9": {
-   "decided_at": 1796563165,
-   "same": true
-  },
-  "a43ed8194aaebd19310ff590|be494ea78f8deb923bc52af5": {
-   "decided_at": 1796563165,
+  "6a9997ee9557c843ab3efce5|85c8739655fbbfbdb2c50aa6": {
+   "decided_at": 1796646244,
    "same": false
+  },
+  "b5e93046f35b80eb757b5e4f|d0f9b28163b0ad9eefa28ed4": {
+   "decided_at": 1796646244,
+   "same": true
   },
   "bb9d235ce9c3a8a9a6859728|d7499eec1839b227cedf67b7": {
    "decided_at": 1796592211,
    "same": true
-  },
-  "be494ea78f8deb923bc52af5|ea67855edc01a0996b33e82c": {
-   "decided_at": 1796563165,
-   "same": true
-  },
-  "d7499eec1839b227cedf67b7|ea67855edc01a0996b33e82c": {
-   "decided_at": 1796592211,
-   "same": false
   }
  },
  "version": 1
