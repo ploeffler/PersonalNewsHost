@@ -1,58 +1,6 @@
 {
   "broadcasts": [
     {
-      "id": "20261211T231805Z",
-      "kind": "broadcast",
-      "title": "Nachrichten 12.12.2026 um 00:18 Uhr",
-      "created_at": 1797031085.40717,
-      "video": "broadcasts/20261211T231805Z.mp4",
-      "sources": [
-        {
-          "title": "Ältester Mensch der Welt mit 117 Jahren gestorben",
-          "url": "https://www.krone.at/4410914"
-        },
-        {
-          "title": "Ältester Mensch der Welt mit 117 Jahren gestorben",
-          "url": "https://orf.at/stories/3450805/"
-        },
-        {
-          "title": "Michelic wird erste Rektorin der Montanuni Leoben",
-          "url": "https://www.derstandard.at/story/3000000353824/michelic-wird-erste-rektorin-der-montanuni-leoben?ref=rss"
-        },
-        {
-          "title": "Susanne Michelic wird die erste Rektorin der Montanuni Leoben",
-          "url": "https://www.kleinezeitung.at/artikel/41543568/susanne-michelic-wird-die-erste-rektorin-der-montanuni-leoben"
-        },
-        {
-          "title": "Kolosseum an YouTuber vermietet: Ärger in Rom",
-          "url": "https://www.krone.at/4410848"
-        },
-        {
-          "title": "Kolosseum an MrBeast vermietet: Rom verärgert",
-          "url": "https://orf.at/stories/3450793/"
-        },
-        {
-          "title": "Brüssel sieht Ukraine bei Reformen für EU-Beitritt im Verzug",
-          "url": "https://orf.at/stories/3450794/"
-        },
-        {
-          "title": "EU-Kommission sieht Ukraine bei Reformen im Verzug",
-          "url": "https://www.krone.at/4410584"
-        },
-        {
-          "title": "Einkommensschwache geben fast die Hälfte für Wohnen und Essen aus",
-          "url": "https://www.derstandard.at/story/3000000353733/einkommensschwache-geben-fast-die-h228lfte-f252r-wohnen-und-essen-aus?ref=rss"
-        },
-        {
-          "title": "Einkommensschwache geben fast die Hälfte für Wohnen und Essen aus",
-          "url": "https://www.kleinezeitung.at/artikel/41541890/einkommensschwache-geben-fast-die-haelfte-fuer-wohnen-und-essen-aus"
-        }
-      ],
-      "transcript": "broadcasts/20261211T231805Z.txt",
-      "subtitles": "broadcasts/20261211T231805Z.vtt",
-      "subtitle_download": "broadcasts/20261211T231805Z.srt"
-    },
-    {
       "id": "20261212T215951Z",
       "kind": "broadcast",
       "title": "Nachrichten 12.12.2026 um 22:59 Uhr",
@@ -111,6 +59,66 @@
       "transcript": "broadcasts/20261212T215951Z.txt",
       "subtitles": "broadcasts/20261212T215951Z.vtt",
       "subtitle_download": "broadcasts/20261212T215951Z.srt"
+    },
+    {
+      "id": "20261213T212109Z",
+      "kind": "broadcast",
+      "title": "Nachrichten 13.12.2026 um 22:21 Uhr",
+      "created_at": 1797196869.511033,
+      "video": "broadcasts/20261213T212109Z.mp4",
+      "sources": [
+        {
+          "title": "Bundesstaatsanwaltschaft für ÖVP „gescheitert“",
+          "url": "https://www.krone.at/4413154"
+        },
+        {
+          "title": "Verhandlungen über Bundesstaatsanwaltschaft für ÖVP beendet",
+          "url": "https://www.kleinezeitung.at/artikel/41546674/verhandlungen-ueber-bundesstaatsanwaltschaft-fuer-oevp-beendet"
+        },
+        {
+          "title": "Bundesstaatsanwaltschaft: Verhandlungen für ÖVP gescheitert",
+          "url": "https://orf.at/stories/3450946/"
+        },
+        {
+          "title": "Verhandlungen über Bundesstaatsanwaltschaft für ÖVP gescheitert",
+          "url": "https://www.derstandard.at/story/3000000353985/-bundesstaatsanwaltschaft-verhandlungen-f252r-214vp-gescheitert?ref=rss"
+        },
+        {
+          "title": "Nächtliche Rettung: Polizisten ziehen Mann aus kaltem Wasser",
+          "url": ""
+        },
+        {
+          "title": "Bauer will Familienleistungen 2029 wieder an Inflation anpassen",
+          "url": "https://www.derstandard.at/story/3000000353967/bauer-will-familienleistungen-2029-wieder-an-inflation-anpassen?ref=rss"
+        },
+        {
+          "title": "Bauer will Familienleistungen ab 2029 wieder valorisieren",
+          "url": "https://www.kleinezeitung.at/artikel/41546082/bauer-will-familienleistungen-ab-2029-wieder-valorisieren"
+        },
+        {
+          "title": "Bauer will Familienleistungen 2029 wieder valorisieren",
+          "url": "https://orf.at/stories/3450913/"
+        },
+        {
+          "title": "Schriftstellerin Marie-Thérèse Kerschbaumer mit 90 Jahren verstorben",
+          "url": "https://www.derstandard.at/story/3000000353984/schriftstellerin-marie-therese-kerschbaumer-mit-90-jahren-verstorben?ref=rss"
+        },
+        {
+          "title": "Die Neuromantikerin: Marie-Thérèse Kerschbaumer gestorben",
+          "url": "https://www.kleinezeitung.at/artikel/41546668/die-neuromantikerin-marie-therese-kerschbaumer-gestorben"
+        },
+        {
+          "title": "Israels neuer Außenminister schließt Palästinenserstaat auf Jahre aus",
+          "url": "https://www.derstandard.at/story/3000000353980/israels-neuer-au223enminister-schlie223t-pal228stinenserstaat-auf-jahre-aus?ref=rss"
+        },
+        {
+          "title": "Israel: Lapid schließt Palästinenserstaat auf Jahre aus",
+          "url": "https://orf.at/stories/3450933/"
+        }
+      ],
+      "transcript": "broadcasts/20261213T212109Z.txt",
+      "subtitles": "broadcasts/20261213T212109Z.vtt",
+      "subtitle_download": "broadcasts/20261213T212109Z.srt"
     }
   ]
 }
