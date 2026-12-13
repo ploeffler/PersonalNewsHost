@@ -1,20 +1,20 @@
 {
- "generated_at": 1797196975.7748854,
+ "generated_at": 1797202057.5038323,
  "broadcast_at": 1797196869.511033,
  "broadcast_title": "Nachrichten 13.12.2026 um 22:21 Uhr",
  "events": [
   {
-   "id": "83f71df384107d062d579341",
-   "headline": "Bundesstaatsanwaltschaft für ÖVP „gescheitert“",
-   "summary": "Die Verhandlungen über die Bundesstaatsanwaltschaft sind laut der ÖVP gescheitert. \"Das Projekt Bundesstaatsanwaltschaft wird nicht weiterverfolgt.",
+   "id": "aae3088950dbb1de5a354a6b",
+   "headline": "Verhandlungen für ÖVP gescheitert",
+   "summary": "Die Verhandlungen über die weisungsfreie Bundesstaatsanwaltschaft sind laut der ÖVP gescheitert. „Das Projekt Bundesstaatsanwaltschaft wird nicht weiterverfolgt.",
    "publishers": [
     "derstandard.at",
     "orf.at",
     "kleinezeitung.at",
     "krone.at"
    ],
-   "reports": 4,
-   "newest_at": 1797194105.0,
+   "reports": 5,
+   "newest_at": 1797197612.0,
    "status": "sendung",
    "status_label": "In der Sendung (13.12. 22:21)",
    "breaking_at": null,
@@ -38,6 +38,11 @@
      "publisher": "krone.at",
      "title": "Bundesstaatsanwaltschaft für ÖVP „gescheitert“",
      "url": "https://www.krone.at/4413154"
+    },
+    {
+     "publisher": "orf.at",
+     "title": "Verhandlungen für ÖVP gescheitert",
+     "url": "https://orf.at/stories/3450948/"
     }
    ]
   },
@@ -126,19 +131,134 @@
    ]
   },
   {
-   "id": "93f384dd6b21a5871ca8aed9",
+   "id": "31b88b3367b7402d1f541bf4",
+   "headline": "Pkw stürzte in Pool: Lenker drohte, zu ertrinken",
+   "summary": "Am Sonntag spielten sich Szenen wie aus einem Spielfilm in Graz-Umgebung ab. Der 86-jährige Steirer verlor in Laßnitzhöhe die Kontrolle über sein Fahrzeug und raste in den Garten eines 40-Jährigen.",
+   "publishers": [
+    "bmi.gv.at",
+    "kleinezeitung.at",
+    "krone.at"
+   ],
+   "reports": 3,
+   "newest_at": 1797192006.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "bmi.gv.at",
+     "title": "Pkw stürzt in Pool",
+     "url": ""
+    },
+    {
+     "publisher": "kleinezeitung.at",
+     "title": "Pkw stürzt in Pool: Hausbewohner rettet Fahrer vor dem Ertrinken",
+     "url": "https://www.kleinezeitung.at/artikel/41546641/pkw-stuerzt-in-pool-hausbewohner-rettet-fahrer-vor-dem-ertrinken"
+    },
+    {
+     "publisher": "krone.at",
+     "title": "Pkw stürzte in Pool: Lenker drohte, zu ertrinken",
+     "url": "https://www.krone.at/4413092"
+    }
+   ]
+  },
+  {
+   "id": "d75588fe7ad422d0e105d42b",
+   "headline": "Grazer Derby: Sturm siegt 3:1 trotz viel Pyrotechnik",
+   "summary": "Das Grazer Derby zwischen dem GAK und Sturm brachte einen schwarz-weißen Sieg, massig Pyrotechnik und ideenreiche Choreographien. Diakite glich frühe Führung der Roten durch Guerti rasch aus und traf auch zum 2:1.",
+   "publishers": [
+    "derstandard.at",
+    "kleinezeitung.at"
+   ],
+   "reports": 2,
+   "newest_at": 1797192659.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "derstandard.at",
+     "title": "Sturm feiert mit 3:1 gegen den GAK den nächsten Derby-Sieg",
+     "url": "https://www.derstandard.at/story/3000000353966/sturm-feiert-mit-31-gegen-den-gak-den-naechsten-derby-sieg?ref=rss"
+    },
+    {
+     "publisher": "kleinezeitung.at",
+     "title": "Grazer Derby: Sturm siegt 3:1 trotz viel Pyrotechnik",
+     "url": "https://www.kleinezeitung.at/artikel/41546613/viel-pyrotechnik-etwas-frust-unterhaltsame-choreographien"
+    }
+   ]
+  },
+  {
+   "id": "bddd20a77304d4186cbc2215",
+   "headline": "Goggia siegt nach Viruserkrankungen in \"wildestem\" Super-G in Beaver Creek",
+   "summary": "Ariane Rädler sorgt als Dritte für einen ÖSV-Podestplatz. Die Italienerin Sofia Goggia hatte in Beaver Creek die Nase vorne, Conny Hütter verpasste nach dem Abfahrts-Doppelschlag den Hattrick.",
+   "publishers": [
+    "kleinezeitung.at",
+    "derstandard.at"
+   ],
+   "reports": 2,
+   "newest_at": 1797191044.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "kleinezeitung.at",
+     "title": "Goggia siegt im Super-G, Rädler Dritte, Hütter ausgeschieden",
+     "url": "https://www.kleinezeitung.at/artikel/41546019/der-super-g-der-frauen-in-beaver-creek-jetzt-im-liveticker"
+    },
+    {
+     "publisher": "derstandard.at",
+     "title": "Goggia siegt nach Viruserkrankungen in \"wildestem\" Super-G in Beaver Creek",
+     "url": "https://www.derstandard.at/story/3000000353986/goggia-siegt-nach-viruserkrankungen-in-wildestem-super-g-in-beaver-creek?ref=rss"
+    }
+   ]
+  },
+  {
+   "id": "e7283e32f07b92425f0a2fdb",
+   "headline": "Meister LASK beendet sein Erfolgsjahr mit einem Comeback-Sieg über die Austria",
+   "summary": "Die Linzer feiern ein 4:1 über die Veilchen und überwintern sieben Zähler hinter Spitzenreiter Rapid. Der LASK hat das erfolgreichste Jahr der Clubgeschichte mit einem Heimsieg beendet.",
+   "publishers": [
+    "krone.at",
+    "derstandard.at"
+   ],
+   "reports": 2,
+   "newest_at": 1797185578.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "krone.at",
+     "title": "Kalajdzic-Doppelpack! LASK dreht Hit gegen Austria",
+     "url": "https://www.krone.at/4410399"
+    },
+    {
+     "publisher": "derstandard.at",
+     "title": "Meister LASK beendet sein Erfolgsjahr mit einem Comeback-Sieg über die Austria",
+     "url": "https://www.derstandard.at/story/3000000353981/fu223ball-lask-austria-endstand-41?ref=rss"
+    }
+   ]
+  },
+  {
+   "id": "36b4ffec5359785484b0429d",
    "headline": "Lee Majors ist tot",
    "summary": "Der US-Schauspieler Lee Majors ist im Alter von 87 Jahren gestorben. Majors starb im Alter von 87 Jahren.",
    "publishers": [
-    "derstandard.at",
-    "orf.at"
+    "orf.at",
+    "derstandard.at"
    ],
-   "reports": 2,
+   "reports": 3,
    "newest_at": 1797181613.0,
    "status": "nicht",
    "status_label": "Nicht in der Sendung",
    "breaking_at": null,
    "links": [
+    {
+     "publisher": "orf.at",
+     "title": "Berichte: US-Schauspieler Lee Majors ist tot",
+     "url": "https://orf.at/stories/3450927/"
+    },
     {
      "publisher": "derstandard.at",
      "title": "\"Ein Colt für alle Fälle\"-Schauspieler Lee Majors gestorben",
@@ -178,6 +298,110 @@
    ]
   },
   {
+   "id": "734e36434a04f0a876b746e3",
+   "headline": "Toter 14-Jähriger „Trainsurfer“: Polizei forschte Begleiter aus",
+   "summary": "In Niederösterreich war ein Jugendlicher beim „Trainsurfen“ vom Zug gestürzt. In Perchtoldsdorf war ein Jugendlicher beim \"Surfen\" auf einem Zug durch Stromschlag gestorben, nun werden zwei 13-Jährige befragt.",
+   "publishers": [
+    "derstandard.at",
+    "kleinezeitung.at"
+   ],
+   "reports": 2,
+   "newest_at": 1797179392.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "derstandard.at",
+     "title": "Polizei hat die beiden Begleiter des toten Trainsurfers ausgeforscht",
+     "url": "https://www.derstandard.at/story/3000000353953/polizei-hat-die-beiden-begleiter-des-toten-trainsurfers-ausgeforscht?ref=rss"
+    },
+    {
+     "publisher": "kleinezeitung.at",
+     "title": "Toter 14-Jähriger „Trainsurfer“: Polizei forschte Begleiter aus",
+     "url": "https://www.kleinezeitung.at/artikel/41546536/toter-14-jaehriger-trainsurfer-polizei-forschte-begleiter-aus"
+    }
+   ]
+  },
+  {
+   "id": "ec81d2c3a6ca5697912c72f1",
+   "headline": "18 Monate altes Kind in Bozen an Haselnuss erstickt",
+   "summary": "Weder die Erste Hilfe eines Familienmitglieds, noch Sanitäter konnten das Kind retten. Für den erst 18 Monate alten Buben kam jede Hilfe zu spät, er verstarb im Krankenhaus in Bozen.",
+   "publishers": [
+    "kleinezeitung.at",
+    "derstandard.at"
+   ],
+   "reports": 2,
+   "newest_at": 1797178711.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "kleinezeitung.at",
+     "title": "Tragödie in Südtirol: Kind erstickt an Nuss aus Nikolosackerl",
+     "url": "https://www.kleinezeitung.at/artikel/41545957/tragoedie-in-suedtirol-kind-erstickt-an-nuss-aus-nikolosackerl"
+    },
+    {
+     "publisher": "derstandard.at",
+     "title": "18 Monate altes Kind in Bozen an Haselnuss erstickt",
+     "url": "https://www.derstandard.at/story/3000000353975/18-monate-altes-kind-in-bozen-an-haselnuss-erstickt?ref=rss"
+    }
+   ]
+  },
+  {
+   "id": "46816382605c0ebf5c2db43a",
+   "headline": "Salzburg lässt gegen Schlusslicht WAC Punkte liegen",
+   "summary": "Die Bullen holen zwar einen 0:2-Rückstand auf, kommen aber nicht zum Sieg. Die Wolfsberger trotzten Titelanwärter Salzburg auswärts ein 2:2 ab.",
+   "publishers": [
+    "kleinezeitung.at",
+    "derstandard.at"
+   ],
+   "reports": 2,
+   "newest_at": 1797176200.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "kleinezeitung.at",
+     "title": "Starkes 2:2 – der WAC erkämpfte sich Punkt in Salzburg",
+     "url": "https://www.kleinezeitung.at/artikel/41546088/kann-der-wac-auch-in-salzburg-punkten"
+    },
+    {
+     "publisher": "derstandard.at",
+     "title": "Salzburg lässt gegen Schlusslicht WAC Punkte liegen",
+     "url": "https://www.derstandard.at/story/3000000353965/fu223ball-salzburg-wac-endstand-22?ref=rss"
+    }
+   ]
+  },
+  {
+   "id": "91c82e67d2f4396c77a9f8e8",
+   "headline": "Kanada und Indien verkünden Handelspakt",
+   "summary": "Vor dem am Montag in Miami anstehenden G-20-Gipfel haben Kanada und Indien ein umfangreiches Freihandelsabkommen angekündigt. Mehr als 95 Prozent der Zölle sollen durch das Abkommen verringert werden oder wegfallen.",
+   "publishers": [
+    "derstandard.at",
+    "orf.at"
+   ],
+   "reports": 2,
+   "newest_at": 1797153714.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "derstandard.at",
+     "title": "Kanada und Indien schließen Freihandelsabkommen",
+     "url": "https://www.derstandard.at/story/3000000353909/kanada-und-indien-schlie223en-freihandelsabkommen?ref=rss"
+    },
+    {
+     "publisher": "orf.at",
+     "title": "Kanada und Indien verkünden Handelspakt",
+     "url": "https://orf.at/stories/3450897/"
+    }
+   ]
+  },
+  {
    "id": "0852d8ae0f9f39db46465bed",
    "headline": "Putin: Neue Interkontinentalrakete Sarmat einsatzbereit",
    "summary": "Russland hat nach heutigen Angaben von Präsident Wladimir Putin die neue Interkontinentalrakete vom Typ Sarmat in Dienst gestellt. Putin wird US-Präsident Donald Trump zufolge virtuell an den Beratungen der G20 in Miami teilnehmen.",
@@ -204,28 +428,148 @@
    ]
   },
   {
-   "id": "0bd29f7b296d4998194ddc1e",
-   "headline": "Kanada und Indien schließen Freihandelsabkommen",
-   "summary": "Mehr als 95 Prozent der Zölle sollen durch das Abkommen verringert werden oder wegfallen. Kurz vor dem G-20-Gipfel in den USA haben Kanada und Indien ein Freihandelsabkommen geschlossen.",
+   "id": "2dded5d238bc5e4592570664",
+   "headline": "\"Entscheidung über Leben oder Tod in 20 Sekunden\": Warnung vor mehr Zivilopfern durch militärische KI",
+   "summary": "George-Wilhelm Gallhofer, Botschafter und Leiter der Abteilung für Abrüstung im Außenministerium, warnt eindringlich vor der wachsenden Gefahr durch nicht staatliche Akteure. Autonome Waffensysteme und Künstliche Intelligenz sollten Kriege präziser machen und zivile Opfer reduzieren.",
    "publishers": [
-    "orf.at",
+    "kleinezeitung.at",
     "derstandard.at"
    ],
    "reports": 2,
-   "newest_at": 1797147600.0,
+   "newest_at": 1797150351.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "kleinezeitung.at",
+     "title": "Botschafter warnt vor mehr Zivilopfern durch KI-Waffen",
+     "url": "https://www.kleinezeitung.at/artikel/41545249/botschafter-warnt-vor-mehr-zivilopfern-durch-ki-waffen"
+    },
+    {
+     "publisher": "derstandard.at",
+     "title": "\"Entscheidung über Leben oder Tod in 20 Sekunden\": Warnung vor mehr Zivilopfern durch militärische KI",
+     "url": "https://www.derstandard.at/story/3000000353914/entscheidung-ueber-leben-oder-tod-in-20-sekunden-warnung-vor-mehr-zivilopfern-durch-militaerische-ki?ref=rss"
+    }
+   ]
+  },
+  {
+   "id": "8a22429576780a9d7134c904",
+   "headline": "40 Vermisste nach Explosion in indischem Kohlebergwerk",
+   "summary": "Nach einer heftigen Explosion in einer Kohlemine im indischen Bundesstaat Westbengalen werden nach Behördenangaben dutzende Bergleute vermisst. Rund 40 Arbeiter seien unter Tage eingeschlossen, schrieb Bergbauminister G.",
+   "publishers": [
+    "orf.at"
+   ],
+   "reports": 1,
+   "newest_at": 1797200899.0,
    "status": "nicht",
    "status_label": "Nicht in der Sendung",
    "breaking_at": null,
    "links": [
     {
      "publisher": "orf.at",
-     "title": "Kanada und Indien verkünden Freihandelsabkommen",
-     "url": "https://orf.at/stories/3450886/"
-    },
+     "title": "40 Vermisste nach Explosion in indischem Kohlebergwerk",
+     "url": "https://orf.at/stories/3450951/"
+    }
+   ]
+  },
+  {
+   "id": "66d7236e2c5930c6668568e8",
+   "headline": "Real Madrid feiert gegen Osasuna höchsten Saisonsieg",
+   "summary": "Nach seinem Traumtor in der Champions League trifft Kylian Mbappé erneut. Der Erfolg gerät nie in Gefahr.",
+   "publishers": [
+    "derstandard.at"
+   ],
+   "reports": 1,
+   "newest_at": 1797199443.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
     {
      "publisher": "derstandard.at",
-     "title": "Kanada und Indien schließen Freihandelsabkommen",
-     "url": "https://www.derstandard.at/story/3000000353909/kanada-und-indien-schlie223en-freihandelsabkommen?ref=rss"
+     "title": "Real Madrid feiert gegen Osasuna höchsten Saisonsieg",
+     "url": "https://www.derstandard.at/story/3000000353992/real-madrid-feiert-gegen-osasuna-hoechsten-saisonsieg?ref=rss"
+    }
+   ]
+  },
+  {
+   "id": "544efeac62de9d6ecbdaaa80",
+   "headline": "Trump: „Kuba steckt in großen Schwierigkeiten“",
+   "summary": "US-Präsident Donald Trump schließt einen Militäreinsatz in Kuba vorerst aus. „Darüber denken wir noch nicht wirklich nach, aber Kuba steckt in großen Schwierigkeiten“, sagte er am Samstag.",
+   "publishers": [
+    "krone.at"
+   ],
+   "reports": 1,
+   "newest_at": 1797198926.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "krone.at",
+     "title": "Trump: „Kuba steckt in großen Schwierigkeiten“",
+     "url": "https://www.krone.at/4413234"
+    }
+   ]
+  },
+  {
+   "id": "c7391282d45e6d4874d438cf",
+   "headline": "Lazio schlägt Roma im Römer Derby um die Tabellenspitze",
+   "summary": "Ein Elfmeter entscheidet das hitzige Stadtduell, Romas Trainer sieht Rot. Lazio bleibt ungeschlagen und träumt vom Titel.",
+   "publishers": [
+    "derstandard.at"
+   ],
+   "reports": 1,
+   "newest_at": 1797198539.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "derstandard.at",
+     "title": "Lazio schlägt Roma im Römer Derby um die Tabellenspitze",
+     "url": "https://www.derstandard.at/story/3000000353991/ein-elfmeter-entscheidet-das-hitzige-stadtduell-romas-trainer-sieht-rot-lazio-bleibt-ungeschlagen-und-tr228umt-vom-titel?ref=rss"
+    }
+   ]
+  },
+  {
+   "id": "2b18cd076db6ae75224fd9cd",
+   "headline": "Laut Zivilschutz vier Tote bei israelischen Angriffen in Gaza",
+   "summary": "Israel will den Vorfall prüfen. Unter den Opfern ist laut dem Zivilschutz auch ein siebenjähriges Mädchen.",
+   "publishers": [
+    "derstandard.at"
+   ],
+   "reports": 1,
+   "newest_at": 1797198042.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "derstandard.at",
+     "title": "Laut Zivilschutz vier Tote bei israelischen Angriffen in Gaza",
+     "url": "https://www.derstandard.at/story/3000000353989/nahost-zivilschutz-vier-tote-bei-israelischen-angriffen-in-gaza?ref=rss"
+    }
+   ]
+  },
+  {
+   "id": "fbc089907363317e17ca18f8",
+   "headline": "Mit 15 Volltreffern als König in den Winterschlaf",
+   "summary": "Mit einem fulminanten 15:1-Derbysieg gegen Schützen setzte der FC Oslip einem ohnehin erfolgreichen Herbst die Krone auf! Sechs Zähler Vorsprung auf die Konkurrenz und die torgefährlichste Offensive der Liga – die Blau-Weißen haben sich vom Außenseiter zum Titelfavoriten gemausert.",
+   "publishers": [
+    "krone.at"
+   ],
+   "reports": 1,
+   "newest_at": 1797196579.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "krone.at",
+     "title": "Mit 15 Volltreffern als König in den Winterschlaf",
+     "url": "https://www.krone.at/4413209"
     }
    ]
   },
@@ -290,26 +634,6 @@
    ]
   },
   {
-   "id": "fcfe064c62f7cfca9c8ed64f",
-   "headline": "Grazer Derby: Sturm siegt 3:1 trotz viel Pyrotechnik",
-   "summary": "Das Grazer Derby zwischen dem GAK und Sturm brachte einen schwarz-weißen Sieg, massig Pyrotechnik und ideenreiche Choreographien.",
-   "publishers": [
-    "kleinezeitung.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797192659.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "kleinezeitung.at",
-     "title": "Grazer Derby: Sturm siegt 3:1 trotz viel Pyrotechnik",
-     "url": "https://www.kleinezeitung.at/artikel/41546613/viel-pyrotechnik-etwas-frust-unterhaltsame-choreographien"
-    }
-   ]
-  },
-  {
    "id": "2c7343f52d86eb284cb39776",
    "headline": "„Eine Gruselkammer“: Senior hortete Giftschlangen",
    "summary": "Überfordert, unverantwortlich und alles andere als artgerechet! Jahrelang hauste ein Pensionist in einer maroden Wohnung mit fast 30 Gift- und Riesenschlangen.",
@@ -326,26 +650,6 @@
      "publisher": "krone.at",
      "title": "„Eine Gruselkammer“: Senior hortete Giftschlangen",
      "url": "https://www.krone.at/4412883"
-    }
-   ]
-  },
-  {
-   "id": "68ce1a0f06983b87f1ec3336",
-   "headline": "Pkw stürzte in Pool: Lenker drohte, zu ertrinken",
-   "summary": "Am Sonntag spielten sich Szenen wie aus einem Spielfilm in Graz-Umgebung ab. Ein 86-jähriger Steirer verunfallte mit seinem Pkw und landete mit der Fahrerseite nach unten in einem privaten Pool.",
-   "publishers": [
-    "krone.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797192006.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "krone.at",
-     "title": "Pkw stürzte in Pool: Lenker drohte, zu ertrinken",
-     "url": "https://www.krone.at/4413092"
     }
    ]
   },
@@ -406,26 +710,6 @@
      "publisher": "krone.at",
      "title": "Nach Protest hoffen Salzburger aufs Finale",
      "url": "https://www.krone.at/4413064"
-    }
-   ]
-  },
-  {
-   "id": "e773d297cad482543c77ced6",
-   "headline": "Goggia siegt nach Viruserkrankungen in \"wildestem\" Super-G in Beaver Creek",
-   "summary": "Ariane Rädler sorgt als Dritte für einen ÖSV-Podestplatz. Abfahrtsdominatorin Cornelia Hütter schied ebenso wie Julia Scheib und Emma Aicher aus.",
-   "publishers": [
-    "derstandard.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797191044.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "derstandard.at",
-     "title": "Goggia siegt nach Viruserkrankungen in \"wildestem\" Super-G in Beaver Creek",
-     "url": "https://www.derstandard.at/story/3000000353986/goggia-siegt-nach-viruserkrankungen-in-wildestem-super-g-in-beaver-creek?ref=rss"
     }
    ]
   },
@@ -526,26 +810,6 @@
      "publisher": "derstandard.at",
      "title": "Die Bankette des Canon Français: Warum Schweinefleisch in Frankreich zum Politikum wird",
      "url": "https://www.derstandard.at/story/3000000353775/die-bankette-des-canon-francais-warum-schweinefleisch-in-frankreich-zum-politikum-wird?ref=rss"
-    }
-   ]
-  },
-  {
-   "id": "6cd1317e83d262462391b243",
-   "headline": "Pkw stürzt in Pool: Hausbewohner rettet Fahrer vor dem Ertrinken",
-   "summary": "Der 86-jährige Steirer verlor in Laßnitzhöhe die Kontrolle über sein Fahrzeug und raste in den Garten eines 40-Jährigen. Der wurde dabei wohl zum Lebensretter.",
-   "publishers": [
-    "kleinezeitung.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797188184.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "kleinezeitung.at",
-     "title": "Pkw stürzt in Pool: Hausbewohner rettet Fahrer vor dem Ertrinken",
-     "url": "https://www.kleinezeitung.at/artikel/41546641/pkw-stuerzt-in-pool-hausbewohner-rettet-fahrer-vor-dem-ertrinken"
     }
    ]
   },
@@ -750,46 +1014,6 @@
    ]
   },
   {
-   "id": "354d9d79f6890ba1f7fc82bf",
-   "headline": "Meister LASK beendet sein Erfolgsjahr mit einem Comeback-Sieg über die Austria",
-   "summary": "Die Linzer feiern ein 4:1 über die Veilchen und überwintern sieben Zähler hinter Spitzenreiter Rapid.",
-   "publishers": [
-    "derstandard.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797185578.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "derstandard.at",
-     "title": "Meister LASK beendet sein Erfolgsjahr mit einem Comeback-Sieg über die Austria",
-     "url": "https://www.derstandard.at/story/3000000353981/fu223ball-lask-austria-endstand-41?ref=rss"
-    }
-   ]
-  },
-  {
-   "id": "5e8c3e749b8a61774a21d9ed",
-   "headline": "Kalajdzic-Doppelpack! LASK dreht Hit gegen Austria",
-   "summary": "Der LASK hat das erfolgreichste Jahr der Clubgeschichte mit einem Heimsieg beendet. Die Linzer bezwangen am Sonntag im letzten Fußball-Bundesliga-Spiel 2026 die Wiener Austria zuhause nach Rückstand 4:1 (0:0).",
-   "publishers": [
-    "krone.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797185547.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "krone.at",
-     "title": "Kalajdzic-Doppelpack! LASK dreht Hit gegen Austria",
-     "url": "https://www.krone.at/4410399"
-    }
-   ]
-  },
-  {
    "id": "69863cdd449905bcb2fbb1b1",
    "headline": "Explosion in indischer Kohlegrube",
    "summary": "Bei einer Explosion in einer unterirdischen Kohlegrube im ostindischen Bundesstaat Westbengalen sind heute zahlreiche Menschen verschüttet worden. Mindestens ein Arbeiter kam ums Leben.",
@@ -866,26 +1090,6 @@
      "publisher": "orf.at",
      "title": "„Somebody That I Used to Know“: Gotye klagt Doechii",
      "url": "https://orf.at/stories/3450938/"
-    }
-   ]
-  },
-  {
-   "id": "d506eaf5630c2cc786e27855",
-   "headline": "Goggia siegt im Super-G, Rädler Dritte, Hütter ausgeschieden",
-   "summary": "Die Italienerin Sofia Goggia hatte in Beaver Creek die Nase vorne, Conny Hütter verpasste nach dem Abfahrts-Doppelschlag den Hattrick.",
-   "publishers": [
-    "kleinezeitung.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797183600.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "kleinezeitung.at",
-     "title": "Goggia siegt im Super-G, Rädler Dritte, Hütter ausgeschieden",
-     "url": "https://www.kleinezeitung.at/artikel/41546019/der-super-g-der-frauen-in-beaver-creek-jetzt-im-liveticker"
     }
    ]
   },
@@ -1330,26 +1534,6 @@
    ]
   },
   {
-   "id": "671a280907e4fa0caff46f9f",
-   "headline": "Toter 14-Jähriger „Trainsurfer“: Polizei forschte Begleiter aus",
-   "summary": "In Niederösterreich war ein Jugendlicher beim „Trainsurfen“ vom Zug gestürzt. Nun wurden seine Begleiter – zwei 13-jährige Burschen – gefunden.",
-   "publishers": [
-    "kleinezeitung.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797179392.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "kleinezeitung.at",
-     "title": "Toter 14-Jähriger „Trainsurfer“: Polizei forschte Begleiter aus",
-     "url": "https://www.kleinezeitung.at/artikel/41546536/toter-14-jaehriger-trainsurfer-polizei-forschte-begleiter-aus"
-    }
-   ]
-  },
-  {
    "id": "6d2a6038ccdfee376547280e",
    "headline": "Volkstheater Wien: Das Wasser steht uns bis zum Hals, na und?",
    "summary": "Spröder Text, starke Bilder: „Der Untergang der Titanic“ nach Hans Magnus Enzensberger zeigt am Wiener Volkstheater den Menschen als wenig lernfähig.",
@@ -1390,29 +1574,9 @@
    ]
   },
   {
-   "id": "74c789cb56598d24642230ac",
-   "headline": "18 Monate altes Kind in Bozen an Haselnuss erstickt",
-   "summary": "Weder die Erste Hilfe eines Familienmitglieds, noch Sanitäter konnten das Kind retten. Die Polizei nahm Ermittlungen auf.",
-   "publishers": [
-    "derstandard.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797178711.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "derstandard.at",
-     "title": "18 Monate altes Kind in Bozen an Haselnuss erstickt",
-     "url": "https://www.derstandard.at/story/3000000353975/18-monate-altes-kind-in-bozen-an-haselnuss-erstickt?ref=rss"
-    }
-   ]
-  },
-  {
    "id": "2d1eb5dd65e6c37054efe9b8",
-   "headline": "Leader Arsenal kann noch gewinnen und schlägt Bournemouth 4:1",
-   "summary": "Die Gunners holten ihren ersten Dreier seit über einem Monat und bauten ihre Tabellenführung wieder aus. Remis für Glasner, Schlager und Danso, Svoboda mit Brighton im Höhenflug.",
+   "headline": "Manchester United verliert beim Tabellenletzten: \"Wir waren deutlich besser\"",
+   "summary": "Bei Crystal Palace unterliegen die Red Devils mit 1:2. Nur die bessere Tordifferenz rettet sie vor dem Abrutschen ans Tabellenende.",
    "publishers": [
     "derstandard.at"
    ],
@@ -1424,7 +1588,7 @@
    "links": [
     {
      "publisher": "derstandard.at",
-     "title": "Leader Arsenal kann noch gewinnen und schlägt Bournemouth 4:1",
+     "title": "Manchester United verliert beim Tabellenletzten: \"Wir waren deutlich besser\"",
      "url": "https://www.derstandard.at/story/3000000353974/fu223ball-leader-arsenal-kann-noch-gewinnen-41-gegen-bournemouth?ref=rss"
     }
    ]
@@ -1670,26 +1834,6 @@
    ]
   },
   {
-   "id": "68078ec30eba48137b3f149f",
-   "headline": "Polizei hat die beiden Begleiter des toten Trainsurfers ausgeforscht",
-   "summary": "In Perchtoldsdorf war ein Jugendlicher beim \"Surfen\" auf einem Zug durch Stromschlag gestorben, nun werden zwei 13-Jährige befragt. Sowohl ÖBB als auch Ärzte registrieren einen Anstieg derartiger Fälle.",
-   "publishers": [
-    "derstandard.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797176602.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "derstandard.at",
-     "title": "Polizei hat die beiden Begleiter des toten Trainsurfers ausgeforscht",
-     "url": "https://www.derstandard.at/story/3000000353953/polizei-hat-die-beiden-begleiter-des-toten-trainsurfers-ausgeforscht?ref=rss"
-    }
-   ]
-  },
-  {
    "id": "bf508ff98cc17f0033772367",
    "headline": "Israel plant Untersuchung zu Hamas-Massaker 2023",
    "summary": "Israels neue Regierung unter Gadi Eisenkot plant eine staatliche Untersuchungskommission zum Hamas-Massaker vom 7. Oktober 2023. Am Montag soll das Kabinett über den entsprechenden Beschluss abstimmen.",
@@ -1746,66 +1890,6 @@
      "publisher": "kleinezeitung.at",
      "title": "Ski Opening: Wenige Randalierer, positive Polizeibilanz",
      "url": "https://www.kleinezeitung.at/artikel/41546218/ski-opening-wenige-randalierer-positive-polizeibilanz"
-    }
-   ]
-  },
-  {
-   "id": "850845d53852cb0b828f7fab",
-   "headline": "Salzburg lässt gegen Schlusslicht WAC Punkte liegen",
-   "summary": "Die Bullen holen zwar einen 0:2-Rückstand auf, kommen aber nicht zum Sieg. Auf Spitzenreiter Rapid fehlen sieben Punkte.",
-   "publishers": [
-    "derstandard.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797176200.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "derstandard.at",
-     "title": "Salzburg lässt gegen Schlusslicht WAC Punkte liegen",
-     "url": "https://www.derstandard.at/story/3000000353965/fu223ball-salzburg-wac-endstand-22?ref=rss"
-    }
-   ]
-  },
-  {
-   "id": "a267416d21ea7c6c0e896494",
-   "headline": "Berichte: US-Schauspieler Lee Majors ist tot",
-   "summary": "Der US-Schauspieler Lee Majors ist tot. Majors, der unter anderem für seine Rolle in der Kultserie „Ein Colt für alle Fälle“ bekannt war, sei im Alter von 87 Jahren gestorben, berichteten heute die US-Magazine „People“ und „Variety“ unter Berufung auf Majors’ Frau Faith.",
-   "publishers": [
-    "orf.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797176195.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "orf.at",
-     "title": "Berichte: US-Schauspieler Lee Majors ist tot",
-     "url": "https://orf.at/stories/3450927/"
-    }
-   ]
-  },
-  {
-   "id": "288bf9273ba9370e48aba77f",
-   "headline": "Sturm feiert mit 3:1 gegen den GAK den nächsten Derby-Sieg",
-   "summary": "Diakite glich frühe Führung der Roten durch Guerti rasch aus und traf auch zum 2:1. Kiteishvili setzte bei seinem ersten Startelfeinsatz in dieser Saison den Schlusspunkt.",
-   "publishers": [
-    "derstandard.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797175966.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "derstandard.at",
-     "title": "Sturm feiert mit 3:1 gegen den GAK den nächsten Derby-Sieg",
-     "url": "https://www.derstandard.at/story/3000000353966/sturm-feiert-mit-31-gegen-den-gak-den-naechsten-derby-sieg?ref=rss"
     }
    ]
   },
@@ -1966,26 +2050,6 @@
      "publisher": "derstandard.at",
      "title": "Die Katastrophe, die die Menschen wieder am Staat Serbien zweifeln lässt",
      "url": "https://www.derstandard.at/story/3000000353940/die-katastrophe-die-die-menschen-wieder-am-staat-serbien-zweifeln-laesst?ref=rss"
-    }
-   ]
-  },
-  {
-   "id": "07c306040e3830324b7a1aaa",
-   "headline": "Starkes 2:2 – der WAC erkämpfte sich Punkt in Salzburg",
-   "summary": "Die Wolfsberger trotzten Titelanwärter Salzburg auswärts ein 2:2 ab. Die Schmid-Elf verspielte zwar eine 2:0-Führung, rettete aber mit viel Leidenschaft und einem starken Lukas Gütlbauer einen Punkt in die Winterpause.",
-   "publishers": [
-    "kleinezeitung.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797175080.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "kleinezeitung.at",
-     "title": "Starkes 2:2 – der WAC erkämpfte sich Punkt in Salzburg",
-     "url": "https://www.kleinezeitung.at/artikel/41546088/kann-der-wac-auch-in-salzburg-punkten"
     }
    ]
   },
@@ -3230,26 +3294,6 @@
    ]
   },
   {
-   "id": "4b8bb835f7f4d25427fbae3f",
-   "headline": "Tragödie in Südtirol: Kind erstickt an Nuss aus Nikolosackerl",
-   "summary": "Für den erst 18 Monate alten Buben kam jede Hilfe zu spät, er verstarb im Krankenhaus in Bozen. Kinderchirurgen warnen vor oft unterschätzter Gefahr.",
-   "publishers": [
-    "kleinezeitung.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797159545.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "kleinezeitung.at",
-     "title": "Tragödie in Südtirol: Kind erstickt an Nuss aus Nikolosackerl",
-     "url": "https://www.kleinezeitung.at/artikel/41545957/tragoedie-in-suedtirol-kind-erstickt-an-nuss-aus-nikolosackerl"
-    }
-   ]
-  },
-  {
    "id": "9e2b9d43dbf3a9120382c64c",
    "headline": "Hunderte schaurige Krampusse stürmten durch Klöch",
    "summary": "Auch heuer wurde Klöch wieder zum Treffpunkt für Brauchtumfans und Krampusgruppen. Die „Pagger Buam“ eröffneten den Krampuslauf musikalisch, bevor die schaurigen Gruppen durch die Straßen zogen.",
@@ -3266,6 +3310,26 @@
      "publisher": "kleinezeitung.at",
      "title": "Hunderte schaurige Krampusse stürmten durch Klöch",
      "url": "https://www.kleinezeitung.at/artikel/41537411/hunderte-schaurige-krampusse-stuermten-durch-kloech"
+    }
+   ]
+  },
+  {
+   "id": "dba7a4cf466c87c74937760b",
+   "headline": "Wie „Der Untergang der Titanic“ am Volkstheater zur Butterfahrt missrät",
+   "summary": "Die Inszenierung von Hans Magnus Enzenbergers \"Komödie\" am kürzungsgeplagten Haus am Arthur-Schnitzler-Platz wirkt mutlos. Dabei wäre das Epos ein Text der Stunde.",
+   "publishers": [
+    "derstandard.at"
+   ],
+   "reports": 1,
+   "newest_at": 1797159105.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "derstandard.at",
+     "title": "Wie „Der Untergang der Titanic“ am Volkstheater zur Butterfahrt missrät",
+     "url": "https://www.derstandard.at/story/3000000351047/wie-der-untergang-der-titanic-am-volkstheater-zur-butterfahrt-missraet?ref=rss"
     }
    ]
   },
@@ -3610,26 +3674,6 @@
    ]
   },
   {
-   "id": "bfa2895a6f32654af8cdf663",
-   "headline": "Kanada und Indien verkünden Handelspakt",
-   "summary": "Vor dem am Montag in Miami anstehenden G-20-Gipfel haben Kanada und Indien ein umfangreiches Freihandelsabkommen angekündigt. Wie Kanadas Regierungschef Mark Carney und der indische Premierminister Narendra Modi am Samstag (Ortszeit) in Ottawa bekanntgaben, wollen die beiden Länder unter anderem einen Großteil der bisherigen Zölle abbauen.",
-   "publishers": [
-    "orf.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797153714.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "orf.at",
-     "title": "Kanada und Indien verkünden Handelspakt",
-     "url": "https://orf.at/stories/3450897/"
-    }
-   ]
-  },
-  {
    "id": "3c07fb40a21d00e211bdb63d",
    "headline": "Kyjiws schlimmster Winter: Leben zwischen Raketentreffern, Stromausfällen und stehenden Öffis",
    "summary": "Die Stadt ist besser vorbereitet als im vergangenen Jahr. Dennoch bleibt ihre verwundbare Energieinfrastruktur ein erhebliches Risiko.",
@@ -3826,26 +3870,6 @@
      "publisher": "derstandard.at",
      "title": "Hackerangriff auf britische Atomenergiebehörde",
      "url": "https://www.derstandard.at/story/3000000353916/hackerangriff-auf-britische-atomenergiebehoerde?ref=rss"
-    }
-   ]
-  },
-  {
-   "id": "07307148764e02febf78c31f",
-   "headline": "\"Entscheidung über Leben oder Tod in 20 Sekunden\": Warnung vor mehr Zivilopfern durch militärische KI",
-   "summary": "George-Wilhelm Gallhofer, Botschafter und Leiter der Abteilung für Abrüstung im Außenministerium, warnt eindringlich vor der wachsenden Gefahr durch nicht staatliche Akteure.",
-   "publishers": [
-    "derstandard.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797150351.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "derstandard.at",
-     "title": "\"Entscheidung über Leben oder Tod in 20 Sekunden\": Warnung vor mehr Zivilopfern durch militärische KI",
-     "url": "https://www.derstandard.at/story/3000000353914/entscheidung-ueber-leben-oder-tod-in-20-sekunden-warnung-vor-mehr-zivilopfern-durch-militaerische-ki?ref=rss"
     }
    ]
   },
@@ -4386,6 +4410,26 @@
      "publisher": "derstandard.at",
      "title": "Mindestens 13 Tote: Staatstrauer in Serbien nach Explosionen in Munitionsfabrik",
      "url": "https://www.derstandard.at/story/3000000353904/elf-tote-und-1800-verletzte-staatstrauer-in-serbien-nach-explosionen-in-munitionsfabrik?ref=rss"
+    }
+   ]
+  },
+  {
+   "id": "075f64aac072b86dee1d527c",
+   "headline": "Kanada und Indien verkünden Freihandelsabkommen",
+   "summary": "Kurz vor dem G-20-Gipfel in den USA haben Kanada und Indien ein Freihandelsabkommen geschlossen. Mehr als 95 Prozent der Zölle im Handel beider Nationen sollen dadurch reduziert werden oder wegfallen, wie Kanadas Regierungschef Mark Carney und der indische Premierminister Narendra Modi gestern bekanntgaben.",
+   "publishers": [
+    "orf.at"
+   ],
+   "reports": 1,
+   "newest_at": 1797142984.0,
+   "status": "nicht",
+   "status_label": "Nicht in der Sendung",
+   "breaking_at": null,
+   "links": [
+    {
+     "publisher": "orf.at",
+     "title": "Kanada und Indien verkünden Freihandelsabkommen",
+     "url": "https://orf.at/stories/3450886/"
     }
    ]
   },
@@ -5250,26 +5294,6 @@
    ]
   },
   {
-   "id": "c70d1fbeb9697eb2e7931e37",
-   "headline": "Botschafter warnt vor mehr Zivilopfern durch KI-Waffen",
-   "summary": "Autonome Waffensysteme und Künstliche Intelligenz sollten Kriege präziser machen und zivile Opfer reduzieren. Erste Hinweise aus aktuellen Konflikten...",
-   "publishers": [
-    "kleinezeitung.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797134772.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "kleinezeitung.at",
-     "title": "Botschafter warnt vor mehr Zivilopfern durch KI-Waffen",
-     "url": "https://www.kleinezeitung.at/artikel/41545249/botschafter-warnt-vor-mehr-zivilopfern-durch-ki-waffen"
-    }
-   ]
-  },
-  {
    "id": "95a227fcc7fc0e8f0c5747e5",
    "headline": "Diakonie-Chefin Moser sieht Verunsicherung wegen Sozialhilfe",
    "summary": "Die evangelische Hilfsorganisation Diakonie kämpft schon jetzt mit den Auswirkungen der Sozialhilfereform. \"Wir haben in unseren Beratungsstellen gemerkt,...",
@@ -5566,186 +5590,6 @@
      "publisher": "krone.at",
      "title": "NHL: Reinbacher-Assist bei 5:2-Sieg der Canadiens",
      "url": "https://www.krone.at/4412137"
-    }
-   ]
-  },
-  {
-   "id": "f4685fbbd5e39eead59340a0",
-   "headline": "Beau Greaves gewinnt als zweite Frau überhaupt ein Match bei der Darts-WM",
-   "summary": "Und was für eines: Die Engländerin nimmt den Top-Ten-Spieler James Wade mit einem klaren 3:0-Sieg aus dem Turnier.",
-   "publishers": [
-    "derstandard.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797114503.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "derstandard.at",
-     "title": "Beau Greaves gewinnt als zweite Frau überhaupt ein Match bei der Darts-WM",
-     "url": "https://www.derstandard.at/story/3000000353903/beau-greaves-gewinnt-als-zweite-frau-ueberhaupt-ein-match-bei-der-darts-wm?ref=rss"
-    }
-   ]
-  },
-  {
-   "id": "42bc011aa8386be0f7ff1172",
-   "headline": "Zwei Lawinenabgänge in Vorarlberger Skigebieten",
-   "summary": "In Vorarlberg ist es am Samstag in zwei Skigebieten - Lech-Zürs und Silvretta Montafon - zu Lawinenabgängen gekommen, wie die Polizei am Abend mitteilte.",
-   "publishers": [
-    "kleinezeitung.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797113917.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "kleinezeitung.at",
-     "title": "Zwei Lawinenabgänge in Vorarlberger Skigebieten",
-     "url": "https://www.kleinezeitung.at/artikel/41545165/zwei-lawinenabgaenge-in-vorarlberger-skigebieten"
-    }
-   ]
-  },
-  {
-   "id": "36707e3630b169cf0b87fd87",
-   "headline": "Selenskyj lädt Trump erneut nach Kiew ein",
-   "summary": "Im Ukraine-Krieg zeichnet sich derzeit eine Feuerpause von insgesamt neun Tagen über Weihnachten und den Jahreswechsel ab. Der ukrainische Präsident Wolodymyr Selenskyj lobte die USA auf der Plattform X für die Vermittlung und lud Präsident Donald Trump zu einem Besuch nach Kiew ein.",
-   "publishers": [
-    "krone.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797113092.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "krone.at",
-     "title": "Selenskyj lädt Trump erneut nach Kiew ein",
-     "url": "https://www.krone.at/4412119"
-    }
-   ]
-  },
-  {
-   "id": "d96a356b0808385b854565c4",
-   "headline": "Leader Barcelona feiert Kantersieg bei Schlusslicht Malaga",
-   "summary": "ÖFB-Legionär Ndukwe erlebt ein verrücktes 3:3 gegen Alaves von der Bank.",
-   "publishers": [
-    "derstandard.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797112918.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "derstandard.at",
-     "title": "Leader Barcelona feiert Kantersieg bei Schlusslicht Malaga",
-     "url": "https://www.derstandard.at/story/3000000353902/fu223ball-leader-barcelona-mit-kantersieg-bei-schlusslicht-malaga?ref=rss"
-    }
-   ]
-  },
-  {
-   "id": "2b7ba9044c1b8cadd27cfad6",
-   "headline": "Dreitägige Staatstrauer in Serbien",
-   "summary": "Nach der verheerenden Explosion im Gebiet einer Rüstungsfabrik nahe der serbischen Hauptstadt Belgrad Samstagfrüh hat die Regierung ab Sonntag eine dreitägige Staatstrauer angeordnet. Der amtierende Präsident Aleksandar Cupic sprach von einem „schweren und traurigen Tag“.",
-   "publishers": [
-    "orf.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797112859.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "orf.at",
-     "title": "Dreitägige Staatstrauer in Serbien",
-     "url": "https://orf.at/stories/3450871/"
-    }
-   ]
-  },
-  {
-   "id": "ebc93b939a6813f20c36f802",
-   "headline": "James Blunt überraschte Gäste auf Berliner Weihnachtsmarkt",
-   "summary": "Der 52-jährige Popstar James Blunt hat die Gäste eines Berliner Weihnachtsmarktes mit einem Auftritt überrascht. Der britische Musiker sang auf dem Gendarmenmarkt zwei Songs – neben seinem Klassiker „You’re Beautiful“ auch seinen neuen Weihnachtssong „Another Year“ –, wie eine Sprecherin des Plattenlabels Warner Music gestern bestätigte.",
-   "publishers": [
-    "orf.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797112526.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "orf.at",
-     "title": "James Blunt überraschte Gäste auf Berliner Weihnachtsmarkt",
-     "url": "https://orf.at/stories/3450882/"
-    }
-   ]
-  },
-  {
-   "id": "32ab05879d5d3bd4278038fc",
-   "headline": "Wildes 3:3 bei Manchester City gegen Chelsea, Liverpool liefert Nullnummer",
-   "summary": "Liverpool spielte trotz spielerischer Überlegenheit nur 0:0 gegen Leeds.",
-   "publishers": [
-    "derstandard.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797112295.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "derstandard.at",
-     "title": "Wildes 3:3 bei Manchester City gegen Chelsea, Liverpool liefert Nullnummer",
-     "url": "https://www.derstandard.at/story/3000000353901/fu223ball-manchester-city-und-chelsea-trennten-sich-33?ref=rss"
-    }
-   ]
-  },
-  {
-   "id": "d575cc14323219597f4a7bda",
-   "headline": "Zehntausende protestierten gegen AfD-Regierung",
-   "summary": "Deutschlandweit sind am Samstag zehntausende Menschen gegen die neue AfD-Regierung in Sachsen-Anhalt auf die Straßen gegangen. Das teilte die Polizei mit, laut der Kampagnenorganisation Campact waren es 130.000 Teilnehmende.",
-   "publishers": [
-    "krone.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797111646.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "krone.at",
-     "title": "Zehntausende protestierten gegen AfD-Regierung",
-     "url": "https://www.krone.at/4412108"
-    }
-   ]
-  },
-  {
-   "id": "9b8b6961591a9b505cb540c6",
-   "headline": "Neue Bezahl-Regel bei Hofer verwundert die Kunden",
-   "summary": "Der Diskonter Hofer hat die American-Express-Karte still und leise aus den Filialen verbannt. Die offizielle Begründung: Kosten.",
-   "publishers": [
-    "krone.at"
-   ],
-   "reports": 1,
-   "newest_at": 1797110704.0,
-   "status": "nicht",
-   "status_label": "Nicht in der Sendung",
-   "breaking_at": null,
-   "links": [
-    {
-     "publisher": "krone.at",
-     "title": "Neue Bezahl-Regel bei Hofer verwundert die Kunden",
-     "url": "https://www.krone.at/4410834"
     }
    ]
   },
