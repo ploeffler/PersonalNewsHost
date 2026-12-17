@@ -4,7 +4,7 @@
     "matches": [],
     "scope": "stored_source_support",
     "claim_verified": false,
-    "pipeline_group_id": "765ecd611be670fe8d656761",
+    "pipeline_group_id": "db1d9b8c12e28422b5824d8a",
     "verification": {
       "status": "approved",
       "scope": "stored_source_support",
@@ -12,143 +12,149 @@
       "claims": [
         {
           "claim_index": 0,
-          "source_id": "b080363686cdf51741e93436",
+          "source_id": "9e8042837db626bb4467f8ba",
           "supported": true,
-          "quote": "In der Nacht auf Donnerstag hat der US-Präsident sein Veto gegen ein Gesetz zur Offenlegung weiterer Teile der Epstein-Files eingelegt – und damit auch viele aus der eigenen Partei gegen sich aufgebracht."
+          "quote": "US-Präsident Donald Trump wollte die Freigabe weiterer Dokumente im Fall Jeffrey Epstein verhindern."
         },
         {
           "claim_index": 1,
-          "source_id": "da1b911a0a370421cd725d31",
+          "source_id": "23ac943cb9ad6fe33ab969aa",
           "supported": true,
-          "quote": "US-Präsident Donald Trump hat ein Gesetz zur weiteren Freigabe von Akten zum verstorbenen Sexualstraftäter Jeffrey Epstein vorläufig gestoppt."
+          "quote": "Das US-Repräsentantenhaus hat das Veto von US-Präsident Donald Trump gegen ein Gesetz zur weiteren Aufarbeitung des Skandals rund um den verstorbenen Sexualstraftäter Jeffrey Epstein heute überstimmt."
         },
         {
           "claim_index": 2,
+          "source_id": "8564712f0e51bcadf8f68f07",
+          "supported": true,
+          "quote": "Für das Gesetz, mit dem die Annahme des \"Epstein Files Transparency Act II\" erzwungen werden kann, stimmte in beiden Kammern eine überwältigende Mehrheit."
+        }
+      ],
+      "conflicts": [],
+      "independent_fact_check": false,
+      "source_independence": "not_assessed"
+    }
+  },
+  {
+    "status": "source_support_approved",
+    "matches": [],
+    "scope": "stored_source_support",
+    "claim_verified": false,
+    "pipeline_group_id": "a7aeecef239a8ae27205d8d8",
+    "verification": {
+      "status": "approved",
+      "scope": "stored_source_support",
+      "issues": [],
+      "claims": [
+        {
+          "claim_index": 0,
+          "source_id": "30f45e3e5fc7a8029af959da",
+          "supported": true,
+          "quote": "Reisch über politische Eingriffe und den Kampf um Marktanteile."
+        },
+        {
+          "claim_index": 1,
+          "source_id": "a3f9836f15f0f0413a241e82",
+          "supported": true,
+          "quote": "In Ungarn geht der Kampf gegen die Umsatzsteuer auch unter dem neuen Präsidenten weiter."
+        }
+      ],
+      "conflicts": [],
+      "independent_fact_check": false,
+      "source_independence": "not_assessed"
+    }
+  },
+  {
+    "status": "source_support_approved",
+    "matches": [],
+    "scope": "stored_source_support",
+    "claim_verified": false,
+    "pipeline_group_id": "3ee36a36e1b63049dae37120",
+    "verification": {
+      "status": "approved",
+      "scope": "stored_source_support",
+      "issues": [],
+      "claims": [
+        {
+          "claim_index": 0,
+          "source_id": "b6a6e6933c1e63ee1fd3aa09",
+          "supported": true,
+          "quote": "Bezirk Innere Stadt im Bezirk Graz: Nach dem Brand eines Grazer Gastlokals am 4. Dezember 2026 liegen nun die Ergebnisse der Brandursachenermittlung vor."
+        },
+        {
+          "claim_index": 1,
+          "source_id": "b6a6e6933c1e63ee1fd3aa09",
+          "supported": true,
+          "quote": "Demnach ist von einer Brandstiftung auszugehen."
+        }
+      ],
+      "conflicts": [],
+      "independent_fact_check": false,
+      "source_independence": "not_assessed"
+    }
+  },
+  {
+    "status": "source_support_approved",
+    "matches": [],
+    "scope": "stored_source_support",
+    "claim_verified": false,
+    "pipeline_group_id": "4a29011da78a861a5d749b2b",
+    "verification": {
+      "status": "approved",
+      "scope": "stored_source_support",
+      "issues": [],
+      "claims": [
+        {
+          "claim_index": 0,
+          "source_id": "560ee3cb9a48cbcec9ef374b",
+          "supported": true,
+          "quote": "In Frankreich kann Kindesmissbrauch nicht mehr verjähren."
+        },
+        {
+          "claim_index": 1,
+          "source_id": "678175e5f4b48d14d4b7a652",
+          "supported": true,
+          "quote": "Nachdem im Juni eine Elfjährige von einem Mann getötet worden, gegen den mehrere Missbrauchsanzeigen vorlagen, wurde das Gesetz erweitert."
+        },
+        {
+          "claim_index": 2,
+          "source_id": "25424baf24f02e1c169eea1f",
+          "supported": true,
+          "quote": "Kindesmissbrauch kann in Frankreich nicht mehr verjähren: Mit einer letzten Abstimmung im Senat wurde ein umfassendes Gesetz zum Kinderschutz heute in Paris endgültig verabschiedet."
+        }
+      ],
+      "conflicts": [],
+      "independent_fact_check": false,
+      "source_independence": "not_assessed"
+    }
+  },
+  {
+    "status": "source_support_approved",
+    "matches": [],
+    "scope": "stored_source_support",
+    "claim_verified": false,
+    "pipeline_group_id": "2a8d957df7f3c8736fee2df2",
+    "verification": {
+      "status": "approved",
+      "scope": "stored_source_support",
+      "issues": [],
+      "claims": [
+        {
+          "claim_index": 0,
           "source_id": "3e545654429b0947da5b33b1",
           "supported": true,
           "quote": "US-Präsident Donald Trump hat sein Veto gegen ein vom Parlament beschlossenes Gesetz zur weiteren Aufarbeitung des Skandals rund um den verstorbenen Sexualstraftäter Jeffrey Epstein eingelegt."
-        }
-      ],
-      "conflicts": [],
-      "independent_fact_check": false,
-      "source_independence": "not_assessed"
-    }
-  },
-  {
-    "status": "source_support_approved",
-    "matches": [],
-    "scope": "stored_source_support",
-    "claim_verified": false,
-    "pipeline_group_id": "924c51249e21a55b7b06b819",
-    "verification": {
-      "status": "approved",
-      "scope": "stored_source_support",
-      "issues": [],
-      "claims": [
-        {
-          "claim_index": 0,
-          "source_id": "ca3803270b84f9d259847e30",
-          "supported": true,
-          "quote": "Im Fokus des Verbots ist Werbung, die sich speziell an Kinder und Jugendliche richtet."
         },
         {
           "claim_index": 1,
-          "source_id": "26586861fe7a02997cdd49e5",
+          "source_id": "b76e877c01860822ece15caa",
           "supported": true,
-          "quote": "Angesichts neuer Daten zur Gesundheit von Kindern und Jugendlichen hat Gesundheitsstaatssekretärin Ulrike Königsberger-Ludwig (SPÖ) am Mittwoch ein gesetzliches Verbot von Junkfood-Werbung, die sich an Kinder und Jugendliche richtet, in und um Schulen bzw. an weiteren – auch digitalen – Orten angekündigt."
-        }
-      ],
-      "conflicts": [],
-      "independent_fact_check": false,
-      "source_independence": "not_assessed"
-    }
-  },
-  {
-    "status": "source_support_approved",
-    "matches": [],
-    "scope": "stored_source_support",
-    "claim_verified": false,
-    "pipeline_group_id": "e53e4e67e03dc6e80de4fb7e",
-    "verification": {
-      "status": "approved",
-      "scope": "stored_source_support",
-      "issues": [],
-      "claims": [
-        {
-          "claim_index": 0,
-          "source_id": "426a481e5cd28e8232b4b230",
-          "supported": true,
-          "quote": "Am Mittwochnachmittag kam es in Grafendorf bei Hartberg zu einem frontalen Zusammenstoß zweier Autos."
-        },
-        {
-          "claim_index": 1,
-          "source_id": "00b571ea88c4e978dec4749c",
-          "supported": true,
-          "quote": "Grafendorf bei Hartberg im Bezirk Hartberg-Fürstenfeld: Mittwochnachmittag, 16. Dezember 2026, kollidierten auf der B54 zwei Pkw frontal miteinander."
-        }
-      ],
-      "conflicts": [],
-      "independent_fact_check": false,
-      "source_independence": "not_assessed"
-    }
-  },
-  {
-    "status": "source_support_approved",
-    "matches": [],
-    "scope": "stored_source_support",
-    "claim_verified": false,
-    "pipeline_group_id": "e19659957d7678dc78b22506",
-    "verification": {
-      "status": "approved",
-      "scope": "stored_source_support",
-      "issues": [],
-      "claims": [
-        {
-          "claim_index": 0,
-          "source_id": "6d2112e2437d0d8c6caa3283",
-          "supported": true,
-          "quote": "Vertreterinnen und Vertreter der EU und Indiens haben ein Abkommen für eine der weltweit größten Freihandelszonen unterzeichnet."
-        },
-        {
-          "claim_index": 1,
-          "source_id": "3c65c10c36d211f379b2ca54",
-          "supported": true,
-          "quote": "Ein Markt mit rund zwei Milliarden Menschen soll entstehen, Handelsbarrieren und ein großer Teil der Zölle sollen abgebaut werden, um den Austausch von Waren und Dienstleistungen anzukurbeln."
+          "quote": "Der Kongress könnte Trumps Veto noch mit Zweidrittelmehrheiten in beiden Kammern überstimmen."
         },
         {
           "claim_index": 2,
-          "source_id": "0733c21df9d99586529b211a",
+          "source_id": "59f5ce5b5ba3f422a8272ab1",
           "supported": true,
-          "quote": "Nach knapp 20 Jahren an Verhandlungen steht der Handelsdeal zwischen Brüssel und Neu-Delhi."
-        }
-      ],
-      "conflicts": [],
-      "independent_fact_check": false,
-      "source_independence": "not_assessed"
-    }
-  },
-  {
-    "status": "source_support_approved",
-    "matches": [],
-    "scope": "stored_source_support",
-    "claim_verified": false,
-    "pipeline_group_id": "eb1486d419d53893ad4bc55d",
-    "verification": {
-      "status": "approved",
-      "scope": "stored_source_support",
-      "issues": [],
-      "claims": [
-        {
-          "claim_index": 0,
-          "source_id": "71fd5ef618d7a935867ccaf6",
-          "supported": true,
-          "quote": "Der britische Premierminister Andy Burnham will die nicht gewählte zweite Kammer des Parlaments, das House of Lords, durch einen von Bürgern und Bürgerinnen gewählten Senat ersetzen."
-        },
-        {
-          "claim_index": 1,
-          "source_id": "ca361e2779bb2d11495e0c33",
-          "supported": true,
-          "quote": "Das Oberhaus des britischen Parlaments soll nach den Plänen des Regierungschefs durch einen gewählten Senat ersetzt werden."
+          "quote": "Das teilte gestern (Ortszeit) eine Pressestelle des Repräsentantenhauses auf X mit."
         }
       ],
       "conflicts": [],
