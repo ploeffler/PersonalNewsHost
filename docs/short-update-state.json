@@ -1,4 +1,33 @@
 {
-  "updates": [],
-  "events": []
+  "updates": [
+    {
+      "id": "8b6702b67e648334a3471acc",
+      "title": "Heftiges Erdbeben erschüttert japanische Küste",
+      "text": "Heftiges Erdbeben erschüttert japanische Küste.\nVor der nordjapanischen Insel Hokkaido hat sich ein schweres Erdbeben ereignet. Es gebe keine Gefahr eines Tsunamis, meldete die japanische Nachrichtenagentur Kyodo heute unter Berufung auf die Wetterbehörde.\nQuellen: krone.at, orf.at.",
+      "url": "https://www.krone.at/4419259",
+      "source": "krone.at",
+      "sources": [
+        "krone.at",
+        "orf.at"
+      ],
+      "published_at": 1797601608.0,
+      "created_at": 1797608718.320336,
+      "expires_at": 1797695118.320336,
+      "reason": "Schwere",
+      "publishers": 2,
+      "audio": "short-update-audio/8b6702b67e648334a3471acc.wav",
+      "video": "short-update-video/8b6702b67e648334a3471acc.mp4"
+    }
+  ],
+  "events": [
+    {
+      "created_at": 1797608718.320336,
+      "article_ids": [
+        "8b6702b67e648334a3471acc",
+        "d9766993ed2a1c2a54716bc3"
+      ],
+      "reason": "Schwere",
+      "title": "Heftiges Erdbeben erschüttert japanische Küste"
+    }
+  ]
 }
